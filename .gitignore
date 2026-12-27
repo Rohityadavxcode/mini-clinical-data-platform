@@ -1,0 +1,36 @@
+# Source datasets & generated sensitive layers (never commit)
+data/
+.tmp_dl/
+*.csv
+*.parquet
+*.duckdb
+*.duckdb.wal
+*.sqlite
+*.db
+artifacts/
+logs/
+*.log
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python & tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
