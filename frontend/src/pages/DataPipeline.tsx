@@ -8,6 +8,7 @@ import {
   RefreshCw,
   XCircle,
 } from "lucide-react";
+import { fetchAdminOverview, triggerQuickPipelineRun } from "../services/assistant";
 import { fetchPipelineStatus, triggerPipelineRun } from "../services/pipeline";
 import { fetchQualitySummary } from "../services/quality";
 import { useAsyncData } from "../hooks/useAsyncData";
@@ -73,14 +74,18 @@ export default function DataPipeline() {
   const { notify } = useToast();
   const statusRes = useAsyncData((s) => fetchPipelineStatus(s), []);
   const qualityRes = useAsyncData((s) => fetchQualitySummary(s), []);
+  const adminRes = useAsyncData((s) => fetchAdminOverview(s), []);
   const [selectedStageId, setSelectedStageId] = useState("source_files");
   const [inputDir, setInputDir] = useState("");
   const [enableDateShift, setEnableDateShift] = useState(false);
   const [maxShiftDays, setMaxShiftDays] = useState(180);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [quickSubmitting, setQuickSubmitting] = useState(false);
 
   const isRunning = statusRes.data?.active || statusRes.data?.latest.status === "running";
+  const defaultDatasetName = adminRes.data?.default_dataset_name ?? null;
+  const canQuickRun = Boolean(adminRes.data?.default_dataset_available) && !isRunning;
 
   // Poll only while a real pipeline job is running on the backend.
   useEffect(() => {
@@ -194,6 +199,19 @@ export default function DataPipeline() {
       notify("error", "Unable to start pipeline", err instanceof Error ? err.message : "Unknown error");
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleQuickRun = async () => {
+    setQuickSubmitting(true);
+    try {
+      const res = await triggerQuickPipelineRun(enableDateShift);
+      notify("success", "Quick pipeline run started", res.data.message);
+      statusRes.refetch();
+    } catch (err) {
+      notify("error", "Unable to start quick run", err instanceof Error ? err.message : "Unknown error");
+    } finally {
+      setQuickSubmitting(false);
     }
   };
 
@@ -441,7 +459,7 @@ export default function DataPipeline() {
         <div>
           <h3 className="card-title">Trigger Pipeline Run</h3>
           <p className="card-description">
-            Calls <span className="mono">POST /api/pipeline/run</span> against any compatible folder containing all four CSV files.
+            Run one-click against the detected default dataset or enter any compatible folder containing all four CSV files (<span className="mono">POST /api/pipeline/run</span>).
           </p>
         </div>
         <div className="grid-3">
@@ -450,7 +468,7 @@ export default function DataPipeline() {
             <input
               type="text"
               className="input mono"
-              placeholder="/path/to/coherent-clinical-data-csv"
+              placeholder={defaultDatasetName ? `data/${defaultDatasetName}` : "/path/to/coherent-clinical-data-csv"}
               value={inputDir}
               onChange={(e) => setInputDir(e.target.value)}
             />
@@ -477,16 +495,35 @@ export default function DataPipeline() {
             />
             Enable deterministic per-patient date shifting (bonus)
           </label>
-          <Button
-            variant="primary"
-            disabled={!inputDir.trim() || isRunning}
-            loading={submitting}
-            onClick={() => setConfirmOpen(true)}
-          >
-            <Play size={14} aria-hidden="true" />
-            Run Pipeline
-          </Button>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            {canQuickRun && (
+              <Button
+                variant="primary"
+                loading={quickSubmitting}
+                onClick={() => void handleQuickRun()}
+              >
+                <Play size={14} aria-hidden="true" />
+                Quick Run ({defaultDatasetName})
+              </Button>
+            )}
+            <Button
+              variant={canQuickRun ? "secondary" : "primary"}
+              disabled={!inputDir.trim() || isRunning}
+              loading={submitting}
+              onClick={() => setConfirmOpen(true)}
+            >
+              <Play size={14} aria-hidden="true" />
+              Run Custom Folder
+            </Button>
+          </div>
         </div>
+        {!adminRes.data?.default_dataset_available && !adminRes.loading && (
+          <div style={{ fontSize: 12.5, color: "var(--color-text-secondary)" }}>
+            No default dataset detected on this host. If you&apos;re viewing the hosted Vercel preview,
+            connect a live FastAPI backend in <strong>Settings</strong> (or run locally at{" "}
+            <span className="mono">http://127.0.0.1:5173/pipeline</span>) to execute new pipeline runs.
+          </div>
+        )}
       </section>
 
       {/* Run History Table */}
