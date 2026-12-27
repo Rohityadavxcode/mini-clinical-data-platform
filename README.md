@@ -72,6 +72,22 @@ Open `http://127.0.0.1:5173`. In development, Vite proxies `/api/*` directly to 
 cd frontend && npm run build
 ```
 
+### 6. Hosting on Vercel (Frontend)
+
+Deploy **`frontend/`** to Vercel while keeping the FastAPI + DuckDB backend on a persistent Python host (or running locally for the hackathon demo). **Never upload `data/`, `artifacts/`, or `.env` to GitHub or Vercel.**
+
+1. Push the repository to GitHub (`.gitignore` already excludes `data/`, `artifacts/`, `.env`, `*.csv`, `*.parquet`, `*.duckdb`).
+2. In Vercel, import the repo and set:
+   - **Root Directory:** `frontend`
+   - **Framework Preset:** `Vite`
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+   - **Environment Variable:** `VITE_API_BASE_URL` = `https://<your-backend-url>` (or set it later from the **Settings** page in the UI)
+3. [frontend/vercel.json](frontend/vercel.json) handles SPA route rewrites (`/pipeline`, `/quality`, `/research`, `/privacy`, `/settings`).
+4. On the backend host, set `CORS_ORIGINS=https://<your-vercel-app>.vercel.app` so browser requests are permitted.
+
+> **Why not host the DuckDB/ETL backend on Vercel?** Vercel serverless functions use ephemeral filesystems and strict payload/timeout limits, which do not fit a 340 MB CSV → DuckDB Medallion pipeline or a persistent local analytical store.
+
 ## Data Handling Rules
 
 - **Source data is never committed** (`.gitignore` excludes `data/`, `artifacts/`, `*.csv`, `*.parquet`, `*.duckdb`, `.env`, `frontend/node_modules/`, `frontend/dist/`).
