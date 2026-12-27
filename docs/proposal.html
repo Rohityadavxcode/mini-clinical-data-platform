@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>CLINIQ DATA — Project Proposal (Dumroo Hackathon 2026)</title>
+  <style>
+    @page { size: A4; margin: 8.5mm 10mm 8.5mm 10mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Inter", "DejaVu Sans", Arial, sans-serif;
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+      font-size: 8pt;
+      line-height: 1.32;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page { page-break-after: always; }
+    .page:last-child { page-break-after: auto; }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: 9px;
+      padding: 13px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 9px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .logo {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: #2563eb; color: #fff; font-weight: 800; font-size: 18pt;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pill {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      background: rgba(59,130,246,0.22); color: #bfdbfe; font-size: 7.4pt; font-weight: 700;
+      letter-spacing: 0.04em; border: 1px solid rgba(147,197,253,0.35);
+      margin-bottom: 4px;
+    }
+    h1 { margin: 0; font-size: 19pt; letter-spacing: -0.02em; }
+    .tagline { margin: 1px 0 0; font-size: 8.8pt; color: #cbd5e1; }
+    .hero-kpi {
+      background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 9px; padding: 10px 16px; text-align: right; min-width: 148px;
+    }
+    .hero-kpi .lbl { font-size: 7.2pt; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.04em; }
+    .hero-kpi .val { font-size: 25pt; font-weight: 800; line-height: 1.1; color: #ffffff; font-variant-numeric: tabular-nums; }
+    .hero-kpi .sub { font-size: 7.3pt; color: #86efac; font-weight: 600; }
+
+    h2 {
+      font-size: 9.3pt; margin: 6px 0 3px; color: #0f172a;
+      border-bottom: 1.5px solid #e2e8f0; padding-bottom: 2px;
+      letter-spacing: -0.01em;
+    }
+    p { margin: 0 0 4px; color: #334155; }
+    .question-box {
+      background: #eff6ff; border-left: 3.5px solid #2563eb; border-radius: 0 6px 6px 0;
+      padding: 6px 10px; color: #1e3a8a; font-size: 8.1pt; margin-bottom: 7px;
+    }
+    .stats-row {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 6px 0 8px;
+    }
+    .stat {
+      border: 1px solid #e2e8f0; border-radius: 7px; padding: 6px 9px; background: #f8fafc;
+    }
+    .stat .k { font-size: 6.8pt; color: #64748b; text-transform: uppercase; font-weight: 600; }
+    .stat .v { font-size: 13pt; font-weight: 700; color: #0f172a; font-variant-numeric: tabular-nums; margin-top: 1px; }
+    .stat .s { font-size: 6.8pt; color: #475569; }
+
+    .diagram {
+      border: 1px solid #e2e8f0; border-radius: 7px; padding: 6px 8px; background: #ffffff;
+      margin: 4px 0 7px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 7.4pt; margin: 3px 0 6px; }
+    th {
+      background: #f1f5f9; color: #334155; font-weight: 700; text-align: left;
+      padding: 3.5px 6px; border-bottom: 1.2px solid #cbd5e1;
+    }
+    td { padding: 2.5px 5.5px; border-bottom: 1px solid #e2e8f0; color: #1e293b; vertical-align: top; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .mono { font-family: "DejaVu Sans Mono", monospace; font-size: 7pt; }
+    .badge-ok {
+      display: inline-block; padding: 1px 5px; border-radius: 999px;
+      background: #dcfce7; color: #166534; font-weight: 700; font-size: 6.6pt;
+    }
+    .badge-warn {
+      display: inline-block; padding: 1px 5px; border-radius: 999px;
+      background: #fef3c7; color: #92400e; font-weight: 700; font-size: 6.6pt;
+    }
+    .funnel-grid { display: flex; flex-direction: column; gap: 3.5px; margin-top: 3px; }
+    .f-row { display: grid; grid-template-columns: 175px 1fr 44px; align-items: center; gap: 7px; font-size: 7.4pt; }
+    .f-track { height: 7.5px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+    .f-fill { height: 100%; border-radius: 999px; background: #2563eb; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .card {
+      border: 1px solid #e2e8f0; border-radius: 7px; padding: 7px 9px; background: #f8fafc;
+    }
+    .card h3 { margin: 0 0 3px; font-size: 8.1pt; color: #0f172a; }
+    ul { margin: 2px 0 0; padding-left: 14px; font-size: 7.2pt; color: #334155; }
+    li { margin-bottom: 1.2px; }
+    .footer-box {
+      margin-top: 6px; border: 1px solid #bfdbfe; background: #eff6ff;
+      border-radius: 7px; padding: 7px 10px; font-size: 7.4pt; color: #1e3a8a;
+    }
+    .foot-meta {
+      display: flex; justify-content: space-between; font-size: 6.8pt; color: #64748b;
+      margin-top: 6px; border-top: 1px solid #e2e8f0; padding-top: 3px;
+    }
+  </style>
+</head>
+<body>
+  <!-- PAGE 1 -->
+  <div class="page">
+    <div class="hero">
+      <div>
+        <span class="pill">DUMROO HACKATHON 2026 &nbsp;·&nbsp; PROBLEM 3 — HEALTHCARE</span>
+        <div class="brand">
+          <div class="logo">C</div>
+          <div>
+            <h1>CLINIQ DATA</h1>
+            <p class="tagline">Privacy-First Mini Clinical Data Platform &nbsp;·&nbsp; Project Proposal &amp; Technical Brief</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-kpi">
+        <div class="lbl">Verified Cohort Answer</div>
+        <div class="val">66</div>
+        <div class="sub">Distinct Patients &nbsp;·&nbsp; ≥ 10 Threshold</div>
+      </div>
+    </div>
+
+    <h2>1. Executive Summary &amp; Research Objective</h2>
+    <p>
+      <strong>CLINIQ DATA</strong> is a reusable, privacy-first Medallion ETL and clinical research platform that converts four raw synthetic healthcare CSVs (<strong>1,891,032 rows</strong>) into a clean, pseudonymized DuckDB analytical store, governed FastAPI query service, docs-only BM25 RAG assistant, and modern React/TypeScript dashboard — processing the full dataset in <strong>13.35 seconds</strong> on a single laptop with zero distributed infrastructure.
+    </p>
+    <div class="question-box">
+      <strong>Official Research Question:</strong> &ldquo;How many patients aged 18 or over when they started metformin, with type 2 diabetes (SNOMED <span class="mono">44054006</span> / &lsquo;Diabetes&rsquo;), had at least one HbA1c above 5.7% (LOINC <span class="mono">4548-4</span>, unit <span class="mono">%</span>) on a calendar date strictly later than their first metformin date?&rdquo;
+    </div>
+
+    <div class="stats-row">
+      <div class="stat"><div class="k">Total Source Rows</div><div class="v">1,891,032</div><div class="s">4 MITRE Coherent CSVs</div></div>
+      <div class="stat"><div class="k">Accepted into Gold</div><div class="v">1,889,713</div><div class="s">99.93% pass rate</div></div>
+      <div class="stat"><div class="k">Rejected (Audited)</div><div class="v">1,319</div><div class="s">0 silent drops</div></div>
+      <div class="stat"><div class="k">Full ETL Runtime</div><div class="v">13.35s</div><div class="s">With date-shift bonus</div></div>
+    </div>
+
+    <h2>2. System Architecture (Modular Monolith — Medallion Pattern)</h2>
+    <div class="diagram">
+      <svg width="100%" viewBox="0 0 760 92" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#2563eb"/>
+          </marker>
+        </defs>
+        <g font-family="DejaVu Sans, Arial" font-size="8.5" text-anchor="middle">
+          <rect x="4" y="14" width="90" height="52" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/>
+          <text x="49" y="36" font-weight="700" fill="#0f172a">Source CSVs</text>
+          <text x="49" y="50" fill="#64748b" font-size="7.2">4 files · 340 MB</text>
+
+          <line x1="94" y1="40" x2="112" y2="40" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="114" y="14" width="90" height="52" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+          <text x="159" y="36" font-weight="700" fill="#1e3a8a">Bronze</text>
+          <text x="159" y="50" fill="#3b82f6" font-size="7.2">VARCHAR + line#</text>
+
+          <line x1="204" y1="40" x2="222" y2="40" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="224" y="14" width="96" height="52" rx="7" fill="#fef3c7" stroke="#fcd34d"/>
+          <text x="272" y="36" font-weight="700" fill="#92400e">Silver</text>
+          <text x="272" y="50" fill="#b45309" font-size="7.2">Clean + Rejections</text>
+
+          <line x1="320" y1="40" x2="338" y2="40" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="340" y="14" width="96" height="52" rx="7" fill="#dcfce7" stroke="#86efac"/>
+          <text x="388" y="36" font-weight="700" fill="#166534">Privacy Layer</text>
+          <text x="388" y="50" fill="#15803d" font-size="7.2">HMAC + Date Shift</text>
+
+          <line x1="436" y1="40" x2="454" y2="40" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="456" y="14" width="92" height="52" rx="7" fill="#0f172a"/>
+          <text x="502" y="36" font-weight="700" fill="#ffffff">Gold DuckDB</text>
+          <text x="502" y="50" fill="#94a3b8" font-size="7.2">0 PII · Atomic Swap</text>
+
+          <line x1="548" y1="40" x2="566" y2="40" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="568" y="14" width="88" height="52" rx="7" fill="#eff6ff" stroke="#93c5fd"/>
+          <text x="612" y="36" font-weight="700" fill="#1e3a8a">FastAPI</text>
+          <text x="612" y="50" fill="#3b82f6" font-size="7.2">Templates + &lt;10</text>
+
+          <line x1="656" y1="40" x2="674" y2="40" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="676" y="14" width="80" height="52" rx="7" fill="#2563eb"/>
+          <text x="716" y="36" font-weight="700" fill="#ffffff">CLINIQ UI</text>
+          <text x="716" y="50" fill="#dbeafe" font-size="7.2">React + RAG</text>
+        </g>
+        <text x="380" y="83" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="7.2" fill="#64748b">
+          Tech Stack: Python 3.11 · DuckDB 2.0 · PyArrow 26 · FastAPI · Pydantic · React 19 · TypeScript · Recharts · Framer Motion · Pytest · Streamlit (fallback)
+        </text>
+      </svg>
+    </div>
+
+    <h2>3. Verified Real-Dataset Audit (Coherent Data Set, MITRE, CC BY 4.0)</h2>
+    <table>
+      <thead>
+        <tr><th>Source File</th><th class="num">Input Rows</th><th class="num">Accepted</th><th class="num">Rejected</th><th>Observed Normalization &amp; Data-Quality Findings</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono">patients.csv</td><td class="num">3,539</td><td class="num">3,539</td><td class="num">0</td><td>25 cols; 16 direct/location PII cols stripped; blanks in DEATHDATE (2,000), ZIP (1,660), MAIDEN (2,424).</td></tr>
+        <tr><td class="mono">conditions.csv</td><td class="num">35,874</td><td class="num">35,874</td><td class="num">0</td><td>YYYY-MM-DD dates; 22,007 ongoing (blank STOP); 382 exact <span class="mono">44054006 / Diabetes</span> rows.</td></tr>
+        <tr><td class="mono">medications.csv</td><td class="num">371,210</td><td class="num">371,140</td><td class="num">70</td><td>ISO-8601 Z timestamps → literal YYYY-MM-DD; 70 <span class="mono">STOP &lt; START</span> rejected (0 metformin); 363,087 mapped via explicit RxNorm, 8,053 left <span class="mono">unmapped</span>.</td></tr>
+        <tr><td class="mono">observations.csv</td><td class="num">1,480,409</td><td class="num">1,479,160</td><td class="num">1,249</td><td>1,249 exact duplicates rejected (incl. 1 HbA1c); 31,233 accepted HbA1c rows (100% <span class="mono">%</span>, range 2.3–9.6%).</td></tr>
+        <tr style="font-weight:700;background:#f8fafc;"><td>Total</td><td class="num">1,891,032</td><td class="num">1,889,713</td><td class="num">1,319</td><td>Exact accounting identity preserved: <span class="mono">input = accepted + rejected</span>.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>4. Deterministic Cohort Funnel (Independent Python &amp; DuckDB Cross-Check)</h2>
+    <div class="card">
+      <div class="funnel-grid">
+        <div class="f-row"><span>1. Total valid patients</span><div class="f-track"><div class="f-fill" style="width:100%;"></div></div><strong class="num">3,539</strong></div>
+        <div class="f-row"><span>2. Diabetes (SNOMED 44054006)</span><div class="f-track"><div class="f-fill" style="width:10.8%;"></div></div><strong class="num">382</strong></div>
+        <div class="f-row"><span>3. Any metformin prescription</span><div class="f-track"><div class="f-fill" style="width:6.1%;"></div></div><strong class="num">215</strong></div>
+        <div class="f-row"><span>4. Adult (≥18) + Diabetes + Metformin</span><div class="f-track"><div class="f-fill" style="width:6.1%;"></div></div><strong class="num">215</strong></div>
+        <div class="f-row"><span><strong>5. HbA1c &gt; 5.7% strictly post-start</strong></span><div class="f-track"><div class="f-fill" style="width:2.1%;background:#16a34a;"></div></div><strong class="num" style="color:#166534;">66</strong></div>
+      </div>
+      <p style="margin:6px 0 0;font-size:7.6pt;color:#64748b;">
+        Boundary verification: <strong>4 patients</strong> had HbA1c &gt; 5.7% only on the <em>exact same day</em> as their first metformin prescription — strict <span class="mono">&gt;</span> calendar-day comparison correctly excludes them (66 vs. 70). Same result reproduced identically with per-patient date shifting enabled.
+      </p>
+    </div>
+
+    <h2>5. Key Innovations &amp; Bonus Features</h2>
+    <div class="two-col">
+      <div class="card">
+        <h3>Per-Patient Date Shifting (Bonus)</h3>
+        <p style="margin:0;font-size:8pt;">Domain-separated HMAC-SHA256 computes one integer shift per patient applied identically across all four tables (<span class="mono">--enable-date-shift</span>). Verified on the real dataset: <strong>20/20 sampled dates shifted</strong>, cohort result unchanged (<strong>66 == 66</strong>).</p>
+      </div>
+      <div class="card">
+        <h3>Docs-Only BM25 RAG &amp; One-Click UX</h3>
+        <p style="margin:0;font-size:8pt;">Local retrieval over <strong>12 markdown docs / 66 chunks</strong> (<span class="mono">patient_records_indexed: false</span>, zero LLM SQL). Routes count questions to approved DuckDB templates. Paired with <span class="mono">Ctrl+K</span> palette, synthetic Input → Output walkthrough, and <span class="mono">./scripts/start.sh</span>.</p>
+      </div>
+    </div>
+
+    <div class="foot-meta">
+      <span>CLINIQ DATA — Dumroo Hackathon 2026 (Problem 3)</span>
+      <span>Page 1 of 2 &nbsp;·&nbsp; Prepared 27 Dec 2026</span>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page">
+    <h2>6. Privacy, Security &amp; Disclosure-Risk Governance</h2>
+    <div class="two-col">
+      <div class="card">
+        <h3>Implemented Server-Side Controls</h3>
+        <ul>
+          <li><strong>Keyed HMAC-SHA256:</strong> Replaces <span class="mono">PATIENT</span>, <span class="mono">ENCOUNTER</span>, and <span class="mono">PAYER</span> IDs with stable <span class="mono">pid_</span> / <span class="mono">enc_</span> / <span class="mono">pay_</span> tokens using <span class="mono">PSEUDONYM_HMAC_SECRET</span> (fails loudly if missing).</li>
+          <li><strong>Direct PII Stripping:</strong> Drops 16 columns (<span class="mono">Id, SSN, DRIVERS, PASSPORT, PREFIX, FIRST, LAST, SUFFIX, MAIDEN, BIRTHPLACE, ADDRESS, CITY, COUNTY, ZIP, LAT, LON</span>) before Gold.</li>
+          <li><strong>Verified 0 Leak:</strong> Automated check confirmed <strong>0</strong> overlap with all 3,539 raw patient UUIDs in both Gold DuckDB and public Vercel snapshot.</li>
+          <li><strong>Minimum Cohort Floor (&lt; 10):</strong> Server masks counts &lt; 10 as <span class="mono">count: null, display_count: "&lt;10"</span>.</li>
+          <li><strong>Template-Only API:</strong> No arbitrary SQL; every query logged to <span class="mono">query_audit.jsonl</span> without PII.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Multiple-Query Inference Protection (Design)</h3>
+        <p style="font-size:7.9pt;margin-bottom:4px;">Pseudonymization ≠ anonymization. Overlapping queries can reveal one person via differencing (e.g., <span class="mono">count(A)=25</span> minus <span class="mono">count(A ∧ ¬B)=24</span> ⇒ 1 patient):</p>
+        <ul>
+          <li><strong>Overlap / delta blocking:</strong> Deny queries overlapping &gt;95% with prior actor queries.</li>
+          <li><strong>Complementary suppression:</strong> Mask paired marginal cells whenever a complement falls below 10.</li>
+          <li><strong>Differential privacy budget:</strong> Calibrated Laplace noise with cumulative <span class="mono">ε</span> accounting per user/study.</li>
+          <li><strong>Fixed rounding + Auth/RBAC:</strong> Round counts and add SSO/RBAC/TLS in production (prototype honestly reports <span class="mono">auth_implemented: false</span>).</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>7. Automated Verification &amp; Bad-Input Test Matrix (<span class="mono">pytest -v</span>: 9 / 9 Passed)</h2>
+    <table>
+      <thead>
+        <tr><th>Scenario / Test</th><th>Expected Behaviour</th><th>Actual Result</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Missing or empty CSV input file</td><td>Fail loudly before corrupting Gold DB</td><td>Raises <span class="mono">IngestionError</span> cleanly</td><td><span class="badge-ok">PASS</span></td></tr>
+        <tr><td>Wrong HbA1c unit (<span class="mono">mmol/mol</span>)</td><td>Reject instead of guessing conversion</td><td>Quarantined as <span class="mono">unsupported_hba1c_unit</span></td><td><span class="badge-ok">PASS</span></td></tr>
+        <tr><td>Impossible date (<span class="mono">1990-02-30</span>, <span class="mono">2021-13-01</span>) &amp; <span class="mono">STOP &lt; START</span></td><td>Quarantine with source file + line #</td><td>Logged in rejection ledger (0 silent drops)</td><td><span class="badge-ok">PASS</span></td></tr>
+        <tr><td>Unknown <span class="mono">PATIENT</span> reference &amp; missing <span class="mono">BIRTHDATE</span></td><td>Reject orphan FK &amp; blank DOB</td><td>Rejected as <span class="mono">unknown_patient</span> / <span class="mono">missing_birth_date</span></td><td><span class="badge-ok">PASS</span></td></tr>
+        <tr><td>Exact duplicate rows</td><td>Keep earliest row, reject duplicates</td><td>1,249 real obs duplicates logged &amp; removed</td><td><span class="badge-ok">PASS</span></td></tr>
+        <tr><td>Age 17 vs 18, leap-year DOB, same-day vs later-day, <span class="mono">5.7</span> vs <span class="mono">&gt;5.7</span></td><td>Exact calendar boundary logic</td><td>Expected cohort count <strong>4</strong> matched exactly</td><td><span class="badge-ok">PASS</span></td></tr>
+        <tr><td>Small cohort (&lt; 10) &amp; SQL injection (<span class="mono">OR 1=1</span>)</td><td>Mask count; reject bad SQL with HTTP 400</td><td>Returns <span class="mono">&lt;10</span>; invalid template/code → <span class="mono">400</span></td><td><span class="badge-ok">PASS</span></td></tr>
+        <tr><td>HMAC stability &amp; date-shift invariance</td><td>Same key → same IDs; shifted count unchanged</td><td>Identical IDs; plain=<strong>66</strong> == shifted=<strong>66</strong></td><td><span class="badge-ok">PASS</span></td></tr>
+        <tr><td>Docs-Only RAG &amp; Admin export</td><td>Cited docs; SQL routing; zero secrets/PII</td><td><span class="mono">patient_records_indexed: false</span>; 0 secrets</td><td><span class="badge-ok">PASS</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2>8. Design Limits &amp; What We Intentionally Left Out</h2>
+    <div class="card">
+      <ul>
+        <li><strong>No Spark / Kafka / Redis / Kubernetes:</strong> ~1.89M rows execute in <strong>13.35s</strong> in a DuckDB + Parquet modular monolith; adding distributed infra would add complexity with zero benefit.</li>
+        <li><strong>No guessed drug or lab conversions:</strong> 8,053 non-metformin medication rows (2.17%) remain explicitly <span class="mono">unmapped</span>, and non-<span class="mono">%</span> HbA1c units are rejected rather than converted speculatively.</li>
+        <li><strong>Authentication omitted:</strong> Clearly disclosed in <span class="mono">GET /api/health</span> (<span class="mono">auth_implemented: false</span>), UI, and <span class="mono">PRIVACY.md</span>; must add SSO/RBAC before production use.</li>
+        <li><strong>Cloud split hosting:</strong> Source CSVs are never uploaded to GitHub or Vercel. Vercel serves the UI + verified zero-PII read-only aggregate snapshot (<span class="mono">53.1 KB</span>); Render blueprint (<span class="mono">Dockerfile</span> + <span class="mono">render.yaml</span>) is ready for persistent backend hosting.</li>
+      </ul>
+    </div>
+
+    <h2>9. AI Usage Log &amp; Human Verification</h2>
+    <table>
+      <thead>
+        <tr><th>Area</th><th>AI Contribution</th><th>Corrections / Rejections / Verification</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Data Profiling</td><td>Wrote stdlib profiler for all 4 real CSVs</td><td>Refused to invent headers/counts before reading actual files; caught 1,249 duplicates, 70 inverted dates, and 4 same-day HbA1c boundary patients.</td></tr>
+        <tr><td>Performance Fix</td><td>Identified DuckDB <span class="mono">executemany</span> bottleneck</td><td>Replaced row-by-row inserts with PyArrow bulk table registration in <span class="mono">gold.py</span> → <strong>6× speedup (82s → 13.35s)</strong>.</td></tr>
+        <tr><td>Correctness &amp; Tests</td><td>Drafted pipeline, API, React UI, and pytest suite</td><td>Fixed ambiguous SQL <span class="mono">CODE</span> alias caught by pytest; cross-checked <strong>66</strong> via independent Python, plain DuckDB, date-shifted DuckDB, and live HTTP API.</td></tr>
+        <tr><td>Video &amp; UI Polish</td><td>Generated real Chrome CDP screenshots + videos</td><td>Caught mid-animation KPI/bar captures &amp; oversized ASS subtitles visually; fixed via <span class="mono">prefers-reduced-motion</span> and pixel-exact 1080p ASS styles.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>10. Deliverables, Live Links &amp; Quick Start</h2>
+    <div class="footer-box">
+      <div class="two-col" style="gap:10px;">
+        <div>
+          <strong>Live Preview (Vercel):</strong> <span class="mono">https://frontend-nine-nu-48.vercel.app</span><br/>
+          <strong>GitHub Repo:</strong> <span class="mono">github.com/Rohityadavxcode/mini-clinical-data-platform</span><br/>
+          <strong>One-Command Start:</strong> <span class="mono">./scripts/start.sh</span> &nbsp;|&nbsp; <strong>Check:</strong> <span class="mono">./scripts/healthcheck.sh</span>
+        </div>
+        <div>
+          <strong>Demo Videos (1080p + Voice + CC):</strong><br/>
+          • 16:9 Walkthrough: <span class="mono">demo-video/cliniq-data-demo.mp4</span> (125s)<br/>
+          • 9:16 Brag Reel: <span class="mono">demo-video/cliniq-data-reel.mp4</span> (58s)
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-meta">
+      <span>CLINIQ DATA — Privacy-First Clinical Research Platform</span>
+      <span>Page 2 of 2 &nbsp;·&nbsp; Zero Source Patient Data Included</span>
+    </div>
+  </div>
+</body>
+</html>

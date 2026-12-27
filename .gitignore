@@ -42,3 +42,6 @@ frontend/.vercel/
 frontend/.env
 frontend/.env.*
 !frontend/.env.example
+
+# Generated video assets (keep scripts local / avoid repo bloat)
+demo-video/
