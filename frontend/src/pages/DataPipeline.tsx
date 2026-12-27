@@ -20,6 +20,7 @@ import {
   formatTimestamp,
 } from "../utils/format";
 import { DataTable, type ColumnDef } from "../components/common/DataTable";
+import { ExampleWalkthrough } from "../components/pipeline/ExampleWalkthrough";
 import {
   Button,
   ConfirmationDialog,
@@ -525,6 +526,9 @@ export default function DataPipeline() {
           </div>
         )}
       </section>
+
+      {/* Example Input -> Output Walkthrough */}
+      <ExampleWalkthrough />
 
       {/* Run History Table */}
       <section className="stack-md">
