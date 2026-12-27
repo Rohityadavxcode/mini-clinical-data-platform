@@ -336,3 +336,51 @@ def test_api_governance_and_validation(tmp_path: Path, monkeypatch: pytest.Monke
     assert small.status_code == 200
     assert small.json()["suppressed"] is True
     assert small.json()["display_count"] == "<10"
+
+
+def test_rag_assistant_and_admin_endpoints(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    pats, conds, meds, obss = _build_valid_cohort(12)
+    src = _write_dataset(tmp_path / "rag_data", pats, conds, meds, obss)
+    storage = tmp_path / "rag_storage"
+    secret = generate_ephemeral_secret()
+    monkeypatch.setenv("PLATFORM_STORAGE_DIR", str(storage))
+    monkeypatch.setenv("MIN_COHORT_SIZE", "10")
+    monkeypatch.setenv("PSEUDONYM_HMAC_SECRET", secret)
+
+    run_pipeline(src, storage_dir=storage)
+    client = TestClient(app)
+
+    # RAG status confirms docs-only indexing (never patient rows)
+    rag_status = client.get("/api/assistant/status").json()
+    assert rag_status["ready"] is True
+    assert rag_status["patient_records_indexed"] is False
+    assert rag_status["llm_sql_generation"] is False
+
+    # Documentation question retrieves cited docs
+    doc_ans = client.post(
+        "/api/assistant/ask",
+        json={"question": "How does HMAC pseudonymization and suppression work?"},
+    )
+    assert doc_ans.status_code == 200
+    assert doc_ans.json()["intent"] == "documentation_rag"
+    assert len(doc_ans.json()["sources"]) >= 1
+
+    # Numeric cohort question routes to approved DuckDB template
+    sql_ans = client.post(
+        "/api/assistant/ask",
+        json={"question": "How many patients with diabetes on metformin had HbA1c above 5.7%?"},
+    )
+    assert sql_ans.status_code == 200
+    assert sql_ans.json()["intent"] == "approved_sql_template"
+    assert sql_ans.json()["query_result"]["count"] == 12
+
+    # Admin overview & export report expose zero secrets and zero raw patient IDs
+    admin = client.get("/api/admin/overview").json()
+    assert admin["gold_db_ready"] is True
+    assert admin["hmac_secret_configured"] is True
+    assert secret not in str(admin)
+
+    export = client.get("/api/admin/export-report").json()
+    assert export["privacy"]["direct_pii_in_gold"] is False
+    assert secret not in str(export)
+    assert "pat-000" not in str(export)

@@ -38,9 +38,10 @@ Permanent engineering memory and continuation document for **Mini Clinical Data 
 - **Documentation:** `README.md`, `docs/ARCHITECTURE.md`, `docs/DATA_DICTIONARY.md`, `docs/PRIVACY.md`, `docs/AI_USAGE_LOG.md`.
 
 ## 5. Current Development Status
-- **Current phase:** v0.2.0 complete (Backend + Medallion ETL + **CLINIQ DATA** React/TS frontend + root engineering docs).
-- **Latest working feature:** End-to-end verified React 19/TypeScript/Vite frontend talking to FastAPI over Vite `/api` proxy with CORS enabled, plus `prd.md`, `architecture.md`, `rule.md`, `phases.md`, `design.md`, `memory.md`, `CHANGELOG.md`, `TASKS.md`.
-- **Verified primary answer:** **`66`** distinct patients (matched independent Python stdlib cross-check, standard Gold run, date-shifted Gold run, live FastAPI response, and proxied Vite `/api` call).
+- **Current phase:** v0.3.0 complete (Medallion ETL + Privacy + FastAPI + **CLINIQ DATA** React/TS UI + Docs-Only BM25 RAG + One-Click Automation).
+- **Latest working feature:** Local BM25 Docs-Only RAG (`12` docs, `66` chunks, `patient_records_indexed: false`) with deterministic DuckDB SQL routing, `AI Assistant` chat page, `scripts/start.sh`, `scripts/healthcheck.sh`, and Admin Automation panel (`quick-run`, `export-report`, live diagnostics).
+- **Verified primary answer:** **`66`** distinct patients (matched Python cross-check, standard Gold run, date-shifted Gold run, FastAPI, Vite `/api` proxy, and RAG SQL router in `64.5 ms`).
+- **Tests:** `.venv/bin/pytest -v` → **9/9 passing** (3.58s); `cd frontend && npm run build` clean (3.67s).
 
 ## 6. Pending Tasks (Optional / Nice-to-have)
 1. Interactive browser visual walkthrough (desktop + mobile widths, zero console errors) and hackathon demo capture.

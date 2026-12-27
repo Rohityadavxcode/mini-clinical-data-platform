@@ -19,6 +19,10 @@ from clinical_platform.queries.templates import (
     get_database_overview,
     read_audit_history,
 )
+from clinical_platform.rag.assistant import DocsRagEngine
+
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+_rag_engine = DocsRagEngine(_REPO_ROOT)
 
 app = FastAPI(
     title="Mini Clinical Data Platform API",
@@ -64,6 +68,26 @@ class PipelineRunRequest(BaseModel):
 class ResearchQueryRequest(BaseModel):
     template_id: str = Field(..., min_length=1, max_length=64)
     parameters: dict[str, Any] = Field(default_factory=dict)
+
+
+class AssistantAskRequest(BaseModel):
+    question: str = Field(..., min_length=2, max_length=500)
+
+
+class QuickRunRequest(BaseModel):
+    enable_date_shift: bool = Field(default=False)
+    date_shift_max_days: int | None = Field(default=None, ge=0, le=3650)
+
+
+def _resolve_default_input_dir() -> Path | None:
+    configured = os.getenv("DEFAULT_INPUT_DIR", "").strip()
+    candidates = [Path(configured)] if configured else []
+    candidates.append(_REPO_ROOT / "data" / "coherent-clinical-data-csv")
+    for cand in candidates:
+        resolved = cand.expanduser().resolve()
+        if resolved.exists() and resolved.is_dir():
+            return resolved
+    return None
 
 
 def _read_json(path: Path) -> dict[str, Any] | None:
@@ -231,3 +255,109 @@ def research_query(req: ResearchQueryRequest) -> dict[str, Any]:
 def research_query_history(limit: int = Query(default=50, ge=1, le=200)) -> dict[str, Any]:
     settings = load_settings()
     return {"items": read_audit_history(settings.audit_log_path, limit=limit)}
+
+
+@app.get("/api/assistant/status")
+def assistant_status() -> dict[str, Any]:
+    return _rag_engine.status()
+
+
+@app.post("/api/assistant/ask")
+def assistant_ask(req: AssistantAskRequest) -> dict[str, Any]:
+    settings = load_settings()
+    try:
+        return _rag_engine.answer(
+            question=req.question.strip(),
+            db_path=settings.db_path,
+            min_cohort_size=settings.min_cohort_size,
+            audit_log_path=settings.audit_log_path,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail="Assistant failed to answer question.") from exc
+
+
+@app.get("/api/admin/overview")
+def admin_overview() -> dict[str, Any]:
+    settings = load_settings()
+    default_dir = _resolve_default_input_dir()
+    db_size_mb = (
+        round(settings.db_path.stat().st_size / (1024 * 1024), 2)
+        if settings.db_path.exists()
+        else 0.0
+    )
+    gold_files = len(list(settings.gold_dir.glob("*.parquet"))) if settings.gold_dir.exists() else 0
+    rej_files = (
+        len(list(settings.rejections_dir.glob("*.parquet")))
+        if settings.rejections_dir.exists()
+        else 0
+    )
+    audit_count = len(read_audit_history(settings.audit_log_path, limit=1000))
+    return {
+        "gold_db_ready": settings.db_path.exists(),
+        "gold_db_size_mb": db_size_mb,
+        "gold_parquet_files": gold_files,
+        "rejection_parquet_files": rej_files,
+        "audit_log_entries": audit_count,
+        "default_dataset_available": default_dir is not None,
+        "default_dataset_name": default_dir.name if default_dir else None,
+        "hmac_secret_configured": bool(settings.hmac_secret),
+        "auth_implemented": False,
+        "rag": _rag_engine.status(),
+    }
+
+
+@app.post("/api/pipeline/quick-run", status_code=202)
+def quick_pipeline_run(req: QuickRunRequest, background_tasks: BackgroundTasks) -> dict[str, Any]:
+    """One-click admin automation to re-run ETL against the configured default dataset."""
+    global _pipeline_active
+    default_dir = _resolve_default_input_dir()
+    if default_dir is None:
+        raise HTTPException(
+            status_code=404,
+            detail="No default dataset folder found. Set DEFAULT_INPUT_DIR or use POST /api/pipeline/run.",
+        )
+
+    with _pipeline_thread_lock:
+        if _pipeline_active:
+            raise HTTPException(status_code=409, detail="A pipeline run is already in progress.")
+        _pipeline_active = True
+
+    try:
+        background_tasks.add_task(
+            _run_pipeline_bg,
+            str(default_dir),
+            req.enable_date_shift,
+            req.date_shift_max_days,
+        )
+    except Exception as exc:
+        with _pipeline_thread_lock:
+            _pipeline_active = False
+        raise HTTPException(status_code=500, detail="Failed to schedule quick pipeline run.") from exc
+
+    return {
+        "status": "accepted",
+        "message": f"Quick pipeline run started for '{default_dir.name}'.",
+        "input_dir_name": default_dir.name,
+        "date_shift_enabled": req.enable_date_shift,
+    }
+
+
+@app.get("/api/admin/export-report")
+def export_governance_report() -> dict[str, Any]:
+    """Return a non-PII governance & quality bundle safe to share with judges/reviewers."""
+    settings = load_settings()
+    quality = _read_json(settings.reports_dir / "quality_summary.json")
+    if quality is None:
+        raise HTTPException(status_code=404, detail="No pipeline report available yet.")
+    return {
+        "platform": "CLINIQ DATA — Mini Clinical Data Platform",
+        "privacy": {
+            "pseudonymization": "HMAC-SHA256 (env-keyed, zero hardcoded secrets)",
+            "min_cohort_size": settings.min_cohort_size,
+            "direct_pii_in_gold": False,
+            "auth_implemented": False,
+        },
+        "rag": _rag_engine.status(),
+        "quality_summary": quality,
+        "recent_audit_entries": read_audit_history(settings.audit_log_path, limit=25),
+    }

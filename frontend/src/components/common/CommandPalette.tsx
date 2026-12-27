@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   Activity,
   ArrowRight,
+  Bot,
   Copy,
   FlaskConical,
   LayoutDashboard,
@@ -80,10 +81,18 @@ export function CommandPalette({ open, onClose, onRefreshStatus }: CommandPalett
         run: () => navigate("/privacy"),
       },
       {
+        id: "nav-assistant",
+        group: "Navigate",
+        label: "AI Assistant (Docs RAG)",
+        hint: "Cited docs answers & SQL-routed counts",
+        icon: Bot,
+        run: () => navigate("/assistant"),
+      },
+      {
         id: "nav-settings",
         group: "Navigate",
-        label: "Settings",
-        hint: "API endpoint & live health probe",
+        label: "Settings & Automation",
+        hint: "Quick run, export report & health probe",
         icon: Settings,
         run: () => navigate("/settings"),
       },

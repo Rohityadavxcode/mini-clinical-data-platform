@@ -160,3 +160,43 @@ export interface QueryAuditItem {
 export interface QueryHistoryResponse {
   items: QueryAuditItem[];
 }
+
+export interface AssistantStatusResponse {
+  ready: boolean;
+  mode: string;
+  documents_indexed: number;
+  chunks_indexed: number;
+  files: string[];
+  patient_records_indexed: boolean;
+  llm_sql_generation: boolean;
+}
+
+export interface AssistantSource {
+  doc_path: string;
+  heading: string;
+  score: number;
+  excerpt: string;
+}
+
+export interface AssistantAskResponse {
+  question: string;
+  intent: "documentation_rag" | "approved_sql_template";
+  answer: string;
+  sources: AssistantSource[];
+  query_result: ResearchQueryResponse | null;
+  elapsed_ms: number;
+  patient_records_indexed: boolean;
+}
+
+export interface AdminOverviewResponse {
+  gold_db_ready: boolean;
+  gold_db_size_mb: number;
+  gold_parquet_files: number;
+  rejection_parquet_files: number;
+  audit_log_entries: number;
+  default_dataset_available: boolean;
+  default_dataset_name: string | null;
+  hmac_secret_configured: boolean;
+  auth_implemented: boolean;
+  rag: AssistantStatusResponse;
+}

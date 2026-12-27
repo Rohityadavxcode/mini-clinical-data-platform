@@ -8,6 +8,7 @@ const DataPipeline = lazy(() => import("../pages/DataPipeline"));
 const DataQuality = lazy(() => import("../pages/DataQuality"));
 const ResearchWorkspace = lazy(() => import("../pages/ResearchWorkspace"));
 const PrivacyGovernance = lazy(() => import("../pages/PrivacyGovernance"));
+const Assistant = lazy(() => import("../pages/Assistant"));
 const Settings = lazy(() => import("../pages/Settings"));
 
 export function AppRoutes() {
@@ -52,6 +53,14 @@ export function AppRoutes() {
             element={
               <Suspense fallback={<LoadingSkeleton />}>
                 <PrivacyGovernance />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/assistant"
+            element={
+              <Suspense fallback={<LoadingSkeleton cards={2} />}>
+                <Assistant />
               </Suspense>
             }
           />

@@ -375,10 +375,18 @@ export default function Overview() {
               <strong className="tabular">{report.primary_query.display_count}</strong> distinct patients
               (threshold ≥ {report.primary_query.suppression_threshold}).
             </div>
-            <Link to="/research" className="btn btn-primary" style={{ textDecoration: "none" }}>
-              Open Research Workspace
-              <ArrowRight size={14} aria-hidden="true" />
-            </Link>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              <Link to="/assistant" className="btn btn-secondary" style={{ textDecoration: "none" }}>
+                Ask AI Assistant
+              </Link>
+              <Link to="/settings" className="btn btn-secondary" style={{ textDecoration: "none" }}>
+                Admin Automation
+              </Link>
+              <Link to="/research" className="btn btn-primary" style={{ textDecoration: "none" }}>
+                Open Research Workspace
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </>
       )}

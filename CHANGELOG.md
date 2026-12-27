@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.3.0] - 2026-12-27
+### Added
+- **Local Docs-Only RAG Engine (`src/clinical_platform/rag/assistant.py`):**
+  - BM25 retrieval + domain synonym expansion strictly over 12 project markdown docs (66 chunks). Never indexes patient records or generates arbitrary SQL.
+  - Automatically routes numeric cohort questions to approved DuckDB SQL templates with server-side `<10` suppression.
+  - Added `GET /api/assistant/status` and `POST /api/assistant/ask`.
+- **AI Assistant Page (`frontend/src/pages/Assistant.tsx`):** Clean chat UI with citations, live inline SQL result card, copy button, suggested questions, sidebar & `⌘K` Command Palette integration.
+- **One-Click Automation & Admin Tools:**
+  - Added `scripts/start.sh` (auto `.env` secret generation, auto-ETL if Gold DB missing, launches backend + frontend together) and `scripts/healthcheck.sh`.
+  - Added `GET /api/admin/overview`, `POST /api/pipeline/quick-run`, and `GET /api/admin/export-report` (non-PII JSON bundle).
+  - Upgraded `Settings.tsx` into Settings & Admin Automation with live diagnostics, one-click quick re-run, and one-click report export.
+  - Added quick-action buttons on `Overview.tsx`.
+- **UI/UX Enhancements (`v0.2.1`):** `Ctrl+K` Command Palette, dark executive hero cohort card, animated interactive funnel, live query presets (incl. `<10` suppression test), clickable KPI links, copyable Run ID, and non-PII CSV export.
+
+### Verified
+- `.venv/bin/pytest -v`: **9 passed** (3.58s).
+- `cd frontend && npm run build`: clean (3.67s).
+- `./scripts/healthcheck.sh` and live proxied RAG query (`66`, `64.5 ms`, `patient_records_indexed: false`).
+
 ## [0.2.0] - 2026-12-27
 ### Added
 - **CLINIQ DATA React/TypeScript Frontend (`frontend/`):**

@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Activity,
+  Bot,
   ChevronRight,
   FlaskConical,
   LayoutDashboard,
@@ -34,6 +35,7 @@ const NAV_ITEMS: NavItemConfig[] = [
   { to: "/quality", label: "Data Quality", icon: SlidersHorizontal },
   { to: "/research", label: "Research Workspace", icon: FlaskConical },
   { to: "/privacy", label: "Privacy & Governance", icon: ShieldCheck },
+  { to: "/assistant", label: "AI Assistant", icon: Bot },
   { to: "/settings", label: "Settings", icon: Settings },
 ];
 
@@ -43,6 +45,7 @@ const ROUTE_LABELS: Record<string, string> = {
   "/quality": "Data Quality",
   "/research": "Research Workspace",
   "/privacy": "Privacy & Governance",
+  "/assistant": "AI Assistant",
   "/settings": "Settings",
 };
 
