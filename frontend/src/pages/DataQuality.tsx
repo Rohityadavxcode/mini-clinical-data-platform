@@ -13,12 +13,14 @@ import {
   AlertTriangle,
   CalendarX2,
   CopyCheck,
+  Download,
   RefreshCw,
   Ruler,
   UserX,
 } from "lucide-react";
 import { fetchQualitySummary } from "../services/quality";
 import { useAsyncData } from "../hooks/useAsyncData";
+import { useToast } from "../hooks/useToast";
 import {
   formatNumber,
   formatPercent,
@@ -59,6 +61,7 @@ function classifyCategory(reason: string): string {
 }
 
 export default function DataQuality() {
+  const { notify } = useToast();
   const qualityRes = useAsyncData((s) => fetchQualitySummary(s), []);
   const [fileFilter, setFileFilter] = useState("all");
   const [categoryFilter, setCategoryFilter] = useState("all");
@@ -192,6 +195,22 @@ export default function DataQuality() {
   const medNorm = report.tables.medications?.drug_normalization ?? {};
   const obsStats = report.tables.observations;
 
+  const exportRejectionsCsv = () => {
+    const header = "source_file,reason,category,severity,rejected_rows,explanation";
+    const lines = filteredRows.map(
+      (r) =>
+        `"${r.sourceFile}","${r.reason}","${r.category}","${r.severity}",${r.count},"${r.explanation.replace(/"/g, '""')}"`
+    );
+    const blob = new Blob([[header, ...lines].join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `cliniq-quality-summary-${report.run_id}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    notify("success", "Exported CSV summary", `${filteredRows.length} non-PII rejection group(s)`);
+  };
+
   return (
     <div className="stack-lg">
       <div className="page-header">
@@ -202,6 +221,10 @@ export default function DataQuality() {
           </p>
         </div>
         <div className="page-meta">
+          <Button variant="secondary" onClick={exportRejectionsCsv} disabled={filteredRows.length === 0}>
+            <Download size={14} aria-hidden="true" />
+            Export Summary CSV
+          </Button>
           <Button variant="secondary" onClick={qualityRes.refetch}>
             <RefreshCw size={14} aria-hidden="true" />
             Refresh
@@ -313,7 +336,25 @@ export default function DataQuality() {
       <section className="stack-md">
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
           <h2 className="section-title" style={{ margin: 0 }}>Rejection Reasons Ledger</h2>
-          <div className="toolbar">
+          <div className="chip-row" aria-label="Quick category filters">
+            {[
+              { value: "all", label: "All" },
+              { value: "Duplicates", label: "Duplicates" },
+              { value: "Dates", label: "Dates" },
+              { value: "Lab Units & Values", label: "Lab Units" },
+            ].map((chip) => (
+              <button
+                key={chip.value}
+                type="button"
+                className={`chip ${categoryFilter === chip.value ? "active" : ""}`}
+                onClick={() => setCategoryFilter(chip.value)}
+              >
+                {chip.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="toolbar">
             <SearchBar
               value={search}
               onChange={setSearch}
@@ -357,7 +398,6 @@ export default function DataQuality() {
                 { value: "low", label: "Low" },
               ]}
             />
-          </div>
         </div>
         <DataTable
           columns={columns}

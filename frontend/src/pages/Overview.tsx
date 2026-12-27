@@ -15,6 +15,7 @@ import {
 import {
   ArrowRight,
   CheckCircle2,
+  Copy,
   Database,
   RefreshCw,
   ShieldAlert,
@@ -23,6 +24,7 @@ import {
 import { fetchPipelineStatus } from "../services/pipeline";
 import { fetchQualitySummary } from "../services/quality";
 import { useAsyncData } from "../hooks/useAsyncData";
+import { useToast } from "../hooks/useToast";
 import {
   formatNumber,
   formatPercent,
@@ -43,6 +45,7 @@ import {
 const TABLE_ORDER = ["patients", "conditions", "medications", "observations"];
 
 export default function Overview() {
+  const { notify } = useToast();
   const statusRes = useAsyncData((s) => fetchPipelineStatus(s), []);
   const qualityRes = useAsyncData((s) => fetchQualitySummary(s), []);
 
@@ -127,9 +130,18 @@ export default function Overview() {
         </div>
         <div className="page-meta">
           {report && (
-            <StatusBadge tone="info">
+            <button
+              type="button"
+              className="copy-pill"
+              onClick={() => {
+                navigator.clipboard?.writeText(report.run_id).catch(() => {});
+                notify("success", "Run ID copied", report.run_id);
+              }}
+              title="Click to copy run ID"
+            >
               Run <span className="mono">{report.run_id}</span>
-            </StatusBadge>
+              <Copy size={12} aria-hidden="true" />
+            </button>
           )}
           <Button variant="secondary" onClick={handleRefresh}>
             <RefreshCw size={14} aria-hidden="true" />
@@ -173,45 +185,53 @@ export default function Overview() {
       ) : (
         <>
           <div className="grid-4">
-            <StatCard
-              label="Total Records"
-              value={<CountUp value={totals!.input_rows} />}
-              hint="Across 4 synthetic CSV files"
-              icon={<Database size={16} />}
-            />
-            <StatCard
-              label="Accepted Records"
-              value={<CountUp value={totals!.accepted_rows} />}
-              hint={`${formatPercent(totals!.accepted_rows, totals!.input_rows)} promoted to Gold`}
-              icon={<CheckCircle2 size={16} />}
-              badge={<StatusBadge tone="success">Clean</StatusBadge>}
-            />
-            <StatCard
-              label="Rejected Records"
-              value={<CountUp value={totals!.rejected_rows} />}
-              hint={
-                prevDelta === null
-                  ? "Quarantined with reason codes"
-                  : `${prevDelta >= 0 ? "+" : ""}${prevDelta} vs previous run`
-              }
-              icon={<ShieldAlert size={16} />}
-              badge={
-                <StatusBadge tone={totals!.rejected_rows > 0 ? "warning" : "success"}>
-                  Audited
-                </StatusBadge>
-              }
-            />
-            <StatCard
-              label="Data Quality Status"
-              value={`${acceptanceRate.toFixed(2)}%`}
-              hint={`Primary cohort: ${report.primary_query.display_count} patients`}
-              icon={<Sparkles size={16} />}
-              badge={
-                <StatusBadge tone={qualityTone}>
-                  {qualityTone === "success" ? "Healthy" : qualityTone === "warning" ? "Review" : "Degraded"}
-                </StatusBadge>
-              }
-            />
+            <Link to="/pipeline" className="stat-link" title="Inspect source ingestion pipeline">
+              <StatCard
+                label="Total Records"
+                value={<CountUp value={totals!.input_rows} />}
+                hint="Across 4 synthetic CSV files →"
+                icon={<Database size={16} />}
+              />
+            </Link>
+            <Link to="/pipeline" className="stat-link" title="View Gold promotion details">
+              <StatCard
+                label="Accepted Records"
+                value={<CountUp value={totals!.accepted_rows} />}
+                hint={`${formatPercent(totals!.accepted_rows, totals!.input_rows)} promoted to Gold →`}
+                icon={<CheckCircle2 size={16} />}
+                badge={<StatusBadge tone="success">Clean</StatusBadge>}
+              />
+            </Link>
+            <Link to="/quality" className="stat-link" title="Inspect rejection reasons ledger">
+              <StatCard
+                label="Rejected Records"
+                value={<CountUp value={totals!.rejected_rows} />}
+                hint={
+                  prevDelta === null
+                    ? "Quarantined with reason codes →"
+                    : `${prevDelta >= 0 ? "+" : ""}${prevDelta} vs previous run →`
+                }
+                icon={<ShieldAlert size={16} />}
+                badge={
+                  <StatusBadge tone={totals!.rejected_rows > 0 ? "warning" : "success"}>
+                    Audited
+                  </StatusBadge>
+                }
+              />
+            </Link>
+            <Link to="/research" className="stat-link" title="Open Research Workspace">
+              <StatCard
+                label="Data Quality Status"
+                value={`${acceptanceRate.toFixed(2)}%`}
+                hint={`Primary cohort: ${report.primary_query.display_count} patients →`}
+                icon={<Sparkles size={16} />}
+                badge={
+                  <StatusBadge tone={qualityTone}>
+                    {qualityTone === "success" ? "Healthy" : qualityTone === "warning" ? "Review" : "Degraded"}
+                  </StatusBadge>
+                }
+              />
+            </Link>
           </div>
 
           <div className="grid-2">

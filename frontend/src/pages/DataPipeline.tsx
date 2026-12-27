@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   CheckCircle2,
   CircleDot,
@@ -378,52 +379,61 @@ export default function DataPipeline() {
         </div>
 
         {/* Stage Detail Inspector */}
-        <div className="card">
-          <div className="card-header">
-            <div>
-              <h3 className="card-title">{selectedStage.title} Stage Details</h3>
-              <p className="card-description">{selectedStage.description}</p>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={selectedStage.id}
+            className="card"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.16 }}
+          >
+            <div className="card-header">
+              <div>
+                <h3 className="card-title">{selectedStage.title} Stage Details</h3>
+                <p className="card-description">{selectedStage.description}</p>
+              </div>
+              <StatusBadge
+                tone={
+                  (selectedStage.status === "succeeded"
+                    ? "success"
+                    : selectedStage.status === "running"
+                      ? "info"
+                      : selectedStage.status === "failed"
+                        ? "error"
+                        : "neutral") as BadgeTone
+                }
+              >
+                {selectedStage.status}
+              </StatusBadge>
             </div>
-            <StatusBadge
-              tone={
-                (selectedStage.status === "succeeded"
-                  ? "success"
-                  : selectedStage.status === "running"
-                    ? "info"
-                    : selectedStage.status === "failed"
-                      ? "error"
-                      : "neutral") as BadgeTone
-              }
-            >
-              {selectedStage.status}
-            </StatusBadge>
-          </div>
-          <div className="grid-4">
-            <div>
-              <div className="stat-label">Records Processed</div>
-              <div style={{ fontWeight: 600, fontSize: 16 }} className="tabular">
-                {formatNumber(selectedStage.processed)}
+            <div className="grid-4">
+              <div>
+                <div className="stat-label">Records Processed</div>
+                <div style={{ fontWeight: 600, fontSize: 16 }} className="tabular">
+                  {formatNumber(selectedStage.processed)}
+                </div>
+              </div>
+              <div>
+                <div className="stat-label">Records Rejected</div>
+                <div style={{ fontWeight: 600, fontSize: 16 }} className="tabular">
+                  {selectedStage.rejected !== null ? formatNumber(selectedStage.rejected) : "—"}
+                </div>
+              </div>
+              <div>
+                <div className="stat-label">Run Started</div>
+                <div style={{ fontSize: 13 }}>{formatTimestamp(selectedStage.startedAt)}</div>
+              </div>
+              <div>
+                <div className="stat-label">Run Completed</div>
+                <div style={{ fontSize: 13 }}>{formatTimestamp(selectedStage.completedAt)}</div>
               </div>
             </div>
-            <div>
-              <div className="stat-label">Records Rejected</div>
-              <div style={{ fontWeight: 600, fontSize: 16 }} className="tabular">
-                {selectedStage.rejected !== null ? formatNumber(selectedStage.rejected) : "—"}
-              </div>
-            </div>
-            <div>
-              <div className="stat-label">Run Started</div>
-              <div style={{ fontSize: 13 }}>{formatTimestamp(selectedStage.startedAt)}</div>
-            </div>
-            <div>
-              <div className="stat-label">Run Completed</div>
-              <div style={{ fontSize: 13 }}>{formatTimestamp(selectedStage.completedAt)}</div>
-            </div>
-          </div>
-          <p style={{ margin: "12px 0 0", fontSize: 12, color: "var(--color-text-secondary)" }}>
-            Note: the backend records overall run start/completion timestamps rather than separate per-stage durations.
-          </p>
-        </div>
+            <p style={{ margin: "12px 0 0", fontSize: 12, color: "var(--color-text-secondary)" }}>
+              Note: the backend records overall run start/completion timestamps rather than separate per-stage durations.
+            </p>
+          </motion.div>
+        </AnimatePresence>
       </section>
 
       {/* Trigger Pipeline Run */}

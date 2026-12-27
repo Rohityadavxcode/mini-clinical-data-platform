@@ -9,6 +9,7 @@ import {
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
+  Search,
   Settings,
   ShieldCheck,
   SlidersHorizontal,
@@ -17,6 +18,7 @@ import {
 import { fetchPipelineStatus } from "../../services/pipeline";
 import { useAsyncData } from "../../hooks/useAsyncData";
 import { formatTimestamp } from "../../utils/format";
+import { CommandPalette } from "../common/CommandPalette";
 import { IconButton, StatusBadge } from "../common/ui";
 
 interface NavItemConfig {
@@ -47,6 +49,7 @@ const ROUTE_LABELS: Record<string, string> = {
 export function AppShell() {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [cmdOpen, setCmdOpen] = useState(false);
   const location = useLocation();
 
   const statusQuery = useAsyncData((signal) => fetchPipelineStatus(signal), []);
@@ -54,6 +57,17 @@ export function AppShell() {
   useEffect(() => {
     setMobileOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCmdOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   const currentLabel = ROUTE_LABELS[location.pathname] ?? "Overview";
   const latest = statusQuery.data?.latest;
@@ -179,8 +193,18 @@ export function AppShell() {
             </nav>
           </div>
           <div className="topbar-right">
+            <button
+              type="button"
+              className="cmd-trigger"
+              onClick={() => setCmdOpen(true)}
+              aria-label="Open command palette"
+            >
+              <Search size={14} aria-hidden="true" />
+              <span className="cmd-trigger-text">Quick jump...</span>
+              <kbd className="kbd">⌘K</kbd>
+            </button>
             <StatusBadge tone={statusTone} dot>
-              {statusLabel}
+              <span className={latest?.status === "running" ? "pulse-text" : undefined}>{statusLabel}</span>
             </StatusBadge>
             <span className="topbar-timestamp" style={{ fontSize: 12, color: "var(--color-text-secondary)" }}>
               Updated: {formatTimestamp(latest?.completed_at ?? statusQuery.lastUpdated)}
@@ -202,6 +226,12 @@ export function AppShell() {
           </AnimatePresence>
         </main>
       </div>
+
+      <CommandPalette
+        open={cmdOpen}
+        onClose={() => setCmdOpen(false)}
+        onRefreshStatus={statusQuery.refetch}
+      />
     </div>
   );
 }

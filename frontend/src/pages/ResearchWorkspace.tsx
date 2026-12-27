@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { FlaskConical, Play, RefreshCw, ShieldCheck } from "lucide-react";
+import { motion } from "framer-motion";
+import { Copy, FlaskConical, Play, RefreshCw, ShieldCheck, Sparkles } from "lucide-react";
 import {
   executeResearchTemplate,
   fetchMetforminCohort,
@@ -11,6 +12,7 @@ import { useAsyncData } from "../hooks/useAsyncData";
 import { useToast } from "../hooks/useToast";
 import type { QueryAuditItem, ResearchQueryResponse } from "../types/api";
 import { formatTimestamp } from "../utils/format";
+import { CountUp } from "../components/common/CountUp";
 import { DataTable, type ColumnDef } from "../components/common/DataTable";
 import {
   Button,
@@ -34,29 +36,18 @@ export default function ResearchWorkspace() {
   const [unitParam, setUnitParam] = useState("%");
   const [minValParam, setMinValParam] = useState("5.7");
   const [running, setRunning] = useState(false);
+  const [selectedFunnelIdx, setSelectedFunnelIdx] = useState(4);
   const [customResult, setCustomResult] = useState<{
     data: ResearchQueryResponse;
     elapsedMs: number;
   } | null>(null);
   const [customError, setCustomError] = useState<string | null>(null);
 
-  const handleRunTemplate = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const runTemplateCall = async (templateId: string, params: Record<string, string | number>) => {
     setRunning(true);
     setCustomError(null);
-    const params: Record<string, string | number> = {};
-    if (selectedTemplate === "count_by_condition") {
-      params.code = codeParam.trim();
-    } else if (selectedTemplate === "count_by_generic_drug") {
-      params.generic_name = drugParam.trim();
-    } else if (selectedTemplate === "count_by_lab_threshold") {
-      params.loinc_code = loincParam.trim();
-      params.unit = unitParam.trim();
-      params.min_value = Number(minValParam);
-    }
-
     try {
-      const res = await executeResearchTemplate(selectedTemplate, params);
+      const res = await executeResearchTemplate(templateId, params);
       setCustomResult(res);
       historyRes.refetch();
       notify(
@@ -73,6 +64,38 @@ export default function ResearchWorkspace() {
     } finally {
       setRunning(false);
     }
+  };
+
+  const handleRunTemplate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const params: Record<string, string | number> = {};
+    if (selectedTemplate === "count_by_condition") {
+      params.code = codeParam.trim();
+    } else if (selectedTemplate === "count_by_generic_drug") {
+      params.generic_name = drugParam.trim();
+    } else if (selectedTemplate === "count_by_lab_threshold") {
+      params.loinc_code = loincParam.trim();
+      params.unit = unitParam.trim();
+      params.min_value = Number(minValParam);
+    }
+    await runTemplateCall(selectedTemplate, params);
+  };
+
+  const applyPreset = async (
+    label: string,
+    templateId: string,
+    params: Record<string, string | number>
+  ) => {
+    setSelectedTemplate(templateId);
+    if (templateId === "count_by_condition" && typeof params.code === "string") setCodeParam(params.code);
+    if (templateId === "count_by_generic_drug" && typeof params.generic_name === "string") setDrugParam(params.generic_name);
+    if (templateId === "count_by_lab_threshold") {
+      setLoincParam(String(params.loinc_code ?? "4548-4"));
+      setUnitParam(String(params.unit ?? "%"));
+      setMinValParam(String(params.min_value ?? "5.7"));
+    }
+    notify("info", `Running preset: ${label}`);
+    await runTemplateCall(templateId, params);
   };
 
   const auditColumns: ColumnDef<QueryAuditItem>[] = [
@@ -128,13 +151,39 @@ export default function ResearchWorkspace() {
   const maxFunnel = funnel?.total_patients.count ?? 1;
   const funnelSteps = funnel
     ? [
-        { label: "Total valid patients", item: funnel.total_patients },
-        { label: "Diabetes (SNOMED 44054006)", item: funnel.diabetes_44054006 },
-        { label: "Any metformin prescription", item: funnel.metformin_any },
-        { label: "Adult (≥18) + Diabetes + Metformin", item: funnel.adult_diabetes_and_metformin },
-        { label: "HbA1c > 5.7% after first metformin", item: funnel.qualifying_post_metformin_hba1c_gt_5_7 },
+        {
+          label: "Total valid patients",
+          rule: "All unique accepted rows in Gold patients table (zero duplicate IDs, valid BIRTHDATE).",
+          item: funnel.total_patients,
+        },
+        {
+          label: "Diabetes (SNOMED 44054006)",
+          rule: "Exact match on conditions.code = '44054006' AND description = 'Diabetes' on any date.",
+          item: funnel.diabetes_44054006,
+        },
+        {
+          label: "Any metformin prescription",
+          rule: "At least one medication row normalized to generic_name = 'metformin' (RxNorm 860975).",
+          item: funnel.metformin_any,
+        },
+        {
+          label: "Adult (≥18) + Diabetes + Metformin",
+          rule: "Exact calendar age ≥ 18 on earliest metformin START date (leap-year birthday safe).",
+          item: funnel.adult_diabetes_and_metformin,
+        },
+        {
+          label: "HbA1c > 5.7% after first metformin",
+          rule: "At least one LOINC 4548-4 (%) > 5.7 strictly after the first metformin calendar date.",
+          item: funnel.qualifying_post_metformin_hba1c_gt_5_7,
+        },
       ]
     : [];
+
+  const handleCopySummary = () => {
+    const text = `CLINIQ DATA — Primary Research Result\nQuestion: Patients >=18 at first metformin, Diabetes (44054006), HbA1c > 5.7% strictly after first metformin date.\nResult: ${cohort.display_count} distinct patients (suppressed=${cohort.suppressed}, threshold>=${cohort.suppression_threshold})\nRun ID: ${qualityRes.data?.latest.run_id ?? "n/a"} | Executed: ${cohort.executed_at}`;
+    navigator.clipboard?.writeText(text).catch(() => {});
+    notify("success", "Research summary copied", "Ready to paste into your demo notes.");
+  };
 
   const secondaryTemplates = (templatesRes.data?.templates ?? []).filter(
     (t) => t.template_id !== "metformin_hba1c"
@@ -150,6 +199,10 @@ export default function ResearchWorkspace() {
           </p>
         </div>
         <div className="page-meta">
+          <Button variant="secondary" onClick={handleCopySummary}>
+            <Copy size={14} aria-hidden="true" />
+            Copy Summary
+          </Button>
           <Button
             variant="secondary"
             onClick={() => {
@@ -163,55 +216,64 @@ export default function ResearchWorkspace() {
         </div>
       </div>
 
-      {/* Primary Research Question Card */}
-      <section className="card stack-md">
-        <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
-          <div style={{ maxWidth: 760 }}>
-            <div style={{ display: "inline-flex", alignItems: "center", gap: 7, fontSize: 12, fontWeight: 600, color: "var(--color-primary-dark)", marginBottom: 8 }}>
-              <FlaskConical size={14} aria-hidden="true" />
-              PRIMARY COHORT QUESTION
+      {/* Executive Hero Research Card */}
+      <section className="hero-cohort stack-md">
+        <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 20, flexWrap: "wrap" }}>
+          <div style={{ maxWidth: 740 }}>
+            <div className="hero-cohort-label" style={{ marginBottom: 12 }}>
+              <FlaskConical size={13} aria-hidden="true" />
+              PRIMARY COHORT QUESTION · DETERMINISTIC DUCKDB SQL
             </div>
-            <h2 style={{ margin: 0, fontSize: 18, fontWeight: 600, lineHeight: 1.4, color: "var(--color-text)" }}>
+            <h2 style={{ margin: 0, fontSize: 19, fontWeight: 600, lineHeight: 1.45, color: "#f8fafc" }}>
               &ldquo;How many patients aged 18 or over when they started metformin, with type 2 diabetes,
               had at least one HbA1c above 5.7% after their first metformin date?&rdquo;
             </h2>
           </div>
-          <div
-            style={{
-              minWidth: 180,
-              padding: "14px 18px",
-              borderRadius: 10,
-              background: "var(--color-bg)",
-              border: "1px solid var(--color-border)",
-              textAlign: "right",
-            }}
-          >
-            <div className="stat-label">Qualifying Patients</div>
-            <div style={{ fontSize: 34, fontWeight: 700, letterSpacing: "-0.03em", color: cohort.suppressed ? "var(--color-warning)" : "var(--color-text)" }} className="tabular">
-              {cohort.display_count}
+          <div className="hero-cohort-kpi">
+            <div style={{ fontSize: 12, color: "#cbd5e1", fontWeight: 500 }}>Qualifying Distinct Patients</div>
+            <div
+              style={{
+                fontSize: 40,
+                fontWeight: 700,
+                letterSpacing: "-0.04em",
+                lineHeight: 1.15,
+                margin: "4px 0 8px",
+                color: cohort.suppressed ? "#fde68a" : "#ffffff",
+              }}
+              className="tabular"
+            >
+              {cohort.count !== null ? <CountUp value={cohort.count} /> : cohort.display_count}
             </div>
-            <StatusBadge tone={cohort.suppressed ? "warning" : "success"} dot>
+            <span
+              className="badge"
+              style={{
+                background: cohort.suppressed ? "rgba(217, 119, 6, 0.25)" : "rgba(22, 163, 74, 0.25)",
+                color: cohort.suppressed ? "#fde68a" : "#bbf7d0",
+                borderColor: cohort.suppressed ? "rgba(253, 230, 138, 0.35)" : "rgba(187, 247, 208, 0.35)",
+              }}
+            >
+              <span className="badge-dot" aria-hidden="true" />
               {cohort.suppressed ? `Suppressed (<${cohort.suppression_threshold})` : `Threshold ≥ ${cohort.suppression_threshold}`}
-            </StatusBadge>
+            </span>
           </div>
         </div>
 
-        <div className="grid-3" style={{ paddingTop: 6, borderTop: "1px solid var(--color-border)" }}>
+        <div className="hero-cohort-meta">
           <div>
-            <div className="stat-label">Pipeline Run ID</div>
-            <div className="mono" style={{ fontWeight: 600 }}>
+            <div style={{ fontSize: 11.5, color: "#94a3b8" }}>Pipeline Run ID</div>
+            <div className="mono" style={{ fontWeight: 600, color: "#f8fafc", marginTop: 2 }}>
               {qualityRes.data?.latest.run_id ?? "—"}
             </div>
           </div>
           <div>
-            <div className="stat-label">Round-Trip Time (measured)</div>
-            <div className="tabular" style={{ fontWeight: 600 }}>
+            <div style={{ fontSize: 11.5, color: "#94a3b8" }}>Round-Trip Latency (measured)</div>
+            <div className="tabular" style={{ fontWeight: 600, color: "#f8fafc", marginTop: 2 }}>
               {primaryRes.elapsedMs !== null ? `${primaryRes.elapsedMs} ms` : "—"}
             </div>
           </div>
           <div>
-            <div className="stat-label">Executed At</div>
-            <div style={{ fontSize: 13 }}>{formatTimestamp(cohort.executed_at)}</div>
+            <div style={{ fontSize: 11.5, color: "#94a3b8" }}>Executed At</div>
+            <div style={{ fontSize: 13, color: "#e2e8f0", marginTop: 2 }}>{formatTimestamp(cohort.executed_at)}</div>
           </div>
         </div>
 
@@ -247,31 +309,49 @@ export default function ResearchWorkspace() {
           </div>
         </section>
 
-        {/* Cohort Funnel */}
+        {/* Interactive Cohort Funnel */}
         <section className="card stack-md">
           <div>
-            <h3 className="card-title">Cohort Funnel Breakdown</h3>
-            <p className="card-description">Step-by-step distinct patient counts (each step respects server-side &lt;10 suppression).</p>
+            <h3 className="card-title">Interactive Cohort Funnel</h3>
+            <p className="card-description">Click any step to inspect the exact inclusion rule applied.</p>
           </div>
           <div>
-            {funnelSteps.map((step) => {
+            {funnelSteps.map((step, idx) => {
               const pct =
                 step.item.count !== null && maxFunnel > 0
                   ? Math.max((step.item.count / maxFunnel) * 100, step.item.count > 0 ? 2 : 0)
                   : 0;
               return (
-                <div className="funnel-row" key={step.label}>
-                  <span style={{ fontSize: 13 }}>{step.label}</span>
-                  <div className="funnel-bar-track" aria-hidden="true">
-                    <div className="funnel-bar-fill" style={{ width: `${pct}%` }} />
+                <button
+                  key={step.label}
+                  type="button"
+                  className={`funnel-step-btn ${selectedFunnelIdx === idx ? "active" : ""}`}
+                  onClick={() => setSelectedFunnelIdx(idx)}
+                >
+                  <div className="funnel-row" style={{ padding: 0 }}>
+                    <span style={{ fontSize: 13, fontWeight: selectedFunnelIdx === idx ? 600 : 400 }}>{step.label}</span>
+                    <div className="funnel-bar-track" aria-hidden="true">
+                      <motion.div
+                        className="funnel-bar-fill"
+                        initial={{ width: 0 }}
+                        animate={{ width: `${pct}%` }}
+                        transition={{ duration: 0.45, delay: idx * 0.04, ease: "easeOut" }}
+                      />
+                    </div>
+                    <strong className="tabular" style={{ textAlign: "right", fontSize: 13.5 }}>
+                      {step.item.display_count}
+                    </strong>
                   </div>
-                  <strong className="tabular" style={{ textAlign: "right", fontSize: 13.5 }}>
-                    {step.item.display_count}
-                  </strong>
-                </div>
+                </button>
               );
             })}
           </div>
+          {funnelSteps[selectedFunnelIdx] && (
+            <div style={{ padding: "10px 12px", borderRadius: 8, background: "var(--color-bg)", border: "1px solid var(--color-border)", fontSize: 12.5, color: "var(--color-text-secondary)" }}>
+              <strong style={{ color: "var(--color-text)" }}>{funnelSteps[selectedFunnelIdx].label}:</strong>{" "}
+              {funnelSteps[selectedFunnelIdx].rule}
+            </div>
+          )}
         </section>
       </div>
 
@@ -280,8 +360,29 @@ export default function ResearchWorkspace() {
         <div>
           <h3 className="card-title">Approved Aggregate Query Runner</h3>
           <p className="card-description">
-            Execute parameterized backend templates via <span className="mono">POST /api/research/query</span>. Arbitrary SQL is rejected with HTTP 400.
+            Try a one-click preset or run parameterized templates via <span className="mono">POST /api/research/query</span>. Arbitrary SQL returns HTTP 400.
           </p>
+        </div>
+
+        <div className="chip-row" aria-label="Quick query presets">
+          <span style={{ fontSize: 12, color: "var(--color-text-secondary)", display: "inline-flex", alignItems: "center", gap: 4 }}>
+            <Sparkles size={13} aria-hidden="true" /> Presets:
+          </span>
+          <button type="button" className="chip" disabled={running} onClick={() => applyPreset("Diabetes 44054006", "count_by_condition", { code: "44054006" })}>
+            Diabetes (44054006)
+          </button>
+          <button type="button" className="chip" disabled={running} onClick={() => applyPreset("Prediabetes 15777000", "count_by_condition", { code: "15777000" })}>
+            Prediabetes (15777000)
+          </button>
+          <button type="button" className="chip" disabled={running} onClick={() => applyPreset("Metformin", "count_by_generic_drug", { generic_name: "metformin" })}>
+            Metformin
+          </button>
+          <button type="button" className="chip" disabled={running} onClick={() => applyPreset("HbA1c > 6.5%", "count_by_lab_threshold", { loinc_code: "4548-4", unit: "%", min_value: 6.5 })}>
+            HbA1c &gt; 6.5%
+          </button>
+          <button type="button" className="chip" disabled={running} onClick={() => applyPreset("HbA1c > 9.5% (<10 test)", "count_by_lab_threshold", { loinc_code: "4548-4", unit: "%", min_value: 9.5 })}>
+            HbA1c &gt; 9.5% (suppression test)
+          </button>
         </div>
 
         <form onSubmit={handleRunTemplate} className="stack-md">
