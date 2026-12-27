@@ -1,0 +1,1118 @@
+{
+  "mode": "read_only_snapshot",
+  "generated_from_run_id": "fd9923a18950",
+  "health": {
+    "status": "ok",
+    "gold_db_ready": true,
+    "min_cohort_size": 10,
+    "auth_implemented": false
+  },
+  "pipeline_status": {
+    "active": false,
+    "latest": {
+      "run_id": "fd9923a18950",
+      "status": "succeeded",
+      "stage": "complete",
+      "progress_pct": 100,
+      "message": "Read-only aggregate snapshot generated from verified local DuckDB run.",
+      "input_dir_name": "coherent-clinical-data-csv",
+      "date_shift_enabled": true,
+      "started_at": "2026-12-27T16:02:03.724526+00:00",
+      "completed_at": "2026-12-27T16:02:14.558619+00:00",
+      "error": null
+    },
+    "history": [
+      {
+        "run_id": "fd9923a18950",
+        "status": "succeeded",
+        "started_at": "2026-12-27T16:02:03.724526+00:00",
+        "completed_at": "2026-12-27T16:02:14.558619+00:00",
+        "input_dir_name": "coherent-clinical-data-csv",
+        "date_shift_enabled": true,
+        "totals": {
+          "input_rows": 1891032,
+          "accepted_rows": 1889713,
+          "rejected_rows": 1319,
+          "duplicate_rows": 1249,
+          "invalid_dates": 0,
+          "inverted_dates": 70,
+          "unknown_patients": 0,
+          "unsupported_units": 0,
+          "missing_required_fields": 0,
+          "missing_source_cells": 331800
+        },
+        "primary_count_display": "66",
+        "primary_suppressed": false
+      },
+      {
+        "run_id": "13ae50ddfa8c",
+        "status": "succeeded",
+        "started_at": "2026-12-27T14:22:31.818925+00:00",
+        "completed_at": "2026-12-27T14:23:53.585259+00:00",
+        "input_dir_name": "coherent-clinical-data-csv",
+        "date_shift_enabled": false,
+        "totals": {
+          "input_rows": 1891032,
+          "accepted_rows": 1889713,
+          "rejected_rows": 1319,
+          "duplicate_rows": 1249,
+          "invalid_dates": 0,
+          "inverted_dates": 70,
+          "unknown_patients": 0,
+          "unsupported_units": 0,
+          "missing_required_fields": 0,
+          "missing_source_cells": 331800
+        },
+        "primary_count_display": "66",
+        "primary_suppressed": false
+      }
+    ],
+    "gold_database": {
+      "ready": true,
+      "tables": {
+        "patients": 3539,
+        "conditions": 35874,
+        "medications": 371140,
+        "observations": 1479160
+      },
+      "metadata": {
+        "date_shift_enabled": "true",
+        "date_shift_max_days": "180"
+      },
+      "top_generic_medications": [
+        {
+          "generic_name": "lisinopril",
+          "rows": 51912
+        },
+        {
+          "generic_name": "amlodipine",
+          "rows": 48902
+        },
+        {
+          "generic_name": "insulin human",
+          "rows": 42284
+        },
+        {
+          "generic_name": "hydrochlorothiazide",
+          "rows": 41476
+        },
+        {
+          "generic_name": "simvastatin",
+          "rows": 30536
+        },
+        {
+          "generic_name": "metformin",
+          "rows": 28065
+        },
+        {
+          "generic_name": "epoetin alfa",
+          "rows": 21331
+        },
+        {
+          "generic_name": "nitroglycerin",
+          "rows": 12785
+        },
+        {
+          "generic_name": "warfarin",
+          "rows": 11167
+        },
+        {
+          "generic_name": "digoxin",
+          "rows": 11167
+        }
+      ]
+    }
+  },
+  "quality_summary": {
+    "latest": {
+      "run_id": "fd9923a18950",
+      "status": "succeeded",
+      "started_at": "2026-12-27T16:02:03.724526+00:00",
+      "completed_at": "2026-12-27T16:02:14.558619+00:00",
+      "input_dir_name": "coherent-clinical-data-csv",
+      "date_shift_enabled": true,
+      "date_shift_max_days": 180,
+      "gold_row_counts": {
+        "patients": 3539,
+        "conditions": 35874,
+        "medications": 371140,
+        "observations": 1479160
+      },
+      "totals": {
+        "input_rows": 1891032,
+        "accepted_rows": 1889713,
+        "rejected_rows": 1319,
+        "duplicate_rows": 1249,
+        "invalid_dates": 0,
+        "inverted_dates": 70,
+        "unknown_patients": 0,
+        "unsupported_units": 0,
+        "missing_required_fields": 0,
+        "missing_source_cells": 331800
+      },
+      "tables": {
+        "patients": {
+          "input_rows": 3539,
+          "accepted_rows": 3539,
+          "rejected_rows": 0,
+          "null_counts": {
+            "DEATHDATE": 2000,
+            "DRIVERS": 55,
+            "PASSPORT": 104,
+            "PREFIX": 60,
+            "SUFFIX": 3477,
+            "MAIDEN": 2424,
+            "MARITAL": 292,
+            "ZIP": 1660
+          },
+          "rejections_by_reason": {}
+        },
+        "conditions": {
+          "input_rows": 35874,
+          "accepted_rows": 35874,
+          "rejected_rows": 0,
+          "null_counts": {
+            "STOP": 22007
+          },
+          "rejections_by_reason": {}
+        },
+        "medications": {
+          "input_rows": 371210,
+          "accepted_rows": 371140,
+          "rejected_rows": 70,
+          "null_counts": {
+            "STOP": 11819,
+            "REASONCODE": 83270,
+            "REASONDESCRIPTION": 83270
+          },
+          "rejections_by_reason": {
+            "stop_before_start": 70
+          },
+          "drug_normalization": {
+            "unmapped": 8053,
+            "rxnorm_map": 363087
+          }
+        },
+        "observations": {
+          "input_rows": 1480409,
+          "accepted_rows": 1479160,
+          "rejected_rows": 1249,
+          "null_counts": {
+            "ENCOUNTER": 69531,
+            "UNITS": 51831
+          },
+          "rejections_by_reason": {
+            "duplicate_row": 1249
+          },
+          "hba1c_accepted_rows": 31233,
+          "hba1c_unit": "%",
+          "hba1c_min": 2.3,
+          "hba1c_max": 9.6
+        }
+      },
+      "primary_query": {
+        "query_id": "0a61b61249fe",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "executed_at": "2026-12-27T16:02:14.558421+00:00",
+        "count": 66,
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10,
+        "funnel": {
+          "total_patients": {
+            "count": 3539,
+            "display_count": "3539",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          "diabetes_44054006": {
+            "count": 382,
+            "display_count": "382",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          "metformin_any": {
+            "count": 215,
+            "display_count": "215",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          "adult_diabetes_and_metformin": {
+            "count": 215,
+            "display_count": "215",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          "qualifying_post_metformin_hba1c_gt_5_7": {
+            "count": 66,
+            "display_count": "66",
+            "suppressed": false,
+            "suppression_threshold": 10
+          }
+        },
+        "rules": {
+          "condition_code": "44054006",
+          "condition_description": "Diabetes",
+          "diagnosis_date_window": "any date",
+          "drug_generic_name": "metformin",
+          "index_date": "earliest START calendar date across metformin rows",
+          "minimum_age_on_index_date": 18,
+          "lab_loinc_code": "4548-4",
+          "lab_unit": "%",
+          "lab_threshold": "> 5.7",
+          "lab_timing": "calendar date strictly after first metformin date",
+          "counting_unit": "distinct patient"
+        }
+      }
+    },
+    "trends": [
+      {
+        "run_id": "13ae50ddfa8c",
+        "started_at": "2026-12-27T14:22:31.818925+00:00",
+        "status": "succeeded",
+        "totals": {
+          "input_rows": 1891032,
+          "accepted_rows": 1889713,
+          "rejected_rows": 1319,
+          "duplicate_rows": 1249,
+          "invalid_dates": 0,
+          "inverted_dates": 70,
+          "unknown_patients": 0,
+          "unsupported_units": 0,
+          "missing_required_fields": 0,
+          "missing_source_cells": 331800
+        },
+        "date_shift_enabled": false
+      },
+      {
+        "run_id": "fd9923a18950",
+        "started_at": "2026-12-27T16:02:03.724526+00:00",
+        "status": "succeeded",
+        "totals": {
+          "input_rows": 1891032,
+          "accepted_rows": 1889713,
+          "rejected_rows": 1319,
+          "duplicate_rows": 1249,
+          "invalid_dates": 0,
+          "inverted_dates": 70,
+          "unknown_patients": 0,
+          "unsupported_units": 0,
+          "missing_required_fields": 0,
+          "missing_source_cells": 331800
+        },
+        "date_shift_enabled": true
+      }
+    ]
+  },
+  "templates": {
+    "min_cohort_size": 10,
+    "templates": [
+      {
+        "template_id": "metformin_hba1c",
+        "title": "Adult Type 2 Diabetes on Metformin with Elevated Post-Start HbA1c",
+        "description": "Exact hackathon research question: distinct patients aged >= 18 on their earliest metformin START date, with Diabetes (SNOMED 44054006) on any date, and at least one HbA1c (LOINC 4548-4, unit %) strictly > 5.7% on a calendar date strictly later than the first metformin date.",
+        "parameters": {}
+      },
+      {
+        "template_id": "count_by_condition",
+        "title": "Patients by Diagnosis Code (SNOMED)",
+        "description": "Distinct patient count with a matching SNOMED condition code.",
+        "parameters": {
+          "code": "SNOMED code (digits only, required)"
+        }
+      },
+      {
+        "template_id": "count_by_generic_drug",
+        "title": "Patients by Normalized Generic Drug",
+        "description": "Distinct patient count prescribed a normalized generic ingredient.",
+        "parameters": {
+          "generic_name": "Lowercase generic drug name (required)"
+        }
+      },
+      {
+        "template_id": "count_by_lab_threshold",
+        "title": "Patients by Lab Code & Minimum Value",
+        "description": "Distinct patient count with at least one numeric observation matching a LOINC code, unit, and strictly greater-than threshold.",
+        "parameters": {
+          "loinc_code": "LOINC code (e.g. 4548-4)",
+          "unit": "Exact unit string (e.g. %)",
+          "min_value": "Numeric threshold (strictly greater than)"
+        }
+      }
+    ]
+  },
+  "metformin_hba1c": {
+    "query_id": "0a61b61249fe",
+    "template_id": "metformin_hba1c",
+    "parameters": {},
+    "executed_at": "2026-12-27T16:02:14.558421+00:00",
+    "count": 66,
+    "display_count": "66",
+    "suppressed": false,
+    "suppression_threshold": 10,
+    "funnel": {
+      "total_patients": {
+        "count": 3539,
+        "display_count": "3539",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      "diabetes_44054006": {
+        "count": 382,
+        "display_count": "382",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      "metformin_any": {
+        "count": 215,
+        "display_count": "215",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      "adult_diabetes_and_metformin": {
+        "count": 215,
+        "display_count": "215",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      "qualifying_post_metformin_hba1c_gt_5_7": {
+        "count": 66,
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      }
+    },
+    "rules": {
+      "condition_code": "44054006",
+      "condition_description": "Diabetes",
+      "diagnosis_date_window": "any date",
+      "drug_generic_name": "metformin",
+      "index_date": "earliest START calendar date across metformin rows",
+      "minimum_age_on_index_date": 18,
+      "lab_loinc_code": "4548-4",
+      "lab_unit": "%",
+      "lab_threshold": "> 5.7",
+      "lab_timing": "calendar date strictly after first metformin date",
+      "counting_unit": "distinct patient"
+    }
+  },
+  "query_history": {
+    "items": [
+      {
+        "query_id": "7b6efbc2e8ce",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "api_metformin_hba1c",
+        "executed_at": "2026-12-27T16:03:06.487989+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "727008c002ea",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "api_metformin_hba1c",
+        "executed_at": "2026-12-27T16:03:06.319593+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "844beffc4df2",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "api_metformin_hba1c",
+        "executed_at": "2026-12-27T16:03:06.309587+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "34e9c8192c32",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "rag_assistant_router",
+        "executed_at": "2026-12-27T16:02:46.092527+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "0a61b61249fe",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "pipeline_verification",
+        "executed_at": "2026-12-27T16:02:14.558421+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "6be646f9b8fe",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "api_metformin_hba1c",
+        "executed_at": "2026-12-27T15:20:29.239575+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "5a02655cc8c5",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "api_metformin_hba1c",
+        "executed_at": "2026-12-27T15:20:29.227121+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "8bf682fe4bab",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "rag_assistant_router",
+        "executed_at": "2026-12-27T15:19:36.993645+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "c4a6c2d3097c",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "api_metformin_hba1c",
+        "executed_at": "2026-12-27T15:19:36.899795+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "f0c1f30aa8d4",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "api_metformin_hba1c",
+        "executed_at": "2026-12-27T15:15:37.414914+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "0446cf911be5",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "api_metformin_hba1c",
+        "executed_at": "2026-12-27T15:15:24.785866+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "802d4153e758",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "api_metformin_hba1c",
+        "executed_at": "2026-12-27T15:15:24.604038+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "604af35c92b6",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "api_metformin_hba1c",
+        "executed_at": "2026-12-27T15:15:24.597467+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "a750312cab29",
+        "template_id": "count_by_lab_threshold",
+        "parameters": {
+          "loinc_code": "4548-4",
+          "unit": "%",
+          "min_value": 9.5
+        },
+        "actor": "api_template_query",
+        "executed_at": "2026-12-27T15:10:05.607177+00:00",
+        "display_count": "<10",
+        "suppressed": true,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "848d25ee342e",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "api_metformin_hba1c",
+        "executed_at": "2026-12-27T15:06:42.300153+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "f253620ccdb0",
+        "template_id": "count_by_condition",
+        "parameters": {
+          "code": "44054006"
+        },
+        "actor": "api_template_query",
+        "executed_at": "2026-12-27T15:06:42.247682+00:00",
+        "display_count": "382",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "1564f0131cd9",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "api_metformin_hba1c",
+        "executed_at": "2026-12-27T15:06:42.226781+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "c2012f24578f",
+        "template_id": "count_by_lab_threshold",
+        "parameters": {
+          "loinc_code": "4548-4",
+          "unit": "%",
+          "min_value": 5.7
+        },
+        "actor": "api_template_query",
+        "executed_at": "2026-12-27T14:56:54.242574+00:00",
+        "display_count": "1400",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "35fc2f74033f",
+        "template_id": "count_by_generic_drug",
+        "parameters": {
+          "generic_name": "metformin"
+        },
+        "actor": "api_template_query",
+        "executed_at": "2026-12-27T14:56:25.788164+00:00",
+        "display_count": "215",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "1c3a9f4cf544",
+        "template_id": "count_by_condition",
+        "parameters": {
+          "code": "44054006"
+        },
+        "actor": "api_template_query",
+        "executed_at": "2026-12-27T14:56:06.303132+00:00",
+        "display_count": "382",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "4b68bfc2ef6c",
+        "template_id": "count_by_condition",
+        "parameters": {
+          "code": "44054009"
+        },
+        "actor": "api_template_query",
+        "executed_at": "2026-12-27T14:55:51.518324+00:00",
+        "display_count": "<10",
+        "suppressed": true,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "b1e5361943b7",
+        "template_id": "count_by_condition",
+        "parameters": {
+          "code": "44054000"
+        },
+        "actor": "api_template_query",
+        "executed_at": "2026-12-27T14:55:42.979322+00:00",
+        "display_count": "<10",
+        "suppressed": true,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "608492afa55e",
+        "template_id": "count_by_condition",
+        "parameters": {
+          "code": "44054007"
+        },
+        "actor": "api_template_query",
+        "executed_at": "2026-12-27T14:55:26.250380+00:00",
+        "display_count": "<10",
+        "suppressed": true,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "f85078761d1e",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "api_metformin_hba1c",
+        "executed_at": "2026-12-27T14:55:16.904323+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "c937cca845d8",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "api_metformin_hba1c",
+        "executed_at": "2026-12-27T14:55:16.897232+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "dd7362543f1e",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "api_metformin_hba1c",
+        "executed_at": "2026-12-27T14:55:16.708144+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "2bccc8f9cbe4",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "api_metformin_hba1c",
+        "executed_at": "2026-12-27T14:55:16.699452+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "1abe06184e36",
+        "template_id": "count_by_condition",
+        "parameters": {
+          "code": "44054006"
+        },
+        "actor": "api_template_query",
+        "executed_at": "2026-12-27T14:38:29.737752+00:00",
+        "display_count": "382",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "22a470264acf",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "api_metformin_hba1c",
+        "executed_at": "2026-12-27T14:38:24.158522+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "b223a3530d35",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "api_metformin_hba1c",
+        "executed_at": "2026-12-27T14:38:23.978964+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      }
+    ]
+  },
+  "assistant_status": {
+    "ready": true,
+    "mode": "local_bm25_docs_rag",
+    "documents_indexed": 12,
+    "chunks_indexed": 67,
+    "files": [
+      "README.md",
+      "prd.md",
+      "architecture.md",
+      "rule.md",
+      "design.md",
+      "phases.md",
+      "memory.md",
+      "NEURO.md",
+      "docs/ARCHITECTURE.md",
+      "docs/DATA_DICTIONARY.md",
+      "docs/PRIVACY.md",
+      "docs/AI_USAGE_LOG.md"
+    ],
+    "patient_records_indexed": false,
+    "llm_sql_generation": false
+  },
+  "admin_overview": {
+    "gold_db_ready": true,
+    "gold_db_size_mb": 99.26,
+    "gold_parquet_files": 4,
+    "rejection_parquet_files": 4,
+    "audit_log_entries": 30,
+    "default_dataset_available": false,
+    "default_dataset_name": null,
+    "hmac_secret_configured": true,
+    "auth_implemented": false,
+    "rag": {
+      "ready": true,
+      "mode": "local_bm25_docs_rag",
+      "documents_indexed": 12,
+      "chunks_indexed": 67,
+      "files": [
+        "README.md",
+        "prd.md",
+        "architecture.md",
+        "rule.md",
+        "design.md",
+        "phases.md",
+        "memory.md",
+        "NEURO.md",
+        "docs/ARCHITECTURE.md",
+        "docs/DATA_DICTIONARY.md",
+        "docs/PRIVACY.md",
+        "docs/AI_USAGE_LOG.md"
+      ],
+      "patient_records_indexed": false,
+      "llm_sql_generation": false
+    }
+  },
+  "rag_chunks": [
+    {
+      "doc_path": "README.md",
+      "heading": "Mini Clinical Data Platform",
+      "excerpt": "Dumroo Hackathon 2026 \u2014 Problem 3 (Healthcare).  \nA reusable Medallion ETL pipeline, privacy-safe DuckDB analytical store, FastAPI query service, and Streamlit dashboard for turning the four synthetic clinical CSV files (`patients.csv`, `conditions.csv`, `medications.csv`, `observations.csv`) into a governed, aggregate-only research platform."
+    },
+    {
+      "doc_path": "README.md",
+      "heading": "Architecture",
+      "excerpt": "```text\nSource CSVs (configurable --input-dir)\n  \u2514\u2500 Ingestion (all-VARCHAR + _source_file + _source_row) \u2500\u2500\u25b6 Bronze Parquet\n       \u2514\u2500 Normalization, dedup, FK & unit/date checks     \u2500\u2500\u25b6 Silver Parquet + Rejections Ledger\n            \u2514\u2500 Keyed HMAC-SHA256 + optional date shift    \u2500\u2500\u25b6 Gold Parquet + Atomic DuckDB\n                 \u2514\u2500 Approved templates + <10 suppression  \u2500\u2500\u25b6 FastAPI Backend\n                      \u2514\u2500 HTTP "
+    },
+    {
+      "doc_path": "README.md",
+      "heading": "1. Setup",
+      "excerpt": "```bash\ncd mini-clinical-data-platform\nuv venv --python 3.11 .venv\nuv pip install --python .venv/bin/python -e \".[dev]\"\ncp .env.example .env\n```\n\nGenerate and paste a random secret into `.env` (`PSEUDONYM_HMAC_SECRET`):\n\n```bash\n.venv/bin/python -c \"import secrets; print(secrets.token_hex(32))\"\n```"
+    },
+    {
+      "doc_path": "README.md",
+      "heading": "2. Run the Pipeline (One Command)",
+      "excerpt": "Pass any compatible folder containing `patients.csv`, `conditions.csv`, `medications.csv`, and `observations.csv`:\n\n```bash\n.venv/bin/clinical-pipeline --input-dir /path/to/coherent-clinical-data-csv\n```\n\nWith the optional per-patient date-shifting bonus enabled:\n\n```bash\n.venv/bin/clinical-pipeline --input-dir /path/to/coherent-clinical-data-csv --enable-date-shift\n```"
+    },
+    {
+      "doc_path": "README.md",
+      "heading": "3. Start the Backend API",
+      "excerpt": "```bash\n.venv/bin/uvicorn clinical_platform.api.app:app --host 127.0.0.1 --port 8000\n```\n\nInteractive OpenAPI docs: `http://127.0.0.1:8000/docs`"
+    },
+    {
+      "doc_path": "README.md",
+      "heading": "4. Start the Frontend (`CLINIQ DATA` \u2014 React + TypeScript)",
+      "excerpt": "```bash\ncd frontend\nnpm install\nnpm run dev\n```\n\nOpen `http://127.0.0.1:5173`. In development, Vite proxies `/api/*` directly to `http://127.0.0.1:8000` (override via `frontend/.env` or the **Settings** page).\n\n*(Optional Streamlit fallback UI is also kept at `src/clinical_platform/dashboard/app.py`: `.venv/bin/streamlit run src/clinical_platform/dashboard/app.py`.)*"
+    },
+    {
+      "doc_path": "README.md",
+      "heading": "5. Run Tests & Frontend Build",
+      "excerpt": "```bash\n.venv/bin/pytest -v\ncd frontend && npm run build\n```"
+    },
+    {
+      "doc_path": "README.md",
+      "heading": "6. Hosting on Vercel (Frontend)",
+      "excerpt": "Deploy **`frontend/`** to Vercel while keeping the FastAPI + DuckDB backend on a persistent Python host (or running locally for the hackathon demo). **Never upload `data/`, `artifacts/`, or `.env` to GitHub or Vercel.**\n\n1. Push the repository to GitHub (`.gitignore` already excludes `data/`, `artifacts/`, `.env`, `*.csv`, `*.parquet`, `*.duckdb`).\n2. In Vercel, import the repo and set:\n   - **Root Directory:** `fron"
+    },
+    {
+      "doc_path": "README.md",
+      "heading": "7. Hosting the Backend on Render (Docker Blueprint)",
+      "excerpt": "The repo includes [Dockerfile](Dockerfile), [.dockerignore](.dockerignore), and [render.yaml](render.yaml) (zero datasets or secrets baked in).\n\n1. Open **https://dashboard.render.com/blueprints** \u2192 **New Blueprint Instance** \u2192 connect **`Rohityadavxcode/mini-clinical-data-platform`**.\n2. Render auto-configures `cliniq-data-api` with `/api/health`, auto-generated `PSEUDONYM_HMAC_SECRET`, and `CORS_ORIGINS=https://fro"
+    },
+    {
+      "doc_path": "README.md",
+      "heading": "Data Handling Rules",
+      "excerpt": "- **Source data is never committed** (`.gitignore` excludes `data/`, `artifacts/`, `*.csv`, `*.parquet`, `*.duckdb`, `.env`, `frontend/node_modules/`, `frontend/dist/`).\n- **Exact research question:** Distinct patients aged \u2265 18 on their earliest metformin `START` date, with `Diabetes` (SNOMED `44054006`) on any date, and at least one HbA1c (LOINC `4548-4`, unit `%`) strictly `> 5.7` on a calendar date strictly later"
+    },
+    {
+      "doc_path": "README.md",
+      "heading": "Project Documentation",
+      "excerpt": "- [prd.md](prd.md) \u2014 Product requirements & scope.\n- [architecture.md](architecture.md) \u2014 Full-stack architecture overview.\n- [rule.md](rule.md) \u2014 Clinical, privacy, and engineering guardrails.\n- [phases.md](phases.md) \u2014 Delivery phase checklist.\n- [design.md](design.md) \u2014 CLINIQ DATA design tokens, components, and responsive system.\n- [memory.md](memory.md) \u2014 Compact verified project memory snapshot.\n- [NEURO.md](NE"
+    },
+    {
+      "doc_path": "prd.md",
+      "heading": "1. Product Overview",
+      "excerpt": "**Product Name:** CLINIQ DATA (Mini Clinical Data Platform)  \n**Tagline:** Privacy-First Clinical Research Platform  \n**Context:** Dumroo Hackathon 2026 \u2014 Problem 3 (Healthcare)\n\nResearchers need a trustworthy, reusable way to turn raw multi-file synthetic clinical CSVs into a clean, pseudonymized analytical store and query aggregate patient counts without exposing patient identity."
+    },
+    {
+      "doc_path": "prd.md",
+      "heading": "2. Target Users",
+      "excerpt": "- **Clinical Researchers:** Ask approved cohort questions, understand inclusion criteria, inspect caveats, and never view row-level PII.\n- **Data Engineers:** Run the pipeline against any compatible input folder, monitor execution status, and audit data-quality rejections.\n- **Privacy / Governance Reviewers:** Confirm pseudonymization, small-cell suppression (`< 10`), audit logs, and disclosure-risk controls."
+    },
+    {
+      "doc_path": "prd.md",
+      "heading": "3. Functional Requirements",
+      "excerpt": "1. **Reusable Ingestion:** Accept any folder containing `patients.csv`, `conditions.csv`, `medications.csv`, and `observations.csv`; fail loudly on missing, empty, or malformed-header files.\n2. **Normalization & Quality Auditing:**\n   - Standardize mixed dates/timestamps to literal calendar `YYYY-MM-DD`.\n   - Normalize generic drug names via explicit RxNorm mappings (never guess unmapped codes).\n   - Enforce `%` unit"
+    },
+    {
+      "doc_path": "prd.md",
+      "heading": "4. Non-Functional Requirements",
+      "excerpt": "- Process ~1.89M rows locally in seconds (achieved: **13.35s** with date shifting).\n- Accessible (keyboard nav, focus rings, semantic HTML, `prefers-reduced-motion`).\n- Strict repository hygiene: never commit datasets, secrets, `.env`, or generated sensitive artifacts."
+    },
+    {
+      "doc_path": "prd.md",
+      "heading": "5. Out of Scope (Current Version)",
+      "excerpt": "- User authentication/SSO/RBAC (explicitly flagged via `auth_implemented: false`).\n- Vector DB / RAG AI Assistant (intentionally omitted until needed; core platform works standalone).\n- Automated complementary suppression / differential privacy noise engine (documented in `docs/PRIVACY.md` and `Privacy & Governance` UI)."
+    },
+    {
+      "doc_path": "architecture.md",
+      "heading": "System Architecture \u2014 CLINIQ DATA",
+      "excerpt": "Detailed component diagram and API contract live in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). This root summary gives the full-stack view across data, backend, and frontend."
+    },
+    {
+      "doc_path": "architecture.md",
+      "heading": "High-Level Stack",
+      "excerpt": "- **Data / ETL:** Python 3.11, DuckDB 2.0.1, PyArrow 26.0.1, Parquet (ZSTD)\n- **Backend API:** FastAPI 0.169.0, Uvicorn 0.58.0, Pydantic 2.14.4\n- **Frontend UI:** React 19, TypeScript 5.8, Vite 6, React Router 7, Recharts, Framer Motion, Lucide Icons\n- **Legacy / Alt UI:** Streamlit 1.69.0 (`src/clinical_platform/dashboard/app.py`)\n- **Testing:** Pytest 9.2.0 (backend/pipeline/API), `tsc -b && vite build` (frontend)"
+    },
+    {
+      "doc_path": "architecture.md",
+      "heading": "End-to-End Flow",
+      "excerpt": "```text\nSource CSVs (patients, conditions, medications, observations)\n  -> Bronze Parquet (all-VARCHAR + _source_file, _source_row)\n  -> Silver Parquet (normalized, deduplicated, FK/date/unit validated)\n       + Rejections Parquet (non-PII audit ledger)\n  -> Privacy Layer (HMAC-SHA256 pid_/enc_/pay_, drop 16 PII cols, optional date shift)\n  -> Gold Parquet + Atomic DuckDB (artifacts/clinical_platform.duckdb)\n  -> Fas"
+    },
+    {
+      "doc_path": "architecture.md",
+      "heading": "Key Architectural Boundaries",
+      "excerpt": "- Frontend never reads DuckDB, Parquet, or CSV files directly.\n- SQL queries live exclusively in `src/clinical_platform/queries/templates.py`.\n- Privacy controls (`<10` suppression, HMAC, PII drop) are enforced server-side only.\n- Configuration lives in `src/clinical_platform/config.py` (backend) and `frontend/src/services/api.ts` (frontend).\n- Concurrent pipeline runs are prevented by both an in-process lock (`_pipe"
+    },
+    {
+      "doc_path": "rule.md",
+      "heading": "Engineering & Safety Rules \u2014 CLINIQ DATA",
+      "excerpt": "Non-negotiable rules for all contributors and AI coding agents working in this repository."
+    },
+    {
+      "doc_path": "rule.md",
+      "heading": "1. Data & Clinical Rules (Do Not Alter)",
+      "excerpt": "- Type 2 diabetes = `conditions.CODE = '44054006'` AND `DESCRIPTION = 'Diabetes'` on any date.\n- First metformin date = earliest `START` calendar date across rows normalized to `metformin`.\n- Adult age = exact calendar age `>= 18` on the first metformin date (birthday- and leap-year-safe).\n- HbA1c = `observations.CODE = '4548-4'`, unit `%`, numeric value strictly `> 5.7`, on a calendar date strictly later (`>`) than "
+    },
+    {
+      "doc_path": "rule.md",
+      "heading": "2. Privacy & Security Rules",
+      "excerpt": "- Never commit `data/`, `artifacts/`, `.env`, `*.csv`, `*.parquet`, or `*.duckdb`.\n- Never hardcode HMAC secrets or fallback keys.\n- Never expose raw patient IDs, names, addresses, SSNs, or identity maps in Gold tables, API responses, rejection ledgers, logs, or UI.\n- Never expose arbitrary SQL execution endpoints.\n- Enforce minimum cohort suppression (`< 10`) server-side before returning responses.\n- Never claim aut"
+    },
+    {
+      "doc_path": "rule.md",
+      "heading": "3. Code & Frontend Quality Rules",
+      "excerpt": "- Every statistic shown in the UI must originate from a real backend API response.\n- Never simulate pipeline progress when no pipeline is running.\n- Never compute cohort counts inside React or with an LLM.\n- Never guess unknown drug names or unverified clinical unit conversions.\n- Use TypeScript strictly (`strict: true`, avoid `any`, keep API calls inside `frontend/src/services/`).\n- Respect `prefers-reduced-motion` "
+    },
+    {
+      "doc_path": "design.md",
+      "heading": "Design System \u2014 CLINIQ DATA",
+      "excerpt": "**Brand:** CLINIQ DATA \u2014 *Privacy-First Clinical Research Platform*  \n**Aesthetic:** Calm, minimal, high-trust healthcare SaaS (inspired by Linear, Vercel, Stripe, and Notion). Light surfaces, deep navy ink, restrained blue accents, zero gratuitous gradients or glassmorphism clutter."
+    },
+    {
+      "doc_path": "design.md",
+      "heading": "Color Tokens (`frontend/src/styles/tokens.css`)",
+      "excerpt": "| Token | Hex | Usage |\n|---|---|---|\n| `--color-primary` | `#2563EB` | Active navigation, primary actions, key chart series |\n| `--color-primary-dark` | `#1D4ED8` | Hover / active states, accent text |\n| `--color-bg` | `#F8FAFC` | Application canvas, table headers |\n| `--color-surface` | `#FFFFFF` | Cards, sidebar, header, dialogs |\n| `--color-text` | `#0F172A` | Headings, primary copy, KPI values |\n| `--color-text-"
+    },
+    {
+      "doc_path": "design.md",
+      "heading": "Typography",
+      "excerpt": "- Primary font: `Inter` (loaded via Google Fonts, system sans fallback).\n- Monospace font: system monospace for Run IDs, Query IDs, SNOMED/LOINC codes, and paths.\n- Numerical values use `font-variant-numeric: tabular-nums` (`.tabular`) so columns align cleanly."
+    },
+    {
+      "doc_path": "design.md",
+      "heading": "Reusable Component Inventory",
+      "excerpt": "- **Primitives (`src/components/common/ui.tsx`):** `Button`, `IconButton`, `StatusBadge`, `Tooltip`, `StatCard`, `ChartCard`, `SearchBar`, `FilterDropdown`, `EmptyState`, `ErrorState`, `LoadingSkeleton`, `Pagination`, `ConfirmationDialog`.\n- **Tables (`src/components/common/DataTable.tsx`):** Typed generic table with built-in client pagination and empty state.\n- **Motion (`src/components/common/CountUp.tsx` + `AppShe"
+    },
+    {
+      "doc_path": "design.md",
+      "heading": "Responsive Breakpoints",
+      "excerpt": "- `> 1100px`: 4-column stat grids, 7-column pipeline flow, full sidebar.\n- `860px \u2013 1100px`: 2-column stat grids, 4-column pipeline flow.\n- `<= 860px`: Mobile drawer sidebar, single-column chart grids, stacked topbar metadata.\n- `<= 560px`: Single-column stat cards, scrollable tables, hidden secondary header timestamp."
+    },
+    {
+      "doc_path": "phases.md",
+      "heading": "Delivery Phases \u2014 CLINIQ DATA",
+      "excerpt": "| Phase | Scope | Status | Verification |\n|---|---|---|---|\n| Phase 1 | Inspect workspace, read hackathon PDF, profile real CSVs | Done | Verified 4 CSV headers & row counts (`1,891,032` rows) |\n| Phase 2 | Repo scaffold, `.gitignore`, Python 3.11 `.venv`, `config.py` | Done | Clean Git repo, zero secrets tracked |\n| Phase 3 | Medallion ETL (`ingest`, `normalize`, `privacy`, `gold`, `run`) | Done | `13.35s` full run "
+    },
+    {
+      "doc_path": "memory.md",
+      "heading": "Project Memory \u2014 CLINIQ DATA",
+      "excerpt": "Compact quick-reference memory snapshot. Full detailed handoff state is maintained in [NEURO.md](NEURO.md)."
+    },
+    {
+      "doc_path": "memory.md",
+      "heading": "Verified Facts (Do Not Re-Guess)",
+      "excerpt": "- **Dataset:** `data/coherent-clinical-data-csv` (gitignored, MITRE Coherent Data Set, CC BY 4.0) \u2014 `1,891,032` total rows across `patients.csv` (`3,539`), `conditions.csv` (`35,874`), `medications.csv` (`371,210`), `observations.csv` (`1,480,409`).\n- **Accepted / Rejected:** `1,889,713` accepted / `1,319` rejected (`70` `medications` `STOP < START` + `1,249` exact duplicate `observations` incl. 1 HbA1c).\n- **Exact R"
+    },
+    {
+      "doc_path": "memory.md",
+      "heading": "Current State",
+      "excerpt": "- **Backend + Pipeline:** Complete, verified (`pytest -v`: **8 passed**). Added minimal `CORSMiddleware` in `src/clinical_platform/api/app.py`.\n- **Frontend (`frontend/`):** Complete React 19 + TypeScript + Vite 6 **CLINIQ DATA** SaaS app with 6 real backend-connected pages (`Overview`, `Data Pipeline`, `Data Quality`, `Research Workspace`, `Privacy & Governance`, `Settings`). `tsc -b && vite build` clean (2.65s); li"
+    },
+    {
+      "doc_path": "memory.md",
+      "heading": "Key Commands",
+      "excerpt": "```bash\ncd /home/rohit-yadav/mini-clinical-data-platform\n.venv/bin/clinical-pipeline --input-dir data/coherent-clinical-data-csv\n.venv/bin/uvicorn clinical_platform.api.app:app --host 127.0.0.1 --port 8000\ncd frontend && npm run dev\n.venv/bin/pytest -v\n```"
+    },
+    {
+      "doc_path": "NEURO.md",
+      "heading": "NEURO.md",
+      "excerpt": "Permanent engineering memory and continuation document for **Mini Clinical Data Platform** (Dumroo Hackathon 2026 \u2014 Problem 3: Healthcare)."
+    },
+    {
+      "doc_path": "NEURO.md",
+      "heading": "1. Project Identity",
+      "excerpt": "- **Project:** Mini Clinical Data Platform\n- **Challenge:** Dumroo Hackathon 2026, Problem 3 (27 Dec 2026 7:00 PM IST \u2013 28 Dec 2026 7:00 PM IST)\n- **Primary Objective:** Reusable Medallion ETL pipeline transforming `patients.csv`, `conditions.csv`, `medications.csv`, and `observations.csv` into a privacy-safe DuckDB analytical store answering:\n  > Distinct patients aged >= 18 on their earliest metformin `START` date,"
+    },
+    {
+      "doc_path": "NEURO.md",
+      "heading": "2. Current Project Architecture",
+      "excerpt": "- **Modular monolith** (`src/clinical_platform/`), no Spark/Kafka/Redis/microservices.\n- **Data Flow:** Source CSVs \u2192 `ingest.py` (Bronze Parquet, all-VARCHAR + `_source_file`, `_source_row`) \u2192 `normalize.py` (Silver Parquet + non-PII rejection ledger) \u2192 `privacy.py` + `gold.py` (HMAC-SHA256 pseudonymization, direct PII drop, optional per-patient date shift, PyArrow bulk map registration, atomic DuckDB swap) \u2192 `queri"
+    },
+    {
+      "doc_path": "NEURO.md",
+      "heading": "3. Repository Structure",
+      "excerpt": "- `src/clinical_platform/config.py` \u2014 Centralized env settings, clinical constants, artifact paths.\n- `src/clinical_platform/pipeline/mappings.py` \u2014 Verified CSV headers, explicit RxNorm generic map, PII drop list.\n- `src/clinical_platform/pipeline/ingest.py` \u2014 Schema/empty/missing validation and verbatim Bronze Parquet load.\n- `src/clinical_platform/pipeline/normalize.py` \u2014 Deduplication, literal calendar-date valid"
+    },
+    {
+      "doc_path": "NEURO.md",
+      "heading": "4. Completed Work",
+      "excerpt": "- **Dataset download & profiling:** Extracted official `coherent-clinical-data-csv` (gitignored in `data/`) and profiled all 4 files with stdlib Python.\n- **Core Medallion ETL & Privacy Pipeline:** Implemented, tested, and optimized `gold.py` (PyArrow bulk table registration cut full 1.89M-row runtime from `82s` to `13.35s`). Verified against real dataset with and without `--enable-date-shift`.\n- **Query Governance &"
+    },
+    {
+      "doc_path": "NEURO.md",
+      "heading": "5. Current Development Status",
+      "excerpt": "- **Current phase:** v0.3.0 complete (Medallion ETL + Privacy + FastAPI + **CLINIQ DATA** React/TS UI + Docs-Only BM25 RAG + One-Click Automation).\n- **Latest working feature:** Local BM25 Docs-Only RAG (`12` docs, `66` chunks, `patient_records_indexed: false`) with deterministic DuckDB SQL routing, `AI Assistant` chat page, `scripts/start.sh`, `scripts/healthcheck.sh`, and Admin Automation panel (`quick-run`, `expor"
+    },
+    {
+      "doc_path": "NEURO.md",
+      "heading": "6. Pending Tasks (Optional / Nice-to-have)",
+      "excerpt": "1. Interactive browser visual walkthrough (desktop + mobile widths, zero console errors) and hackathon demo capture.\n2. Optional docs-only RAG AI Assistant page (ChromaDB/FAISS over `docs/*.md`, strictly no patient records, no LLM-generated SQL).\n3. Add user authentication / RBAC if deploying beyond a local hackathon demo.\n4. Expand `RXNORM_GENERIC_MAP` beyond the verified top 37 RxNorm codes if researchers need gene"
+    },
+    {
+      "doc_path": "NEURO.md",
+      "heading": "7. Known Bugs and Issues",
+      "excerpt": "- **No known critical bugs.**\n- **Warning (non-blocking):** `pytest` prints a `StarletteDeprecationWarning` about `httpx` vs `httpx2` in FastAPI's `TestClient`. Tests pass cleanly.\n- **Auth not implemented:** `GET /api/health` explicitly reports `\"auth_implemented\": false`. Documented in `PRIVACY.md` and UI.\n- **Unmapped medications:** `8,053` of `371,140` accepted medication rows (`2.17%`) are intentionally left `ge"
+    },
+    {
+      "doc_path": "NEURO.md",
+      "heading": "8. Technical Decisions",
+      "excerpt": "- **Python 3.11 + DuckDB + Parquet:** Prebuilt wheels install reliably; handles 1.89M rows in ~13s on one machine without distributed infra.\n- **All-VARCHAR Bronze load:** Prevents silent type coercion before validation/rejection.\n- **PyArrow bulk registration in `gold.py`:** Replaced slow row-by-row DuckDB `executemany` (6\u00d7 speedup: 82s \u2192 13.35s).\n- **Strict `%` unit check for HbA1c:** Rejects non-`%` units (includi"
+    },
+    {
+      "doc_path": "NEURO.md",
+      "heading": "9. Commands and Environment",
+      "excerpt": "```bash\ncd /home/rohit-yadav/mini-clinical-data-platform"
+    },
+    {
+      "doc_path": "NEURO.md",
+      "heading": "Setup",
+      "excerpt": "uv venv --python 3.11 .venv\nuv pip install --python .venv/bin/python -e \".[dev]\"\ncp .env.example .env   # set PSEUDONYM_HMAC_SECRET (never commit .env)"
+    },
+    {
+      "doc_path": "NEURO.md",
+      "heading": "Run pipeline (standard / with date shifting)",
+      "excerpt": ".venv/bin/clinical-pipeline --input-dir data/coherent-clinical-data-csv\n.venv/bin/clinical-pipeline --input-dir data/coherent-clinical-data-csv --enable-date-shift"
+    },
+    {
+      "doc_path": "NEURO.md",
+      "heading": "Run API & Dashboard",
+      "excerpt": ".venv/bin/uvicorn clinical_platform.api.app:app --host 127.0.0.1 --port 8000\n.venv/bin/streamlit run src/clinical_platform/dashboard/app.py"
+    },
+    {
+      "doc_path": "NEURO.md",
+      "heading": "Run tests",
+      "excerpt": ".venv/bin/pytest -v\n```\n*(Do not record actual secrets or `.env` values here.)*"
+    },
+    {
+      "doc_path": "NEURO.md",
+      "heading": "10. Dataset Information (Verified)",
+      "excerpt": "- Source: MITRE Coherent Data Set (`coherent-clinical-data-csv`, CC BY 4.0) \u2014 stored locally in gitignored `data/`.\n- `patients.csv`: 3,539 rows, 25 cols, 0 dups, 0 bad dates. Blanks: `DEATHDATE` (2,000), `SUFFIX` (3,477), `MAIDEN` (2,424), `ZIP` (1,660), `DRIVERS` (55), `PASSPORT` (104), `PREFIX` (60), `MARITAL` (292).\n- `conditions.csv`: 35,874 rows, 6 cols, 0 dups, 0 orphans. Blanks: `STOP` (22,007). `44054006` + "
+    },
+    {
+      "doc_path": "NEURO.md",
+      "heading": "11. Testing History",
+      "excerpt": "- `pytest -v` (initial run): 3 passed, 5 failed (`BinderException` ambiguous `CODE` column in `_normalize_medications`). Fixed by qualifying column aliases in `normalize.py`.\n- `pytest -v` (post-fix): **8 passed, 1 warning in 1.61s**.\n- Real-dataset plain run (`13ae50ddfa8c`): succeeded in ~82s (`1,891,032` in / `1,889,713` accepted / `1,319` rejected / count = `66`).\n- Optimized `gold.py` (PyArrow bulk registration)"
+    },
+    {
+      "doc_path": "NEURO.md",
+      "heading": "12. Next Exact Action",
+      "excerpt": "Open `http://127.0.0.1:5173` in a browser alongside FastAPI on `:8000` for a desktop + mobile visual walkthrough and demo capture (and verify zero browser console warnings/errors)."
+    },
+    {
+      "doc_path": "NEURO.md",
+      "heading": "13. Instructions for the Next AI",
+      "excerpt": "- Read `NEURO.md` first.\n- Inspect `git status` and current files before editing.\n- Do not repeat completed ETL/API/dashboard work or commit `data/`, `artifacts/`, or `.env`.\n- Preserve the exact cohort rules (`66` on the Coherent dataset) and `< 10` suppression.\n- Run `.venv/bin/pytest -v` after any change and update `NEURO.md` before finishing."
+    },
+    {
+      "doc_path": "docs/ARCHITECTURE.md",
+      "heading": "Architecture",
+      "excerpt": "The platform is a simple modular monolith built with Python 3.11, DuckDB, Parquet, FastAPI, Streamlit, and pytest. Distributed infrastructure (Spark, Kafka, Redis, Kubernetes) is intentionally omitted because ~1.89M rows process in seconds on a single machine with DuckDB and columnar Parquet."
+    },
+    {
+      "doc_path": "docs/ARCHITECTURE.md",
+      "heading": "Data Flow",
+      "excerpt": "```mermaid\nflowchart LR\n    CSV[\"Source CSVs (patients, conditions, medications, observations)\"]\n    ING[\"ingest.py\\n(schema check, all-VARCHAR)\"]\n    BRZ[\"Bronze Parquet\\n(+ _source_file, _source_row)\"]\n    NRM[\"normalize.py\\n(dedup, dates, FK, units, RxNorm)\"]\n    REJ[\"Rejection Ledger\\n(non-PII audit Parquet)\"]\n    SLV[\"Silver Parquet\"]\n    PRV[\"privacy.py + gold.py\\n(HMAC-SHA256, drop PII, optional date shift)\"]\n"
+    },
+    {
+      "doc_path": "docs/ARCHITECTURE.md",
+      "heading": "Module Responsibilities",
+      "excerpt": "| Module | Responsibility |\n|---|---|\n| `src/clinical_platform/config.py` | Environment-driven settings, clinical reference constants, storage paths |\n| `src/clinical_platform/pipeline/mappings.py` | Verified CSV headers, explicit RxNorm generic map, PII column drop list |\n| `src/clinical_platform/pipeline/ingest.py` | Input folder/file/header validation and verbatim Bronze Parquet ingestion |\n| `src/clinical_platfor"
+    },
+    {
+      "doc_path": "docs/ARCHITECTURE.md",
+      "heading": "API Endpoints",
+      "excerpt": "- `GET /api/health` \u2014 liveness, Gold DB readiness, suppression threshold, explicit `auth_implemented: false` flag.\n- `GET /api/pipeline/status` \u2014 active flag, latest stage/progress, run history, Gold row counts.\n- `POST /api/pipeline/run` \u2014 schedules a locked background pipeline run (`202 Accepted` or `409 Conflict`).\n- `GET /api/quality/summary` \u2014 latest data-quality metrics, rejection breakdown, drug/HbA1c stats, t"
+    },
+    {
+      "doc_path": "docs/ARCHITECTURE.md",
+      "heading": "Optional Feature Beyond Spec",
+      "excerpt": "- **Cohort Funnel Breakdown + Run-over-Run Quality Ledger:** Alongside the final aggregate count, the platform returns a suppression-safe step-by-step cohort funnel (total \u2192 Diabetes \u2192 metformin \u2192 adult+Diabetes+metformin \u2192 post-start HbA1c > 5.7%) and persists rejection reasons with exact row numbers (`_source_file`, `_source_row`) without storing PII.\n- **Per-Patient Deterministic Date Shifting (Bonus):** Enabled v"
+    },
+    {
+      "doc_path": "docs/DATA_DICTIONARY.md",
+      "heading": "Data Dictionary & Normalization Rules",
+      "excerpt": "All headers and statistics below were verified directly against `coherent-clinical-data-csv` (MITRE Coherent Data Set, CC BY 4.0)."
+    },
+    {
+      "doc_path": "docs/DATA_DICTIONARY.md",
+      "heading": "1. `patients.csv` (3,539 rows, 25 columns)",
+      "excerpt": "`Id`, `BIRTHDATE`, `DEATHDATE`, `SSN`, `DRIVERS`, `PASSPORT`, `PREFIX`, `FIRST`, `LAST`, `SUFFIX`, `MAIDEN`, `MARITAL`, `RACE`, `ETHNICITY`, `GENDER`, `BIRTHPLACE`, `ADDRESS`, `CITY`, `STATE`, `COUNTY`, `ZIP`, `LAT`, `LON`, `HEALTHCARE_EXPENSES`, `HEALTHCARE_COVERAGE`\n\n- Observed date format: `YYYY-MM-DD` (100% of non-blank `BIRTHDATE` and `DEATHDATE`).\n- Observed blanks: `DEATHDATE` (2,000), `SUFFIX` (3,477), `MAIDE"
+    },
+    {
+      "doc_path": "docs/DATA_DICTIONARY.md",
+      "heading": "2. `conditions.csv` (35,874 rows, 6 columns)",
+      "excerpt": "`START`, `STOP`, `PATIENT`, `ENCOUNTER`, `CODE`, `DESCRIPTION`\n\n- Observed date format: `YYYY-MM-DD` (100%).\n- Observed blanks: `STOP` (22,007 ongoing conditions).\n- Diabetes rule: exact match `CODE = '44054006'` AND `DESCRIPTION = 'Diabetes'` (382 rows). Other diabetes-related rows (e.g., `Prediabetes` `15777000`: 1,516 rows; diabetic complications) are preserved in Silver/Gold but excluded from the primary cohort d"
+    },
+    {
+      "doc_path": "docs/DATA_DICTIONARY.md",
+      "heading": "3. `medications.csv` (371,210 rows, 13 columns)",
+      "excerpt": "`START`, `STOP`, `PATIENT`, `PAYER`, `ENCOUNTER`, `CODE`, `DESCRIPTION`, `BASE_COST`, `PAYER_COVERAGE`, `DISPENSES`, `TOTALCOST`, `REASONCODE`, `REASONDESCRIPTION`\n\n- Observed timestamp format: ISO-8601 UTC `YYYY-MM-DDTHH:MM:SSZ` (normalized to literal calendar date `YYYY-MM-DD`).\n- Observed blanks: `STOP` (11,819 ongoing prescriptions), `REASONCODE` (83,270), `REASONDESCRIPTION` (83,270).\n- Observed anomalies: **70 "
+    },
+    {
+      "doc_path": "docs/DATA_DICTIONARY.md",
+      "heading": "4. `observations.csv` (1,480,409 rows, 8 columns)",
+      "excerpt": "`DATE`, `PATIENT`, `ENCOUNTER`, `CODE`, `DESCRIPTION`, `VALUE`, `UNITS`, `TYPE`\n\n- Observed timestamp format: ISO-8601 UTC `YYYY-MM-DDTHH:MM:SSZ` (normalized to literal calendar date `YYYY-MM-DD`).\n- Observed blanks: `UNITS` (51,831 text observations), `ENCOUNTER` (69,531).\n- Observed exact duplicates: **1,249 rows** (including 1 duplicate HbA1c `4548-4` row). First occurrence by `_source_row` is kept; duplicates are"
+    },
+    {
+      "doc_path": "docs/DATA_DICTIONARY.md",
+      "heading": "Rejection Priority (Exact Accounting Identity)",
+      "excerpt": "For every table, `input_rows == accepted_rows + rejected_rows`. Rejection checks run in deterministic order so each rejected CSV line is logged exactly once:\n\n1. `duplicate_row` / `duplicate_patient_id`\n2. Missing required identifier (`missing_patient_id`)\n3. Referential integrity (`unknown_patient` for child tables)\n4. Missing/invalid/inverted calendar dates (`missing_*_date`, `invalid_*_date`, `birth_after_death`, "
+    },
+    {
+      "doc_path": "docs/PRIVACY.md",
+      "heading": "Controls Implemented",
+      "excerpt": "1. **Keyed HMAC-SHA256 Pseudonymization**\n   - `PATIENT` / `Id` \u2192 `pid_<24 hex chars>`\n   - `ENCOUNTER` \u2192 `enc_<24 hex chars>`\n   - `PAYER` \u2192 `pay_<24 hex chars>`\n   - Secret is loaded strictly from `PSEUDONYM_HMAC_SECRET` in environment/`.env`; the pipeline fails loudly if missing or still set to the `.env.example` placeholder.\n   - Same secret + same input produces stable pseudonymous IDs across reruns. Different s"
+    },
+    {
+      "doc_path": "docs/PRIVACY.md",
+      "heading": "Known Limits & Multiple-Query Inference Protection",
+      "excerpt": "Pseudonymization is **not** full anonymization:\n\n- **Residual quasi-identifiers:** `state`, `gender`, `race`, `ethnicity`, and exact shifted/unshifted `birth_date` could narrow cohorts if individual records were exposed. This platform blocks row-level access completely.\n- **Differencing attacks (multiple queries):** Even with `< 10` suppression, two overlapping queries can isolate one person (e.g., `count(A) = 25` an"
+    },
+    {
+      "doc_path": "docs/AI_USAGE_LOG.md",
+      "heading": "Tools Used",
+      "excerpt": "- Google Antigravity coding agent (Gemini Helium) for dataset profiling, Medallion pipeline design/implementation, FastAPI/Streamlit scaffolding, test suite creation, and documentation drafting."
+    },
+    {
+      "doc_path": "docs/AI_USAGE_LOG.md",
+      "heading": "Key Engineering Verifications & Corrections",
+      "excerpt": "1. **Did not invent schemas before inspecting data:** Refused to hardcode CSV headers, drug mappings, or research counts before downloading and profiling the actual `coherent-clinical-data-csv` files.\n2. **Discovered real dataset anomalies via profiling:**\n   - Exact duplicate rows in `observations.csv`: `1,249` (including `1` duplicate HbA1c `4548-4` row).\n   - Inverted medication date ranges (`STOP < START`): `70` "
+    }
+  ]
+}

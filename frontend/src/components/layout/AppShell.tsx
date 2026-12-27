@@ -16,6 +16,7 @@ import {
   SlidersHorizontal,
   X,
 } from "lucide-react";
+import { subscribeSnapshotMode } from "../../services/api";
 import { fetchPipelineStatus } from "../../services/pipeline";
 import { useAsyncData } from "../../hooks/useAsyncData";
 import { formatTimestamp } from "../../utils/format";
@@ -53,9 +54,15 @@ export function AppShell() {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [snapshotInfo, setSnapshotInfo] = useState<{ active: boolean; runId: string | null }>({
+    active: false,
+    runId: null,
+  });
   const location = useLocation();
 
   const statusQuery = useAsyncData((signal) => fetchPipelineStatus(signal), []);
+
+  useEffect(() => subscribeSnapshotMode((active, runId) => setSnapshotInfo({ active, runId })), []);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -216,6 +223,14 @@ export function AppShell() {
         </header>
 
         <main className="content-container">
+          {snapshotInfo.active && (
+            <div className="callout" style={{ marginBottom: 18, fontSize: 12.5 }}>
+              <strong>Hosted Read-Only Preview:</strong> Showing verified non-PII aggregate outputs
+              from DuckDB run <span className="mono">{snapshotInfo.runId}</span> (zero patient records
+              uploaded). Connect a live FastAPI backend in <strong>Settings</strong> to run new ETL
+              jobs or ad-hoc template queries.
+            </div>
+          )}
           <AnimatePresence mode="wait">
             <motion.div
               key={location.pathname}
