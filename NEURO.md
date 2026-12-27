@@ -7,7 +7,7 @@ Permanent engineering memory and continuation document for **Mini Clinical Data 
 - **Challenge:** Dumroo Hackathon 2026, Problem 3 (27 Dec 2026 7:00 PM IST – 28 Dec 2026 7:00 PM IST)
 - **Primary Objective:** Reusable Medallion ETL pipeline transforming `patients.csv`, `conditions.csv`, `medications.csv`, and `observations.csv` into a privacy-safe DuckDB analytical store answering:
   > Distinct patients aged >= 18 on their earliest metformin `START` date, with `Diabetes` (SNOMED `44054006`) on any date, and at least one HbA1c (LOINC `4548-4`, unit `%`) strictly `> 5.7` on a calendar date strictly later than their first metformin date.
-- **Tech Stack:** Python 3.11 (`.venv` via `uv`), DuckDB 2.0.1, PyArrow 26.0.1, Pandas 3.1.2, FastAPI 0.169.0, Uvicorn 0.58.0, Streamlit 1.69.0, Pydantic 2.14.4, Pytest 9.2.0.
+- **Tech Stack:** Python 3.11 (`.venv` via `uv`), DuckDB 2.0.1, PyArrow 26.0.1, Pandas 3.1.2, FastAPI 0.169.0, Uvicorn 0.58.0, Streamlit 1.69.0 (fallback), React 19 + TypeScript 5.8 + Vite 6 + Recharts + Framer Motion + Lucide Icons (`frontend/`), Pydantic 2.14.4, Pytest 9.2.0.
 
 ## 2. Current Project Architecture
 - **Modular monolith** (`src/clinical_platform/`), no Spark/Kafka/Redis/microservices.
@@ -38,16 +38,15 @@ Permanent engineering memory and continuation document for **Mini Clinical Data 
 - **Documentation:** `README.md`, `docs/ARCHITECTURE.md`, `docs/DATA_DICTIONARY.md`, `docs/PRIVACY.md`, `docs/AI_USAGE_LOG.md`.
 
 ## 5. Current Development Status
-- **Current phase:** Phase 13 — Final verification & Git commit complete.
-- **Latest working feature:** End-to-end verified Medallion pipeline + FastAPI + Streamlit + date-shift invariance + pytest suite.
-- **Verified primary answer:** **`66`** distinct patients (matched independent Python stdlib cross-check, standard Gold run, date-shifted Gold run, and live FastAPI response).
+- **Current phase:** v0.2.0 complete (Backend + Medallion ETL + **CLINIQ DATA** React/TS frontend + root engineering docs).
+- **Latest working feature:** End-to-end verified React 19/TypeScript/Vite frontend talking to FastAPI over Vite `/api` proxy with CORS enabled, plus `prd.md`, `architecture.md`, `rule.md`, `phases.md`, `design.md`, `memory.md`, `CHANGELOG.md`, `TASKS.md`.
+- **Verified primary answer:** **`66`** distinct patients (matched independent Python stdlib cross-check, standard Gold run, date-shifted Gold run, live FastAPI response, and proxied Vite `/api` call).
 
 ## 6. Pending Tasks (Optional / Nice-to-have)
-1. Optional docs-only RAG assistant (ChromaDB/FAISS over `docs/*.md`, strictly no patient records, no LLM-generated SQL).
-2. Add user authentication / RBAC if deploying beyond a local hackathon demo.
-3. Expand `RXNORM_GENERIC_MAP` beyond the verified top 37 RxNorm codes if researchers need generic coverage for the remaining `8,053` unmapped medication rows (`2.2%`).
-4. Visually test the live Streamlit dashboard in a browser and record the hackathon demo video/screenshots.
-5. Prepare one-page submission summary (can adapt `docs/ARCHITECTURE.md`, `docs/PRIVACY.md`, `docs/AI_USAGE_LOG.md`).
+1. Interactive browser visual walkthrough (desktop + mobile widths, zero console errors) and hackathon demo capture.
+2. Optional docs-only RAG AI Assistant page (ChromaDB/FAISS over `docs/*.md`, strictly no patient records, no LLM-generated SQL).
+3. Add user authentication / RBAC if deploying beyond a local hackathon demo.
+4. Expand `RXNORM_GENERIC_MAP` beyond the verified top 37 RxNorm codes if researchers need generic coverage for the remaining `8,053` unmapped medication rows (`2.2%`).
 
 ## 7. Known Bugs and Issues
 - **No known critical bugs.**
@@ -103,9 +102,12 @@ cp .env.example .env   # set PSEUDONYM_HMAC_SECRET (never commit .env)
 - `pytest -v` (post-optimization): **8 passed, 1 warning in 2.72s**.
 - Live FastAPI smoke test (port 8011): verified `/api/health`, `/api/pipeline/status`, `/api/quality/summary`, `/api/research/metformin-hba1c` (`66`), `/api/research/query` (`382`), `400` on invalid template, `/api/research/query-history`.
 - `py_compile` on `src/clinical_platform/dashboard/app.py`: passed.
+- Frontend build (`cd frontend && npm run build`): `tsc -b && vite build` passed in **2.65s** (zero TS errors, lazy-loaded route chunks).
+- Post-CORS `pytest -v`: **8 passed, 1 warning in 1.80s**.
+- Live full-stack integration test (FastAPI `:8000` + Vite `:5173`): HTML `200`, proxied `/api/quality/summary` = `1,891,032` rows, proxied `/api/research/metformin-hba1c` = `66`, CORS `Access-Control-Allow-Origin: http://localhost:5173`.
 
 ## 12. Next Exact Action
-Launch the API and Streamlit dashboard locally for visual walkthrough/demo capture, and optionally add a docs-only RAG helper (strictly indexing `docs/*.md` without patient rows or LLM-generated SQL) if desired before hackathon submission.
+Open `http://127.0.0.1:5173` in a browser alongside FastAPI on `:8000` for a desktop + mobile visual walkthrough and demo capture (and verify zero browser console warnings/errors).
 
 ## 13. Instructions for the Next AI
 - Read `NEURO.md` first.

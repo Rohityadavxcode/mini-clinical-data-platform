@@ -53,28 +53,39 @@ With the optional per-patient date-shifting bonus enabled:
 
 Interactive OpenAPI docs: `http://127.0.0.1:8000/docs`
 
-### 4. Start the Frontend Dashboard
+### 4. Start the Frontend (`CLINIQ DATA` — React + TypeScript)
 
 ```bash
-.venv/bin/streamlit run src/clinical_platform/dashboard/app.py
+cd frontend
+npm install
+npm run dev
 ```
 
-### 5. Run Tests
+Open `http://127.0.0.1:5173`. In development, Vite proxies `/api/*` directly to `http://127.0.0.1:8000` (override via `frontend/.env` or the **Settings** page).
+
+*(Optional Streamlit fallback UI is also kept at `src/clinical_platform/dashboard/app.py`: `.venv/bin/streamlit run src/clinical_platform/dashboard/app.py`.)*
+
+### 5. Run Tests & Frontend Build
 
 ```bash
 .venv/bin/pytest -v
+cd frontend && npm run build
 ```
 
 ## Data Handling Rules
 
-- **Source data is never committed** (`.gitignore` excludes `data/`, `artifacts/`, `*.csv`, `*.parquet`, `*.duckdb`, `.env`).
+- **Source data is never committed** (`.gitignore` excludes `data/`, `artifacts/`, `*.csv`, `*.parquet`, `*.duckdb`, `.env`, `frontend/node_modules/`, `frontend/dist/`).
 - **Exact research question:** Distinct patients aged ≥ 18 on their earliest metformin `START` date, with `Diabetes` (SNOMED `44054006`) on any date, and at least one HbA1c (LOINC `4548-4`, unit `%`) strictly `> 5.7` on a calendar date strictly later than their first metformin date.
 - **No arbitrary SQL or row-level endpoints** are exposed to researchers. Counts below `10` are suppressed server-side as `<10`.
 
 ## Project Documentation
 
-- [NEURO.md](NEURO.md) — Permanent engineering memory and handoff state.
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Component architecture and API design.
-- [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) — Verified source columns and normalization rules.
-- [docs/PRIVACY.md](docs/PRIVACY.md) — Pseudonymization, suppression, and differencing-attack defenses.
-- [docs/AI_USAGE_LOG.md](docs/AI_USAGE_LOG.md) — Transparent AI usage and verification log.
+- [prd.md](prd.md) — Product requirements & scope.
+- [architecture.md](architecture.md) — Full-stack architecture overview.
+- [rule.md](rule.md) — Clinical, privacy, and engineering guardrails.
+- [phases.md](phases.md) — Delivery phase checklist.
+- [design.md](design.md) — CLINIQ DATA design tokens, components, and responsive system.
+- [memory.md](memory.md) — Compact verified project memory snapshot.
+- [NEURO.md](NEURO.md) — Permanent detailed engineering memory and handoff state.
+- [CHANGELOG.md](CHANGELOG.md) & [TASKS.md](TASKS.md) — Change history and task tracker.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md), [docs/PRIVACY.md](docs/PRIVACY.md), [docs/AI_USAGE_LOG.md](docs/AI_USAGE_LOG.md).

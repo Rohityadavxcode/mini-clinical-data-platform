@@ -1,0 +1,71 @@
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { AppShell } from "../components/layout/AppShell";
+import { LoadingSkeleton } from "../components/common/ui";
+
+const Overview = lazy(() => import("../pages/Overview"));
+const DataPipeline = lazy(() => import("../pages/DataPipeline"));
+const DataQuality = lazy(() => import("../pages/DataQuality"));
+const ResearchWorkspace = lazy(() => import("../pages/ResearchWorkspace"));
+const PrivacyGovernance = lazy(() => import("../pages/PrivacyGovernance"));
+const Settings = lazy(() => import("../pages/Settings"));
+
+export function AppRoutes() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route element={<AppShell />}>
+          <Route
+            path="/"
+            element={
+              <Suspense fallback={<LoadingSkeleton />}>
+                <Overview />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/pipeline"
+            element={
+              <Suspense fallback={<LoadingSkeleton cards={3} height={96} />}>
+                <DataPipeline />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/quality"
+            element={
+              <Suspense fallback={<LoadingSkeleton />}>
+                <DataQuality />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/research"
+            element={
+              <Suspense fallback={<LoadingSkeleton cards={3} height={112} />}>
+                <ResearchWorkspace />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/privacy"
+            element={
+              <Suspense fallback={<LoadingSkeleton />}>
+                <PrivacyGovernance />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/settings"
+            element={
+              <Suspense fallback={<LoadingSkeleton cards={2} />}>
+                <Settings />
+              </Suspense>
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
+}
