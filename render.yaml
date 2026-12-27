@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: cliniq-data-api
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: PSEUDONYM_HMAC_SECRET
+        generateValue: true
+      - key: MIN_COHORT_SIZE
+        value: "10"
+      - key: PLATFORM_STORAGE_DIR
+        value: /tmp/cliniq-artifacts
+      - key: CORS_ORIGINS
+        value: https://frontend-nine-nu-48.vercel.app

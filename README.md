@@ -88,6 +88,18 @@ Deploy **`frontend/`** to Vercel while keeping the FastAPI + DuckDB backend on a
 
 > **Why not host the DuckDB/ETL backend on Vercel?** Vercel serverless functions use ephemeral filesystems and strict payload/timeout limits, which do not fit a 340 MB CSV → DuckDB Medallion pipeline or a persistent local analytical store.
 
+### 7. Hosting the Backend on Render (Docker Blueprint)
+
+The repo includes [Dockerfile](Dockerfile), [.dockerignore](.dockerignore), and [render.yaml](render.yaml) (zero datasets or secrets baked in).
+
+1. Open **https://dashboard.render.com/blueprints** → **New Blueprint Instance** → connect **`Rohityadavxcode/mini-clinical-data-platform`**.
+2. Render auto-configures `cliniq-data-api` with `/api/health`, auto-generated `PSEUDONYM_HMAC_SECRET`, and `CORS_ORIGINS=https://frontend-nine-nu-48.vercel.app`.
+3. Copy your Render backend URL (e.g., `https://cliniq-data-api.onrender.com`).
+4. On Vercel (`rohit-yadav7/frontend` → Settings → Environment Variables), add:
+   - `VITE_API_BASE_URL` = `https://cliniq-data-api.onrender.com`
+   - Redeploy frontend (or paste the URL temporarily into the **Settings** page in the UI).
+   - *Note:* Per hackathon rules, the source CSV dataset is never committed or baked into the Docker image, so the Docs RAG assistant (`/api/assistant/ask`) works immediately on Render, while clinical cohort queries require loading a dataset folder onto the host (`POST /api/pipeline/run`).
+
 ## Data Handling Rules
 
 - **Source data is never committed** (`.gitignore` excludes `data/`, `artifacts/`, `*.csv`, `*.parquet`, `*.duckdb`, `.env`, `frontend/node_modules/`, `frontend/dist/`).

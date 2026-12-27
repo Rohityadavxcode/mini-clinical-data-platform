@@ -1,0 +1,18 @@
+# Ignore datasets, secrets, frontend build, and local artifacts.
+data/
+artifacts/
+.env
+.env.*
+!.env.example
+.git/
+.venv/
+venv/
+frontend/
+tests/
+__pycache__/
+*.py[cod]
+*.csv
+*.parquet
+*.duckdb
+*.duckdb.wal
+.pytest_cache/
