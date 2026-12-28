@@ -22,7 +22,20 @@ from clinical_platform.queries.templates import (
 )
 from clinical_platform.rag.assistant import DocsRagEngine
 
-_REPO_ROOT = Path(__file__).resolve().parents[3]
+def _resolve_repo_root() -> Path:
+    """Locate docs root reliably in both editable local installs and Docker site-packages."""
+    candidates: list[Path] = []
+    env_root = os.getenv("CLINIQ_DOCS_ROOT", "").strip()
+    if env_root:
+        candidates.append(Path(env_root).expanduser().resolve())
+    candidates.extend([Path(__file__).resolve().parents[3], Path.cwd(), Path("/app")])
+    for cand in candidates:
+        if (cand / "README.md").exists() or (cand / "docs").is_dir():
+            return cand
+    return Path.cwd()
+
+
+_REPO_ROOT = _resolve_repo_root()
 _rag_engine = DocsRagEngine(_REPO_ROOT)
 
 app = FastAPI(

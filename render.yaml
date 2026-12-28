@@ -13,4 +13,4 @@ services:
       - key: PLATFORM_STORAGE_DIR
         value: /tmp/cliniq-artifacts
       - key: CORS_ORIGINS
-        value: https://frontend-nine-nu-48.vercel.app
+        value: https://cliniq-data-platform.vercel.app,https://frontend-nine-nu-48.vercel.app
