@@ -47,7 +47,7 @@ export function CommandPalette({ open, onClose, onRefreshStatus }: CommandPalett
         label: "Overview",
         hint: "KPIs, volume & quality charts",
         icon: LayoutDashboard,
-        run: () => navigate("/"),
+        run: () => navigate("/overview"),
       },
       {
         id: "nav-pipeline",

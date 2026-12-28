@@ -15,6 +15,7 @@ import {
   Settings,
   ShieldCheck,
   SlidersHorizontal,
+  Sparkles,
   X,
 } from "lucide-react";
 import { subscribeSnapshotMode } from "../../services/api";
@@ -32,24 +33,27 @@ interface NavItemConfig {
 }
 
 const NAV_ITEMS: NavItemConfig[] = [
-  { to: "/", label: "Overview", icon: LayoutDashboard, end: true },
+  { to: "/overview", label: "Overview", icon: LayoutDashboard, end: true },
   { to: "/pipeline", label: "Data Pipeline", icon: Activity },
   { to: "/quality", label: "Data Quality", icon: SlidersHorizontal },
   { to: "/research", label: "Research Workspace", icon: FlaskConical },
   { to: "/analytics", label: "Patient Analytics", icon: BarChart3 },
   { to: "/privacy", label: "Privacy & Governance", icon: ShieldCheck },
   { to: "/assistant", label: "AI Assistant", icon: Bot },
+  { to: "/", label: "Interactive Tour", icon: Sparkles, end: true },
   { to: "/settings", label: "Settings", icon: Settings },
 ];
 
 const ROUTE_LABELS: Record<string, string> = {
-  "/": "Overview",
+  "/": "Interactive Tour",
+  "/overview": "Overview",
   "/pipeline": "Data Pipeline",
   "/quality": "Data Quality",
   "/research": "Research Workspace",
   "/analytics": "Patient Analytics",
   "/privacy": "Privacy & Governance",
   "/assistant": "AI Assistant",
+  "/showcase": "Interactive Tour",
   "/settings": "Settings",
 };
 

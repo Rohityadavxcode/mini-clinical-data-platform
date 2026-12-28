@@ -11,14 +11,24 @@ const PatientAnalytics = lazy(() => import("../pages/PatientAnalytics"));
 const PrivacyGovernance = lazy(() => import("../pages/PrivacyGovernance"));
 const Assistant = lazy(() => import("../pages/Assistant"));
 const Settings = lazy(() => import("../pages/Settings"));
+const Showcase = lazy(() => import("../pages/Showcase"));
 
 export function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route
+          path="/"
+          element={
+            <Suspense fallback={<LoadingSkeleton cards={3} height={140} />}>
+              <Showcase />
+            </Suspense>
+          }
+        />
+        <Route path="/showcase" element={<Navigate to="/" replace />} />
         <Route element={<AppShell />}>
           <Route
-            path="/"
+            path="/overview"
             element={
               <Suspense fallback={<LoadingSkeleton />}>
                 <Overview />
