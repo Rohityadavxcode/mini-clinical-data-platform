@@ -15,6 +15,10 @@ export default function PrivacyGovernance() {
   const healthRes = useAsyncData((s) => fetchHealth(s), []);
   const statusRes = useAsyncData((s) => fetchPipelineStatus(s), []);
   const historyRes = useAsyncData((s) => fetchQueryHistory(100, s), []);
+  // Interactive educational Differencing Attack Simulator state (must stay above early returns)
+  const [simTotal, setSimTotal] = useState(25);
+  const [simWithoutB, setSimWithoutB] = useState(24);
+  const [defenseOn, setDefenseOn] = useState(false);
 
   const refresh = () => {
     healthRes.refetch();
@@ -53,10 +57,6 @@ export default function PrivacyGovernance() {
     shiftedRun && unshiftedRun && shiftedRun.primary_count_display === unshiftedRun.primary_count_display
   );
 
-  // Interactive educational Differencing Attack Simulator state
-  const [simTotal, setSimTotal] = useState(25);
-  const [simWithoutB, setSimWithoutB] = useState(24);
-  const [defenseOn, setDefenseOn] = useState(false);
   const safeWithoutB = Math.min(simWithoutB, simTotal);
   const leakedDelta = simTotal - safeWithoutB;
   const singleQueryVulnerable = simTotal >= health.min_cohort_size && safeWithoutB >= health.min_cohort_size && leakedDelta > 0 && leakedDelta < health.min_cohort_size;
