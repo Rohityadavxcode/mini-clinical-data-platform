@@ -9,6 +9,16 @@ const STORAGE_KEY = "cliniq_api_base_url";
 export function getConfiguredApiBaseUrl(): string {
   const fromEnv = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim();
   const fromStorage = typeof window !== "undefined" ? window.localStorage.getItem(STORAGE_KEY)?.trim() : undefined;
+  // Auto-ignore stale localhost URLs when opened on a hosted HTTPS origin.
+  if (
+    fromStorage &&
+    typeof window !== "undefined" &&
+    window.location.protocol === "https:" &&
+    /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?(\/|$)/i.test(fromStorage)
+  ) {
+    window.localStorage.removeItem(STORAGE_KEY);
+    return (fromEnv || "").replace(/\/+$/, "");
+  }
   const raw = fromStorage || fromEnv || "";
   return raw.replace(/\/+$/, "");
 }
@@ -518,9 +528,23 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
     const isJson = resp.headers.get("content-type")?.includes("application/json");
     const payload = isJson ? await resp.json() : await resp.text();
 
-    // Fall back once to static non-PII snapshot when no custom backend URL is set
-    // and the hosted static origin returns 404 for /api/*.
-    if (resp.status === 404 && !baseUrl) {
+    // Fall back to verified non-PII snapshot when:
+    // 1) Hosted static origin returns 404 for /api/* (no backend configured), OR
+    // 2) An external host (e.g. Render without dataset loaded yet) returns 404 for /api/quality/summary
+    //    or reports an empty idle pipeline with gold_database.ready === false.
+    const isEmptyExternalPipeline =
+      resp.ok &&
+      path.split("?")[0] === "/api/pipeline/status" &&
+      typeof payload === "object" &&
+      payload !== null &&
+      (payload as { gold_database?: { ready?: boolean } }).gold_database?.ready === false &&
+      (payload as { latest?: { status?: string } }).latest?.status === "idle";
+    const shouldFallbackOnResp =
+      (resp.status === 404 && !baseUrl) ||
+      (resp.status === 404 && Boolean(baseUrl) && path.split("?")[0] === "/api/quality/summary") ||
+      (isEmptyExternalPipeline && Boolean(baseUrl) && typeof window !== "undefined" && window.location.protocol === "https:");
+
+    if (shouldFallbackOnResp) {
       const snap = await loadSnapshot();
       if (snap) {
         const resolved = resolveFromSnapshot(path, method, options.body);
@@ -541,6 +565,16 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
     return { data: payload as T, elapsedMs };
   } catch (err) {
     if (err instanceof ApiError) throw err;
+    // On hosted HTTPS previews, auto-recover to verified snapshot if a saved backend URL is unreachable/sleeping.
+    if (baseUrl && typeof window !== "undefined" && window.location.protocol === "https:") {
+      const snap = await loadSnapshot();
+      if (snap) {
+        const resolved = resolveFromSnapshot(path, method, options.body);
+        if (resolved !== undefined) {
+          return { data: resolved as T, elapsedMs: Math.round(performance.now() - start) };
+        }
+      }
+    }
     if (err instanceof DOMException && err.name === "AbortError") {
       throw new ApiError(408, "Request timed out. Verify the FastAPI server is running.");
     }
