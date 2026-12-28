@@ -344,6 +344,37 @@ body.cq-html-mode {
   padding: 2px 10px;
   font-size: 12px;
   font-weight: 600;
+  white-space: nowrap;
+  flex: none;
+}
+
+@media (max-width: 560px) {
+  .cq-showcase .cq-pre {
+    font-size: 12px;
+    gap: 8px;
+    padding: 5px 11px 5px 5px;
+    max-width: 100%;
+    white-space: nowrap;
+  }
+  .cq-showcase .cq-pre b {
+    font-size: 11px;
+    padding: 2px 8px;
+  }
+  .cq-showcase #cq-s0 .cq-sub,
+  .cq-showcase #cq-s5 .cq-sub,
+  .cq-showcase #cq-s6 .cq-sub {
+    padding: 12px 16px;
+    font-size: 15.5px;
+  }
+  .cq-showcase .cq-row {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 320px;
+    margin-inline: auto;
+  }
+  .cq-showcase .cq-row .cq-btn {
+    width: 100%;
+  }
 }
 
 .cq-showcase .cq-sub {
@@ -478,6 +509,56 @@ body.cq-html-mode {
 
 .cq-showcase .cq-stats > div:last-child b {
   color: var(--cq-primary);
+}
+
+/* Clean 2x2 stat grid on mobile instead of 3+1 orphan */
+@media (max-width: 560px) {
+  .cq-showcase .cq-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 340px;
+    margin: 20px auto 0;
+  }
+  .cq-showcase .cq-stats > div {
+    min-width: 0;
+    padding: 13px 10px 10px;
+  }
+  .cq-showcase .cq-stats b {
+    font-size: 26px;
+  }
+}
+
+/* Compact vertical rhythm on shorter 13"-14" laptop screens (e.g. 1280x720) */
+@media (max-height: 780px) and (min-width: 900px) {
+  .cq-showcase #cq-s0 {
+    padding-top: 76px;
+    padding-bottom: 36px;
+  }
+  .cq-showcase #cq-s0 h1 {
+    font-size: clamp(46px, 11vh, 96px);
+  }
+  .cq-showcase #cq-s0 .cq-pre {
+    margin-bottom: 12px;
+  }
+  .cq-showcase #cq-s0 .cq-sub {
+    margin-top: 12px;
+    padding: 10px 18px;
+    font-size: 16px;
+  }
+  .cq-showcase .cq-stats {
+    margin-top: 16px;
+    gap: 12px;
+  }
+  .cq-showcase .cq-stats > div {
+    padding: 11px 12px 9px;
+  }
+  .cq-showcase .cq-row {
+    margin-top: 18px;
+  }
+  .cq-showcase .cq-hint {
+    margin-top: 12px;
+  }
 }
 
 /* ── Pipeline Horizontal / Vertical Mini Timeline (#s3) ───────────────────── */
@@ -716,13 +797,14 @@ body.cq-html-mode {
   position: static;
   width: auto;
   height: auto;
-  min-height: 112px;
+  min-height: 104px;
+  padding: 12px;
   transform: none;
   opacity: 1;
 }
 
 .cq-showcase.cq-lite .cq-card3 b {
-  font-size: 26px;
+  font-size: 23px;
 }
 
 .cq-showcase.cq-lite .cq-card3::after,
@@ -782,6 +864,29 @@ body.cq-html-mode {
   border-radius: 20px;
   padding: 26px;
   box-shadow: 0 20px 54px rgba(15, 23, 42, 0.08);
+}
+
+@media (max-width: 560px) {
+  .cq-showcase section.cq-sec {
+    padding: 84px 16px;
+  }
+  .cq-showcase #cq-s6 {
+    padding-top: 90px;
+    padding-bottom: 72px;
+  }
+  .cq-showcase .cq-track-card,
+  .cq-showcase .cq-board {
+    padding: 18px;
+    border-radius: 18px;
+  }
+  .cq-showcase .cq-launch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .cq-showcase .cq-launch-link {
+    padding: 10px 11px;
+    font-size: 12.5px;
+  }
 }
 
 .cq-showcase .cq-track-head {
@@ -1173,7 +1278,7 @@ body.cq-html-mode {
   transform: scale(1.38);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .cq-showcase .cq-dots {
     display: none;
   }

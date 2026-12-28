@@ -293,7 +293,7 @@ export default function Showcase() {
         <section id="cq-s0" className="cq-sec on">
           <div>
             <span className="cq-pre">
-              <b>Run {runId.slice(0, 8)}</b> Aggregate-only · Zero PII exposed
+              <b>Run {runId.slice(0, 8)}</b> Aggregate-only{!isPhone && " · Zero PII exposed"}
             </span>
             <h1>
               CLINIQ
@@ -320,7 +320,9 @@ export default function Showcase() {
                 Open Full Dashboard
               </Link>
             </div>
-            <p className="cq-hint">Scroll to morph the data engine ↓ · Click anywhere for a ripple</p>
+            <p className="cq-hint">
+              {isPhone ? "Scroll to explore the platform ↓" : "Scroll to morph the data engine ↓ · Click anywhere for a ripple"}
+            </p>
           </div>
         </section>
 
