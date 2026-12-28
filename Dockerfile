@@ -8,7 +8,7 @@ WORKDIR /app
 
 COPY pyproject.toml ./
 COPY src ./src
-COPY README.md prd.md architecture.md rule.md design.md phases.md memory.md NEURO.md ./
+COPY README.md prd.md architecture.md rule.md design.md phases.md memory.md NEURO.md CHANGELOG.md TASKS.md ./
 COPY docs ./docs
 
 RUN pip install --upgrade pip && pip install .

@@ -343,3 +343,313 @@ def get_database_overview(db_path: Path) -> dict[str, Any]:
             {"generic_name": str(name), "rows": int(cnt)} for name, cnt in top_meds
         ],
     }
+
+
+ALLOWED_ANALYTICS_COHORTS = ("all", "diabetes_metformin", "qualifying_hba1c")
+
+
+def _cohort_cte_sql(cohort: str) -> tuple[str, list[Any]]:
+    if cohort == "all":
+        return "cohort AS (SELECT patient_pid, birth_date, death_date, gender, race, ethnicity, marital, state FROM patients)", []
+    if cohort == "diabetes_metformin":
+        return (
+            """
+            diabetes_patients AS (
+                SELECT DISTINCT patient_pid
+                FROM conditions
+                WHERE code = ? AND description = ?
+            ),
+            first_metformin AS (
+                SELECT patient_pid, MIN(start_date) AS first_metformin_date
+                FROM medications
+                WHERE generic_name = 'metformin'
+                GROUP BY patient_pid
+            ),
+            cohort AS (
+                SELECT p.patient_pid, p.birth_date, p.death_date, p.gender, p.race, p.ethnicity, p.marital, p.state
+                FROM first_metformin fm
+                INNER JOIN diabetes_patients dp ON dp.patient_pid = fm.patient_pid
+                INNER JOIN patients p ON p.patient_pid = fm.patient_pid
+                WHERE (
+                    date_diff('year', p.birth_date, fm.first_metformin_date)
+                    - CASE
+                        WHEN (month(fm.first_metformin_date), day(fm.first_metformin_date))
+                           < (month(p.birth_date), day(p.birth_date))
+                        THEN 1 ELSE 0
+                      END
+                ) >= ?
+            )
+            """,
+            [DIABETES_SNOMED_CODE, DIABETES_DESCRIPTION, MIN_ADULT_AGE],
+        )
+    # qualifying_hba1c
+    return (
+        """
+        diabetes_patients AS (
+            SELECT DISTINCT patient_pid
+            FROM conditions
+            WHERE code = ? AND description = ?
+        ),
+        first_metformin AS (
+            SELECT patient_pid, MIN(start_date) AS first_metformin_date
+            FROM medications
+            WHERE generic_name = 'metformin'
+            GROUP BY patient_pid
+        ),
+        qualifying_ids AS (
+            SELECT DISTINCT fm.patient_pid
+            FROM first_metformin fm
+            INNER JOIN diabetes_patients dp ON dp.patient_pid = fm.patient_pid
+            INNER JOIN patients p ON p.patient_pid = fm.patient_pid
+            INNER JOIN observations o ON o.patient_pid = fm.patient_pid
+            WHERE (
+                date_diff('year', p.birth_date, fm.first_metformin_date)
+                - CASE
+                    WHEN (month(fm.first_metformin_date), day(fm.first_metformin_date))
+                       < (month(p.birth_date), day(p.birth_date))
+                    THEN 1 ELSE 0
+                  END
+            ) >= ?
+              AND o.loinc_code = ?
+              AND o.unit = ?
+              AND o.value_num > ?
+              AND o.obs_date > fm.first_metformin_date
+        ),
+        cohort AS (
+            SELECT p.patient_pid, p.birth_date, p.death_date, p.gender, p.race, p.ethnicity, p.marital, p.state
+            FROM patients p
+            INNER JOIN qualifying_ids q ON q.patient_pid = p.patient_pid
+        )
+        """,
+        [
+            DIABETES_SNOMED_CODE,
+            DIABETES_DESCRIPTION,
+            MIN_ADULT_AGE,
+            HBA1C_LOINC_CODE,
+            HBA1C_TARGET_UNIT,
+            HBA1C_THRESHOLD,
+        ],
+    )
+
+
+def get_population_analytics(
+    db_path: Path,
+    cohort: str = "all",
+    min_cohort_size: int = 10,
+) -> dict[str, Any]:
+    """Return privacy-safe aggregate population analytics (zero row-level outputs).
+
+    Every single bucket/cell is passed through server-side `<min_cohort_size`
+    suppression before serialization.
+    """
+    if cohort not in ALLOWED_ANALYTICS_COHORTS:
+        raise QueryValidationError(
+            f"Unsupported cohort '{cohort}'. Allowed: {', '.join(ALLOWED_ANALYTICS_COHORTS)}."
+        )
+    if not db_path.exists():
+        raise FileNotFoundError(
+            "Analytical Gold database has not been built yet. Run the pipeline first."
+        )
+
+    cte_sql, cte_params = _cohort_cte_sql(cohort)
+
+    def _suppress_rows(rows: list[tuple[Any, ...]]) -> list[dict[str, Any]]:
+        out: list[dict[str, Any]] = []
+        for label, cnt in rows:
+            sup = _apply_suppression(int(cnt), min_cohort_size)
+            out.append({"label": str(label), **sup})
+        return out
+
+    conn = duckdb.connect(str(db_path), read_only=True)
+    try:
+        total_raw = int(conn.execute(f"WITH {cte_sql} SELECT COUNT(*) FROM cohort", cte_params).fetchone()[0])
+        meta_rows = conn.execute("SELECT key, value FROM metadata").fetchall()
+        metadata = {str(k): str(v) for k, v in meta_rows}
+        date_shift_enabled = metadata.get("date_shift_enabled") == "true"
+
+        def _group(sql_tail: str, extra_params: list[Any] | None = None) -> list[tuple[Any, ...]]:
+            return conn.execute(f"WITH {cte_sql} {sql_tail}", cte_params + (extra_params or [])).fetchall()
+
+        gender = _suppress_rows(
+            _group("SELECT COALESCE(NULLIF(trim(gender), ''), 'Unknown'), COUNT(*) FROM cohort GROUP BY 1 ORDER BY 2 DESC, 1")
+        )
+        race = _suppress_rows(
+            _group("SELECT COALESCE(NULLIF(trim(race), ''), 'Unknown'), COUNT(*) FROM cohort GROUP BY 1 ORDER BY 2 DESC, 1")
+        )
+        ethnicity = _suppress_rows(
+            _group("SELECT COALESCE(NULLIF(trim(ethnicity), ''), 'Unknown'), COUNT(*) FROM cohort GROUP BY 1 ORDER BY 2 DESC, 1")
+        )
+        marital = _suppress_rows(
+            _group("SELECT COALESCE(NULLIF(trim(marital), ''), 'Unknown'), COUNT(*) FROM cohort GROUP BY 1 ORDER BY 2 DESC, 1")
+        )
+        vital_status = _suppress_rows(
+            _group("SELECT CASE WHEN death_date IS NULL THEN 'Alive' ELSE 'Deceased' END, COUNT(*) FROM cohort GROUP BY 1 ORDER BY 2 DESC, 1")
+        )
+
+        # Reference date uses literal calendar date; note date-shift jitter caveat for alive patients.
+        age_order = {"0–17": 0, "18–34": 1, "35–49": 2, "50–64": 3, "65–79": 4, "80+": 5}
+        age_raw = _group(
+            """
+            SELECT
+              CASE
+                WHEN age < 18 THEN '0–17'
+                WHEN age < 35 THEN '18–34'
+                WHEN age < 50 THEN '35–49'
+                WHEN age < 65 THEN '50–64'
+                WHEN age < 80 THEN '65–79'
+                ELSE '80+'
+              END AS band,
+              COUNT(*) AS cnt
+            FROM (
+              SELECT date_diff('year', birth_date, COALESCE(death_date, CURRENT_DATE)) AS age
+              FROM cohort
+            )
+            GROUP BY 1
+            """
+        )
+        age_raw.sort(key=lambda r: age_order.get(str(r[0]), 99))
+        age_bands = _suppress_rows(age_raw)
+
+        hba1c_order = {
+            "<5.7% (Normal)": 0,
+            "5.7–6.4% (Prediabetes)": 1,
+            "6.5–7.9% (Elevated)": 2,
+            "≥8.0% (High)": 3,
+        }
+        hba1c_raw = _group(
+            """
+            SELECT
+              CASE
+                WHEN o.value_num < 5.7 THEN '<5.7% (Normal)'
+                WHEN o.value_num < 6.5 THEN '5.7–6.4% (Prediabetes)'
+                WHEN o.value_num < 8.0 THEN '6.5–7.9% (Elevated)'
+                ELSE '≥8.0% (High)'
+              END AS band,
+              COUNT(DISTINCT c.patient_pid) AS cnt
+            FROM cohort c
+            INNER JOIN observations o ON o.patient_pid = c.patient_pid
+            WHERE o.loinc_code = ? AND o.unit = ? AND o.value_num IS NOT NULL
+            GROUP BY 1
+            """,
+            [HBA1C_LOINC_CODE, HBA1C_TARGET_UNIT],
+        )
+        hba1c_raw.sort(key=lambda r: hba1c_order.get(str(r[0]), 99))
+        hba1c_bands = _suppress_rows(hba1c_raw)
+
+        poly_order = {"0 drugs": 0, "1–2 drugs": 1, "3–5 drugs": 2, "6–10 drugs": 3, "11+ drugs": 4}
+        poly_raw = _group(
+            """
+            SELECT
+              CASE
+                WHEN n = 0 THEN '0 drugs'
+                WHEN n <= 2 THEN '1–2 drugs'
+                WHEN n <= 5 THEN '3–5 drugs'
+                WHEN n <= 10 THEN '6–10 drugs'
+                ELSE '11+ drugs'
+              END AS bucket,
+              COUNT(*) AS cnt
+            FROM (
+              SELECT c.patient_pid, COUNT(DISTINCT m.generic_name) AS n
+              FROM cohort c
+              LEFT JOIN medications m ON m.patient_pid = c.patient_pid
+              GROUP BY c.patient_pid
+            )
+            GROUP BY 1
+            """
+        )
+        poly_raw.sort(key=lambda r: poly_order.get(str(r[0]), 99))
+        polypharmacy = _suppress_rows(poly_raw)
+
+        top_conditions_raw = _group(
+            """
+            SELECT COALESCE(NULLIF(trim(cd.description), ''), cd.code) AS label,
+                   cd.code,
+                   COUNT(DISTINCT c.patient_pid) AS cnt
+            FROM cohort c
+            INNER JOIN conditions cd ON cd.patient_pid = c.patient_pid
+            GROUP BY 1, 2
+            ORDER BY cnt DESC, label
+            LIMIT 10
+            """
+        )
+        top_conditions = [
+            {"label": str(label), "code": str(code), **_apply_suppression(int(cnt), min_cohort_size)}
+            for label, code, cnt in top_conditions_raw
+        ]
+
+        top_meds_raw = _group(
+            """
+            SELECT m.generic_name AS label,
+                   COUNT(DISTINCT c.patient_pid) AS cnt
+            FROM cohort c
+            INNER JOIN medications m ON m.patient_pid = c.patient_pid
+            WHERE m.generic_name IS NOT NULL
+            GROUP BY 1
+            ORDER BY cnt DESC, label
+            LIMIT 10
+            """
+        )
+        top_medications = _suppress_rows(top_meds_raw)
+
+        # Summary KPI aggregates (suppress averages/counts when cohort < min_cohort_size).
+        summary_row = _group(
+            """
+            SELECT
+              (SELECT COUNT(DISTINCT c.patient_pid)
+               FROM cohort c
+               INNER JOIN observations o ON o.patient_pid = c.patient_pid
+               WHERE o.loinc_code = ? AND o.unit = ? AND o.value_num IS NOT NULL) AS hba1c_tested,
+              (SELECT ROUND(AVG(n), 1)
+               FROM (
+                 SELECT c.patient_pid, COUNT(DISTINCT m.generic_name) AS n
+                 FROM cohort c LEFT JOIN medications m ON m.patient_pid = c.patient_pid
+                 GROUP BY c.patient_pid
+               )) AS avg_distinct_drugs,
+              (SELECT ROUND(AVG(n), 1)
+               FROM (
+                 SELECT c.patient_pid, COUNT(DISTINCT cd.code) AS n
+                 FROM cohort c LEFT JOIN conditions cd ON cd.patient_pid = c.patient_pid
+                 GROUP BY c.patient_pid
+               )) AS avg_conditions,
+              (SELECT ROUND(AVG(o.value_num), 2)
+               FROM cohort c
+               INNER JOIN observations o ON o.patient_pid = c.patient_pid
+               WHERE o.loinc_code = ? AND o.unit = ? AND o.value_num IS NOT NULL) AS avg_hba1c
+            """,
+            [HBA1C_LOINC_CODE, HBA1C_TARGET_UNIT, HBA1C_LOINC_CODE, HBA1C_TARGET_UNIT],
+        )[0]
+    finally:
+        conn.close()
+
+    total_sup = _apply_suppression(total_raw, min_cohort_size)
+    hba1c_tested_sup = _apply_suppression(int(summary_row[0] or 0), min_cohort_size)
+    cohort_safe = not total_sup["suppressed"]
+
+    return {
+        "cohort": cohort,
+        "generated_at": _utc_now(),
+        "date_shift_enabled": date_shift_enabled,
+        "individual_records_exposed": False,
+        "suppression_threshold": min_cohort_size,
+        "summary": {
+            "total_patients": total_sup,
+            "hba1c_tested_patients": hba1c_tested_sup,
+            "avg_distinct_drugs": float(summary_row[1]) if cohort_safe and summary_row[1] is not None else None,
+            "avg_conditions": float(summary_row[2]) if cohort_safe and summary_row[2] is not None else None,
+            "avg_hba1c_pct": float(summary_row[3]) if cohort_safe and not hba1c_tested_sup["suppressed"] and summary_row[3] is not None else None,
+        },
+        "demographics": {
+            "gender": gender,
+            "vital_status": vital_status,
+            "age_bands": age_bands,
+            "race": race,
+            "ethnicity": ethnicity,
+            "marital": marital,
+        },
+        "clinical": {
+            "hba1c_bands": hba1c_bands,
+            "polypharmacy": polypharmacy,
+            "top_conditions": top_conditions,
+            "top_medications": top_medications,
+        },
+    }

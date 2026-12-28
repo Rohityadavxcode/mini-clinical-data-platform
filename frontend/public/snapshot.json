@@ -113,11 +113,11 @@
           "rows": 12785
         },
         {
-          "generic_name": "warfarin",
+          "generic_name": "digoxin",
           "rows": 11167
         },
         {
-          "generic_name": "digoxin",
+          "generic_name": "warfarin",
           "rows": 11167
         }
       ]
@@ -397,8 +397,1492 @@
       "counting_unit": "distinct patient"
     }
   },
+  "preset_queries": {
+    "count_by_condition:{\"code\":\"44054006\"}": {
+      "query_id": "8f77dc027aca",
+      "template_id": "count_by_condition",
+      "parameters": {
+        "code": "44054006"
+      },
+      "executed_at": "2026-12-28T04:15:12.211866+00:00",
+      "count": 382,
+      "display_count": "382",
+      "suppressed": false,
+      "suppression_threshold": 10
+    },
+    "count_by_condition:{\"code\":\"15777000\"}": {
+      "query_id": "0dbe620aef21",
+      "template_id": "count_by_condition",
+      "parameters": {
+        "code": "15777000"
+      },
+      "executed_at": "2026-12-28T04:15:12.235817+00:00",
+      "count": 1516,
+      "display_count": "1516",
+      "suppressed": false,
+      "suppression_threshold": 10
+    },
+    "count_by_generic_drug:{\"generic_name\":\"metformin\"}": {
+      "query_id": "4064a79342ee",
+      "template_id": "count_by_generic_drug",
+      "parameters": {
+        "generic_name": "metformin"
+      },
+      "executed_at": "2026-12-28T04:15:12.259433+00:00",
+      "count": 215,
+      "display_count": "215",
+      "suppressed": false,
+      "suppression_threshold": 10
+    },
+    "count_by_lab_threshold:{\"loinc_code\":\"4548-4\",\"min_value\":6.5,\"unit\":\"%\"}": {
+      "query_id": "4f7b71fb5eac",
+      "template_id": "count_by_lab_threshold",
+      "parameters": {
+        "loinc_code": "4548-4",
+        "unit": "%",
+        "min_value": 6.5
+      },
+      "executed_at": "2026-12-28T04:15:12.287137+00:00",
+      "count": 84,
+      "display_count": "84",
+      "suppressed": false,
+      "suppression_threshold": 10
+    },
+    "count_by_lab_threshold:{\"loinc_code\":\"4548-4\",\"min_value\":9.5,\"unit\":\"%\"}": {
+      "query_id": "1fadbe2a3d94",
+      "template_id": "count_by_lab_threshold",
+      "parameters": {
+        "loinc_code": "4548-4",
+        "unit": "%",
+        "min_value": 9.5
+      },
+      "executed_at": "2026-12-28T04:15:12.313216+00:00",
+      "count": null,
+      "display_count": "<10",
+      "suppressed": true,
+      "suppression_threshold": 10
+    }
+  },
+  "catalog": {
+    "conditions": [
+      {
+        "code": "444814009",
+        "label": "Viral sinusitis (disorder)",
+        "patient_count": 2361
+      },
+      {
+        "code": "162864005",
+        "label": "Body mass index 30+ - obesity (finding)",
+        "patient_count": 1863
+      },
+      {
+        "code": "195662009",
+        "label": "Acute viral pharyngitis (disorder)",
+        "patient_count": 1645
+      },
+      {
+        "code": "15777000",
+        "label": "Prediabetes",
+        "patient_count": 1516
+      },
+      {
+        "code": "271737000",
+        "label": "Anemia (disorder)",
+        "patient_count": 1493
+      },
+      {
+        "code": "10509002",
+        "label": "Acute bronchitis (disorder)",
+        "patient_count": 1394
+      },
+      {
+        "code": "59621000",
+        "label": "Hypertension",
+        "patient_count": 1126
+      },
+      {
+        "code": "40055000",
+        "label": "Chronic sinusitis (disorder)",
+        "patient_count": 1077
+      },
+      {
+        "code": "19169002",
+        "label": "Miscarriage in first trimester",
+        "patient_count": 857
+      },
+      {
+        "code": "55822004",
+        "label": "Hyperlipidemia",
+        "patient_count": 831
+      },
+      {
+        "code": "230690007",
+        "label": "Stroke",
+        "patient_count": 761
+      },
+      {
+        "code": "64859006",
+        "label": "Osteoporosis (disorder)",
+        "patient_count": 577
+      },
+      {
+        "code": "53741008",
+        "label": "Coronary Heart Disease",
+        "patient_count": 565
+      },
+      {
+        "code": "68496003",
+        "label": "Polyp of colon",
+        "patient_count": 539
+      },
+      {
+        "code": "26929004",
+        "label": "Alzheimer's disease (disorder)",
+        "patient_count": 462
+      }
+    ],
+    "drugs": [
+      {
+        "generic_name": "acetaminophen",
+        "patient_count": 1665
+      },
+      {
+        "generic_name": "simvastatin",
+        "patient_count": 1123
+      },
+      {
+        "generic_name": "naproxen",
+        "patient_count": 1055
+      },
+      {
+        "generic_name": "amlodipine",
+        "patient_count": 925
+      },
+      {
+        "generic_name": "lisinopril",
+        "patient_count": 830
+      },
+      {
+        "generic_name": "amoxicillin / clavulanate",
+        "patient_count": 751
+      },
+      {
+        "generic_name": "clopidogrel",
+        "patient_count": 714
+      },
+      {
+        "generic_name": "ibuprofen",
+        "patient_count": 695
+      },
+      {
+        "generic_name": "nitroglycerin",
+        "patient_count": 585
+      },
+      {
+        "generic_name": "hydrochlorothiazide",
+        "patient_count": 574
+      },
+      {
+        "generic_name": "digoxin",
+        "patient_count": 454
+      },
+      {
+        "generic_name": "warfarin",
+        "patient_count": 454
+      },
+      {
+        "generic_name": "verapamil",
+        "patient_count": 452
+      },
+      {
+        "generic_name": "alteplase",
+        "patient_count": 448
+      },
+      {
+        "generic_name": "acetaminophen / dextromethorphan / doxylamine",
+        "patient_count": 401
+      }
+    ],
+    "labs": [
+      {
+        "loinc_code": "72514-3",
+        "label": "Pain severity - 0-10 verbal numeric rating [Score] - Reported",
+        "unit": "{score}",
+        "patient_count": 3439
+      },
+      {
+        "loinc_code": "29463-7",
+        "label": "Body Weight",
+        "unit": "kg",
+        "patient_count": 3420
+      },
+      {
+        "loinc_code": "32207-3",
+        "label": "Platelet distribution width [Entitic volume] in Blood by Automated count",
+        "unit": "fL",
+        "patient_count": 3420
+      },
+      {
+        "loinc_code": "32623-1",
+        "label": "Platelet mean volume [Entitic volume] in Blood by Automated count",
+        "unit": "fL",
+        "patient_count": 3420
+      },
+      {
+        "loinc_code": "718-7",
+        "label": "Hemoglobin [Mass/volume] in Blood",
+        "unit": "g/dL",
+        "patient_count": 3420
+      },
+      {
+        "loinc_code": "777-3",
+        "label": "Platelets [#/volume] in Blood by Automated count",
+        "unit": "10*3/uL",
+        "patient_count": 3420
+      },
+      {
+        "loinc_code": "785-6",
+        "label": "MCH [Entitic mass] by Automated count",
+        "unit": "pg",
+        "patient_count": 3420
+      },
+      {
+        "loinc_code": "786-4",
+        "label": "MCHC [Mass/volume] by Automated count",
+        "unit": "g/dL",
+        "patient_count": 3420
+      },
+      {
+        "loinc_code": "787-2",
+        "label": "MCV [Entitic volume] by Automated count",
+        "unit": "fL",
+        "patient_count": 3420
+      },
+      {
+        "loinc_code": "8302-2",
+        "label": "Body Height",
+        "unit": "cm",
+        "patient_count": 3420
+      },
+      {
+        "loinc_code": "8462-4",
+        "label": "Diastolic Blood Pressure",
+        "unit": "mm[Hg]",
+        "patient_count": 3420
+      },
+      {
+        "loinc_code": "8480-6",
+        "label": "Systolic Blood Pressure",
+        "unit": "mm[Hg]",
+        "patient_count": 3420
+      }
+    ]
+  },
+  "population_analytics": {
+    "all": {
+      "cohort": "all",
+      "generated_at": "2026-12-28T04:15:12.587384+00:00",
+      "date_shift_enabled": true,
+      "individual_records_exposed": false,
+      "suppression_threshold": 10,
+      "summary": {
+        "total_patients": {
+          "count": 3539,
+          "display_count": "3539",
+          "suppressed": false,
+          "suppression_threshold": 10
+        },
+        "hba1c_tested_patients": {
+          "count": 1786,
+          "display_count": "1786",
+          "suppressed": false,
+          "suppression_threshold": 10
+        },
+        "avg_distinct_drugs": 4.2,
+        "avg_conditions": 9.1,
+        "avg_hba1c_pct": 4.85
+      },
+      "demographics": {
+        "gender": [
+          {
+            "label": "M",
+            "count": 1978,
+            "display_count": "1978",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "F",
+            "count": 1561,
+            "display_count": "1561",
+            "suppressed": false,
+            "suppression_threshold": 10
+          }
+        ],
+        "vital_status": [
+          {
+            "label": "Alive",
+            "count": 2000,
+            "display_count": "2000",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Deceased",
+            "count": 1539,
+            "display_count": "1539",
+            "suppressed": false,
+            "suppression_threshold": 10
+          }
+        ],
+        "age_bands": [
+          {
+            "label": "0\u201317",
+            "count": 59,
+            "display_count": "59",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "18\u201334",
+            "count": 300,
+            "display_count": "300",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "35\u201349",
+            "count": 437,
+            "display_count": "437",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "50\u201364",
+            "count": 642,
+            "display_count": "642",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "65\u201379",
+            "count": 776,
+            "display_count": "776",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "80+",
+            "count": 1325,
+            "display_count": "1325",
+            "suppressed": false,
+            "suppression_threshold": 10
+          }
+        ],
+        "race": [
+          {
+            "label": "white",
+            "count": 2978,
+            "display_count": "2978",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "black",
+            "count": 316,
+            "display_count": "316",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "asian",
+            "count": 233,
+            "display_count": "233",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "native",
+            "count": null,
+            "display_count": "<10",
+            "suppressed": true,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "other",
+            "count": null,
+            "display_count": "<10",
+            "suppressed": true,
+            "suppression_threshold": 10
+          }
+        ],
+        "ethnicity": [
+          {
+            "label": "nonhispanic",
+            "count": 3202,
+            "display_count": "3202",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "hispanic",
+            "count": 337,
+            "display_count": "337",
+            "suppressed": false,
+            "suppression_threshold": 10
+          }
+        ],
+        "marital": [
+          {
+            "label": "M",
+            "count": 2604,
+            "display_count": "2604",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "S",
+            "count": 643,
+            "display_count": "643",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Unknown",
+            "count": 292,
+            "display_count": "292",
+            "suppressed": false,
+            "suppression_threshold": 10
+          }
+        ]
+      },
+      "clinical": {
+        "hba1c_bands": [
+          {
+            "label": "<5.7% (Normal)",
+            "count": 458,
+            "display_count": "458",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "5.7\u20136.4% (Prediabetes)",
+            "count": 1370,
+            "display_count": "1370",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "6.5\u20137.9% (Elevated)",
+            "count": 84,
+            "display_count": "84",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "\u22658.0% (High)",
+            "count": null,
+            "display_count": "<10",
+            "suppressed": true,
+            "suppression_threshold": 10
+          }
+        ],
+        "polypharmacy": [
+          {
+            "label": "0 drugs",
+            "count": 239,
+            "display_count": "239",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "1\u20132 drugs",
+            "count": 1041,
+            "display_count": "1041",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "3\u20135 drugs",
+            "count": 1210,
+            "display_count": "1210",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "6\u201310 drugs",
+            "count": 913,
+            "display_count": "913",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "11+ drugs",
+            "count": 136,
+            "display_count": "136",
+            "suppressed": false,
+            "suppression_threshold": 10
+          }
+        ],
+        "top_conditions": [
+          {
+            "label": "Viral sinusitis (disorder)",
+            "code": "444814009",
+            "count": 2361,
+            "display_count": "2361",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Body mass index 30+ - obesity (finding)",
+            "code": "162864005",
+            "count": 1863,
+            "display_count": "1863",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Acute viral pharyngitis (disorder)",
+            "code": "195662009",
+            "count": 1645,
+            "display_count": "1645",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Prediabetes",
+            "code": "15777000",
+            "count": 1516,
+            "display_count": "1516",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Anemia (disorder)",
+            "code": "271737000",
+            "count": 1493,
+            "display_count": "1493",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Acute bronchitis (disorder)",
+            "code": "10509002",
+            "count": 1394,
+            "display_count": "1394",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Hypertension",
+            "code": "59621000",
+            "count": 1126,
+            "display_count": "1126",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Chronic sinusitis (disorder)",
+            "code": "40055000",
+            "count": 1077,
+            "display_count": "1077",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Miscarriage in first trimester",
+            "code": "19169002",
+            "count": 857,
+            "display_count": "857",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Hyperlipidemia",
+            "code": "55822004",
+            "count": 831,
+            "display_count": "831",
+            "suppressed": false,
+            "suppression_threshold": 10
+          }
+        ],
+        "top_medications": [
+          {
+            "label": "acetaminophen",
+            "count": 1665,
+            "display_count": "1665",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "simvastatin",
+            "count": 1123,
+            "display_count": "1123",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "naproxen",
+            "count": 1055,
+            "display_count": "1055",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "amlodipine",
+            "count": 925,
+            "display_count": "925",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "lisinopril",
+            "count": 830,
+            "display_count": "830",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "amoxicillin / clavulanate",
+            "count": 751,
+            "display_count": "751",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "clopidogrel",
+            "count": 714,
+            "display_count": "714",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "ibuprofen",
+            "count": 695,
+            "display_count": "695",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "nitroglycerin",
+            "count": 585,
+            "display_count": "585",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "hydrochlorothiazide",
+            "count": 574,
+            "display_count": "574",
+            "suppressed": false,
+            "suppression_threshold": 10
+          }
+        ]
+      }
+    },
+    "diabetes_metformin": {
+      "cohort": "diabetes_metformin",
+      "generated_at": "2026-12-28T04:15:12.754162+00:00",
+      "date_shift_enabled": true,
+      "individual_records_exposed": false,
+      "suppression_threshold": 10,
+      "summary": {
+        "total_patients": {
+          "count": 215,
+          "display_count": "215",
+          "suppressed": false,
+          "suppression_threshold": 10
+        },
+        "hba1c_tested_patients": {
+          "count": 209,
+          "display_count": "209",
+          "suppressed": false,
+          "suppression_threshold": 10
+        },
+        "avg_distinct_drugs": 7.3,
+        "avg_conditions": 17.1,
+        "avg_hba1c_pct": 3.6
+      },
+      "demographics": {
+        "gender": [
+          {
+            "label": "M",
+            "count": 138,
+            "display_count": "138",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "F",
+            "count": 77,
+            "display_count": "77",
+            "suppressed": false,
+            "suppression_threshold": 10
+          }
+        ],
+        "vital_status": [
+          {
+            "label": "Deceased",
+            "count": 109,
+            "display_count": "109",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Alive",
+            "count": 106,
+            "display_count": "106",
+            "suppressed": false,
+            "suppression_threshold": 10
+          }
+        ],
+        "age_bands": [
+          {
+            "label": "35\u201349",
+            "count": 11,
+            "display_count": "11",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "50\u201364",
+            "count": 38,
+            "display_count": "38",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "65\u201379",
+            "count": 62,
+            "display_count": "62",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "80+",
+            "count": 104,
+            "display_count": "104",
+            "suppressed": false,
+            "suppression_threshold": 10
+          }
+        ],
+        "race": [
+          {
+            "label": "white",
+            "count": 164,
+            "display_count": "164",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "asian",
+            "count": 27,
+            "display_count": "27",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "black",
+            "count": 24,
+            "display_count": "24",
+            "suppressed": false,
+            "suppression_threshold": 10
+          }
+        ],
+        "ethnicity": [
+          {
+            "label": "nonhispanic",
+            "count": 197,
+            "display_count": "197",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "hispanic",
+            "count": 18,
+            "display_count": "18",
+            "suppressed": false,
+            "suppression_threshold": 10
+          }
+        ],
+        "marital": [
+          {
+            "label": "M",
+            "count": 177,
+            "display_count": "177",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "S",
+            "count": 38,
+            "display_count": "38",
+            "suppressed": false,
+            "suppression_threshold": 10
+          }
+        ]
+      },
+      "clinical": {
+        "hba1c_bands": [
+          {
+            "label": "<5.7% (Normal)",
+            "count": 189,
+            "display_count": "189",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "5.7\u20136.4% (Prediabetes)",
+            "count": 65,
+            "display_count": "65",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "6.5\u20137.9% (Elevated)",
+            "count": 21,
+            "display_count": "21",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "\u22658.0% (High)",
+            "count": null,
+            "display_count": "<10",
+            "suppressed": true,
+            "suppression_threshold": 10
+          }
+        ],
+        "polypharmacy": [
+          {
+            "label": "1\u20132 drugs",
+            "count": 16,
+            "display_count": "16",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "3\u20135 drugs",
+            "count": 53,
+            "display_count": "53",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "6\u201310 drugs",
+            "count": 113,
+            "display_count": "113",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "11+ drugs",
+            "count": 33,
+            "display_count": "33",
+            "suppressed": false,
+            "suppression_threshold": 10
+          }
+        ],
+        "top_conditions": [
+          {
+            "label": "Diabetes",
+            "code": "44054006",
+            "count": 215,
+            "display_count": "215",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Hypertriglyceridemia (disorder)",
+            "code": "302870006",
+            "count": 213,
+            "display_count": "213",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Metabolic syndrome X (disorder)",
+            "code": "237602007",
+            "count": 213,
+            "display_count": "213",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Hyperglycemia (disorder)",
+            "code": "80394007",
+            "count": 203,
+            "display_count": "203",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Prediabetes",
+            "code": "15777000",
+            "count": 200,
+            "display_count": "200",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Anemia (disorder)",
+            "code": "271737000",
+            "count": 175,
+            "display_count": "175",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Viral sinusitis (disorder)",
+            "code": "444814009",
+            "count": 142,
+            "display_count": "142",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Hypertension",
+            "code": "59621000",
+            "count": 122,
+            "display_count": "122",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Diabetic renal disease (disorder)",
+            "code": "127013003",
+            "count": 115,
+            "display_count": "115",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Chronic kidney disease stage 1 (disorder)",
+            "code": "431855005",
+            "count": 108,
+            "display_count": "108",
+            "suppressed": false,
+            "suppression_threshold": 10
+          }
+        ],
+        "top_medications": [
+          {
+            "label": "metformin",
+            "count": 215,
+            "display_count": "215",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "insulin human",
+            "count": 113,
+            "display_count": "113",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "acetaminophen",
+            "count": 106,
+            "display_count": "106",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "amlodipine",
+            "count": 97,
+            "display_count": "97",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "simvastatin",
+            "count": 93,
+            "display_count": "93",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "lisinopril",
+            "count": 81,
+            "display_count": "81",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "naproxen",
+            "count": 74,
+            "display_count": "74",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "clopidogrel",
+            "count": 66,
+            "display_count": "66",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "hydrochlorothiazide",
+            "count": 61,
+            "display_count": "61",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "ibuprofen",
+            "count": 57,
+            "display_count": "57",
+            "suppressed": false,
+            "suppression_threshold": 10
+          }
+        ]
+      }
+    },
+    "qualifying_hba1c": {
+      "cohort": "qualifying_hba1c",
+      "generated_at": "2026-12-28T04:15:13.035550+00:00",
+      "date_shift_enabled": true,
+      "individual_records_exposed": false,
+      "suppression_threshold": 10,
+      "summary": {
+        "total_patients": {
+          "count": 66,
+          "display_count": "66",
+          "suppressed": false,
+          "suppression_threshold": 10
+        },
+        "hba1c_tested_patients": {
+          "count": 66,
+          "display_count": "66",
+          "suppressed": false,
+          "suppression_threshold": 10
+        },
+        "avg_distinct_drugs": 5.7,
+        "avg_conditions": 15.8,
+        "avg_hba1c_pct": 5.25
+      },
+      "demographics": {
+        "gender": [
+          {
+            "label": "M",
+            "count": 39,
+            "display_count": "39",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "F",
+            "count": 27,
+            "display_count": "27",
+            "suppressed": false,
+            "suppression_threshold": 10
+          }
+        ],
+        "vital_status": [
+          {
+            "label": "Alive",
+            "count": 33,
+            "display_count": "33",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Deceased",
+            "count": 33,
+            "display_count": "33",
+            "suppressed": false,
+            "suppression_threshold": 10
+          }
+        ],
+        "age_bands": [
+          {
+            "label": "35\u201349",
+            "count": 10,
+            "display_count": "10",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "50\u201364",
+            "count": 26,
+            "display_count": "26",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "65\u201379",
+            "count": 16,
+            "display_count": "16",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "80+",
+            "count": 14,
+            "display_count": "14",
+            "suppressed": false,
+            "suppression_threshold": 10
+          }
+        ],
+        "race": [
+          {
+            "label": "white",
+            "count": 50,
+            "display_count": "50",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "asian",
+            "count": null,
+            "display_count": "<10",
+            "suppressed": true,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "black",
+            "count": null,
+            "display_count": "<10",
+            "suppressed": true,
+            "suppression_threshold": 10
+          }
+        ],
+        "ethnicity": [
+          {
+            "label": "nonhispanic",
+            "count": 60,
+            "display_count": "60",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "hispanic",
+            "count": null,
+            "display_count": "<10",
+            "suppressed": true,
+            "suppression_threshold": 10
+          }
+        ],
+        "marital": [
+          {
+            "label": "M",
+            "count": 56,
+            "display_count": "56",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "S",
+            "count": 10,
+            "display_count": "10",
+            "suppressed": false,
+            "suppression_threshold": 10
+          }
+        ]
+      },
+      "clinical": {
+        "hba1c_bands": [
+          {
+            "label": "<5.7% (Normal)",
+            "count": 49,
+            "display_count": "49",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "5.7\u20136.4% (Prediabetes)",
+            "count": 61,
+            "display_count": "61",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "6.5\u20137.9% (Elevated)",
+            "count": 17,
+            "display_count": "17",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "\u22658.0% (High)",
+            "count": null,
+            "display_count": "<10",
+            "suppressed": true,
+            "suppression_threshold": 10
+          }
+        ],
+        "polypharmacy": [
+          {
+            "label": "1\u20132 drugs",
+            "count": null,
+            "display_count": "<10",
+            "suppressed": true,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "3\u20135 drugs",
+            "count": 27,
+            "display_count": "27",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "6\u201310 drugs",
+            "count": 30,
+            "display_count": "30",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "11+ drugs",
+            "count": null,
+            "display_count": "<10",
+            "suppressed": true,
+            "suppression_threshold": 10
+          }
+        ],
+        "top_conditions": [
+          {
+            "label": "Diabetes",
+            "code": "44054006",
+            "count": 66,
+            "display_count": "66",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Hypertriglyceridemia (disorder)",
+            "code": "302870006",
+            "count": 66,
+            "display_count": "66",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Metabolic syndrome X (disorder)",
+            "code": "237602007",
+            "count": 66,
+            "display_count": "66",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Hyperglycemia (disorder)",
+            "code": "80394007",
+            "count": 64,
+            "display_count": "64",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Prediabetes",
+            "code": "15777000",
+            "count": 61,
+            "display_count": "61",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Anemia (disorder)",
+            "code": "271737000",
+            "count": 56,
+            "display_count": "56",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Viral sinusitis (disorder)",
+            "code": "444814009",
+            "count": 43,
+            "display_count": "43",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Hypertension",
+            "code": "59621000",
+            "count": 39,
+            "display_count": "39",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Body mass index 30+ - obesity (finding)",
+            "code": "162864005",
+            "count": 34,
+            "display_count": "34",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "Neuropathy due to type 2 diabetes mellitus (disorder)",
+            "code": "368581000119106",
+            "count": 34,
+            "display_count": "34",
+            "suppressed": false,
+            "suppression_threshold": 10
+          }
+        ],
+        "top_medications": [
+          {
+            "label": "metformin",
+            "count": 66,
+            "display_count": "66",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "acetaminophen",
+            "count": 31,
+            "display_count": "31",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "amlodipine",
+            "count": 25,
+            "display_count": "25",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "hydrochlorothiazide",
+            "count": 21,
+            "display_count": "21",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "naproxen",
+            "count": 21,
+            "display_count": "21",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "lisinopril",
+            "count": 20,
+            "display_count": "20",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "amoxicillin / clavulanate",
+            "count": 19,
+            "display_count": "19",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "insulin human",
+            "count": 18,
+            "display_count": "18",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "simvastatin",
+            "count": 18,
+            "display_count": "18",
+            "suppressed": false,
+            "suppression_threshold": 10
+          },
+          {
+            "label": "nitroglycerin",
+            "count": 14,
+            "display_count": "14",
+            "suppressed": false,
+            "suppression_threshold": 10
+          }
+        ]
+      }
+    }
+  },
   "query_history": {
     "items": [
+      {
+        "query_id": "62b5f922ede7",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "api_metformin_hba1c",
+        "executed_at": "2026-12-27T16:30:35.416077+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "c1a11faefa4a",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "api_metformin_hba1c",
+        "executed_at": "2026-12-27T16:30:35.401017+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "29f1ac9490ea",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "api_metformin_hba1c",
+        "executed_at": "2026-12-27T16:29:59.120005+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "cd597e1a42b7",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "api_metformin_hba1c",
+        "executed_at": "2026-12-27T16:29:59.109814+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "b979cf0f145f",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "api_metformin_hba1c",
+        "executed_at": "2026-12-27T16:29:30.920359+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "fd8f58695222",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "api_metformin_hba1c",
+        "executed_at": "2026-12-27T16:29:30.903825+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "148ec697228d",
+        "template_id": "count_by_condition",
+        "parameters": {
+          "code": "44054006"
+        },
+        "actor": "api_template_query",
+        "executed_at": "2026-12-27T16:14:26.716181+00:00",
+        "display_count": "382",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
+      {
+        "query_id": "a58603fe6fd1",
+        "template_id": "metformin_hba1c",
+        "parameters": {},
+        "actor": "api_metformin_hba1c",
+        "executed_at": "2026-12-27T16:14:26.648751+00:00",
+        "display_count": "66",
+        "suppressed": false,
+        "suppression_threshold": 10
+      },
       {
         "query_id": "7b6efbc2e8ce",
         "template_id": "metformin_hba1c",
@@ -636,98 +2120,14 @@
         "display_count": "<10",
         "suppressed": true,
         "suppression_threshold": 10
-      },
-      {
-        "query_id": "608492afa55e",
-        "template_id": "count_by_condition",
-        "parameters": {
-          "code": "44054007"
-        },
-        "actor": "api_template_query",
-        "executed_at": "2026-12-27T14:55:26.250380+00:00",
-        "display_count": "<10",
-        "suppressed": true,
-        "suppression_threshold": 10
-      },
-      {
-        "query_id": "f85078761d1e",
-        "template_id": "metformin_hba1c",
-        "parameters": {},
-        "actor": "api_metformin_hba1c",
-        "executed_at": "2026-12-27T14:55:16.904323+00:00",
-        "display_count": "66",
-        "suppressed": false,
-        "suppression_threshold": 10
-      },
-      {
-        "query_id": "c937cca845d8",
-        "template_id": "metformin_hba1c",
-        "parameters": {},
-        "actor": "api_metformin_hba1c",
-        "executed_at": "2026-12-27T14:55:16.897232+00:00",
-        "display_count": "66",
-        "suppressed": false,
-        "suppression_threshold": 10
-      },
-      {
-        "query_id": "dd7362543f1e",
-        "template_id": "metformin_hba1c",
-        "parameters": {},
-        "actor": "api_metformin_hba1c",
-        "executed_at": "2026-12-27T14:55:16.708144+00:00",
-        "display_count": "66",
-        "suppressed": false,
-        "suppression_threshold": 10
-      },
-      {
-        "query_id": "2bccc8f9cbe4",
-        "template_id": "metformin_hba1c",
-        "parameters": {},
-        "actor": "api_metformin_hba1c",
-        "executed_at": "2026-12-27T14:55:16.699452+00:00",
-        "display_count": "66",
-        "suppressed": false,
-        "suppression_threshold": 10
-      },
-      {
-        "query_id": "1abe06184e36",
-        "template_id": "count_by_condition",
-        "parameters": {
-          "code": "44054006"
-        },
-        "actor": "api_template_query",
-        "executed_at": "2026-12-27T14:38:29.737752+00:00",
-        "display_count": "382",
-        "suppressed": false,
-        "suppression_threshold": 10
-      },
-      {
-        "query_id": "22a470264acf",
-        "template_id": "metformin_hba1c",
-        "parameters": {},
-        "actor": "api_metformin_hba1c",
-        "executed_at": "2026-12-27T14:38:24.158522+00:00",
-        "display_count": "66",
-        "suppressed": false,
-        "suppression_threshold": 10
-      },
-      {
-        "query_id": "b223a3530d35",
-        "template_id": "metformin_hba1c",
-        "parameters": {},
-        "actor": "api_metformin_hba1c",
-        "executed_at": "2026-12-27T14:38:23.978964+00:00",
-        "display_count": "66",
-        "suppressed": false,
-        "suppression_threshold": 10
       }
     ]
   },
   "assistant_status": {
     "ready": true,
-    "mode": "local_bm25_docs_rag",
-    "documents_indexed": 12,
-    "chunks_indexed": 67,
+    "mode": "hybrid_realtime_docs_and_sql_rag",
+    "documents_indexed": 14,
+    "chunks_indexed": 74,
     "files": [
       "README.md",
       "prd.md",
@@ -737,6 +2137,8 @@
       "phases.md",
       "memory.md",
       "NEURO.md",
+      "CHANGELOG.md",
+      "TASKS.md",
       "docs/ARCHITECTURE.md",
       "docs/DATA_DICTIONARY.md",
       "docs/PRIVACY.md",
@@ -757,9 +2159,9 @@
     "auth_implemented": false,
     "rag": {
       "ready": true,
-      "mode": "local_bm25_docs_rag",
-      "documents_indexed": 12,
-      "chunks_indexed": 67,
+      "mode": "hybrid_realtime_docs_and_sql_rag",
+      "documents_indexed": 14,
+      "chunks_indexed": 74,
       "files": [
         "README.md",
         "prd.md",
@@ -769,6 +2171,8 @@
         "phases.md",
         "memory.md",
         "NEURO.md",
+        "CHANGELOG.md",
+        "TASKS.md",
         "docs/ARCHITECTURE.md",
         "docs/DATA_DICTIONARY.md",
         "docs/PRIVACY.md",
@@ -1038,6 +2442,41 @@
       "doc_path": "NEURO.md",
       "heading": "13. Instructions for the Next AI",
       "excerpt": "- Read `NEURO.md` first.\n- Inspect `git status` and current files before editing.\n- Do not repeat completed ETL/API/dashboard work or commit `data/`, `artifacts/`, or `.env`.\n- Preserve the exact cohort rules (`66` on the Coherent dataset) and `< 10` suppression.\n- Run `.venv/bin/pytest -v` after any change and update `NEURO.md` before finishing."
+    },
+    {
+      "doc_path": "CHANGELOG.md",
+      "heading": "Added",
+      "excerpt": "- **Local Docs-Only RAG Engine (`src/clinical_platform/rag/assistant.py`):**\n  - BM25 retrieval + domain synonym expansion strictly over 12 project markdown docs (66 chunks). Never indexes patient records or generates arbitrary SQL.\n  - Automatically routes numeric cohort questions to approved DuckDB SQL templates with server-side `<10` suppression.\n  - Added `GET /api/assistant/status` and `POST /api/assistant/ask`."
+    },
+    {
+      "doc_path": "CHANGELOG.md",
+      "heading": "Verified",
+      "excerpt": "- `.venv/bin/pytest -v`: **9 passed** (3.58s).\n- `cd frontend && npm run build`: clean (3.67s).\n- `./scripts/healthcheck.sh` and live proxied RAG query (`66`, `64.5 ms`, `patient_records_indexed: false`)."
+    },
+    {
+      "doc_path": "CHANGELOG.md",
+      "heading": "Added",
+      "excerpt": "- **CLINIQ DATA React/TypeScript Frontend (`frontend/`):**\n  - Clean light healthcare SaaS design system (`tokens.css`) with Inter typography, tabular numbers, collapsible sidebar, mobile drawer, and subtle Framer Motion transitions respecting `prefers-reduced-motion`.\n  - Reusable components: `Button`, `IconButton`, `StatusBadge`, `Tooltip`, `StatCard`, `ChartCard`, `SearchBar`, `FilterDropdown`, `DataTable`, `Pagin"
+    },
+    {
+      "doc_path": "CHANGELOG.md",
+      "heading": "Verified",
+      "excerpt": "- `cd frontend && npm run build`: `tsc -b && vite build` clean (2.65s, zero TS errors).\n- `.venv/bin/pytest -v`: 8 passed (1.80s).\n- Full-stack integration check: Vite dev HTML `200`, `/api/quality/summary` proxied `1,891,032` rows, `/api/research/metformin-hba1c` returned `66`, CORS preflight allowed `http://localhost:5173`."
+    },
+    {
+      "doc_path": "CHANGELOG.md",
+      "heading": "Added",
+      "excerpt": "- Reusable Medallion ETL pipeline (`ingest`, `normalize`, `privacy`, `gold`, `run`) with PyArrow bulk map registration (**13.35s** full 1.89M-row run).\n- Keyed HMAC-SHA256 pseudonymization (`pid_`, `enc_`, `pay_`), direct PII removal, and optional deterministic per-patient date shifting.\n- FastAPI aggregate query API with approved parameterized SQL templates, server-side `<10` suppression, audit log, and `fcntl.flock"
+    },
+    {
+      "doc_path": "TASKS.md",
+      "heading": "Completed",
+      "excerpt": "- [x] Inspect workspace, read hackathon PDF, download & profile real `coherent-clinical-data-csv` dataset\n- [x] Implement reusable Medallion ETL pipeline (`Bronze -> Silver -> Privacy -> Gold -> DuckDB`)\n- [x] Optimize `gold.py` with PyArrow bulk registration (82s -> **13.35s**)\n- [x] Implement deterministic cohort SQL + approved templates + server-side `<10` suppression + audit log\n- [x] Verify optional per-patient "
+    },
+    {
+      "doc_path": "TASKS.md",
+      "heading": "Pending / Optional",
+      "excerpt": "- [ ] Run interactive browser visual walkthrough (desktop + mobile viewport screenshots, verify zero browser console errors)\n- [ ] Record hackathon demo video showing research question (`66`) and bad-input tests\n- [ ] Optional: add docs-only RAG AI Assistant page backed by `docs/*.md` (no patient rows, no LLM-generated SQL)\n- [ ] Optional: expand `RXNORM_GENERIC_MAP` to cover remaining `8,053` unmapped medication row"
     },
     {
       "doc_path": "docs/ARCHITECTURE.md",

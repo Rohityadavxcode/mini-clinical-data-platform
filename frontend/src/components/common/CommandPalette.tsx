@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   Activity,
   ArrowRight,
+  BarChart3,
   Bot,
   Copy,
   FlaskConical,
@@ -71,6 +72,14 @@ export function CommandPalette({ open, onClose, onRefreshStatus }: CommandPalett
         hint: "Primary cohort & approved SQL templates",
         icon: FlaskConical,
         run: () => navigate("/research"),
+      },
+      {
+        id: "nav-analytics",
+        group: "Navigate",
+        label: "Patient Analytics",
+        hint: "Population cohorts, HbA1c bands & polypharmacy",
+        icon: BarChart3,
+        run: () => navigate("/analytics"),
       },
       {
         id: "nav-privacy",

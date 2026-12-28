@@ -73,6 +73,43 @@ CODE="855332", DESCRIPTION="Warfarin Sodium 5 MG Oral Tablet"`,
     outcome: "Rejected & logged (70 real rows caught)",
   },
   {
+    id: "unknown-patient",
+    label: "Unknown Patient FK",
+    tone: "error",
+    inputFile: "observations.csv (synthetic bad input)",
+    rawInput: `DATE="2020-07-01T08:00:00Z", PATIENT="ghost-unknown-uuid-999",
+CODE="4548-4", VALUE="7.4", UNITS="%", TYPE="numeric"`,
+    ruleApplied:
+      "Every child record in conditions, medications, and observations must match a valid patient Id in patients.csv (referential integrity check).",
+    outputTitle: "Rejection Ledger Entry (non-PII)",
+    outputPayload: `{
+  "_source_file": "observations.csv",
+  "_source_row": 1480411,
+  "rejection_reason": "unknown_patient",
+  "field_detail": null
+}
+// Covered by pytest: test_bad_inputs_quarantined_with_reasons`,
+    outcome: "Quarantined (orphan FK blocked)",
+  },
+  {
+    id: "sql-blocked",
+    label: "SQL Injection / Bad Template",
+    tone: "error",
+    inputFile: "POST /api/research/query (security test)",
+    rawInput: `{
+  "template_id": "SELECT * FROM patients; --",
+  "parameters": {}
+}`,
+    ruleApplied:
+      "No arbitrary SQL endpoint exists. Only allow-listed parameterized DuckDB templates are accepted; unknown templates or malformed codes fail validation.",
+    outputTitle: "HTTP 400 Validation Response",
+    outputPayload: `{
+  "detail": "Unsupported query template 'SELECT * FROM patients; --'. Allowed templates: count_by_condition, count_by_generic_drug, count_by_lab_threshold, metformin_hba1c."
+}
+// Covered by pytest: test_api_governance_and_validation`,
+    outcome: "Blocked with HTTP 400",
+  },
+  {
     id: "suppression",
     label: "Small Cohort (<10 Suppression)",
     tone: "warning",
@@ -101,33 +138,44 @@ export function ExampleWalkthrough() {
   const current = SCENARIOS.find((s) => s.id === selectedId) ?? SCENARIOS[0];
 
   return (
-    <section className="card stack-md">
+    <section id="bad-input-tests" className="card stack-md">
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
         <div>
-          <h3 className="card-title">How It Works: Example Input → Output</h3>
+          <h3 className="card-title">Bad-Input &amp; Safety Tests: Example Input → Output</h3>
           <p className="card-description">
-            Illustrative <strong>synthetic</strong> rows (never real patient records) showing how ingestion,
-            normalization, rejection logging, pseudonymization, and privacy suppression behave.
+            Illustrative <strong>synthetic</strong> cases (never real patient records) matching our{" "}
+            <span className="mono">pytest</span> suite — showing wrong units, inverted dates, orphan patients,
+            blocked SQL, and <span className="mono">&lt;10</span> suppression.
           </p>
         </div>
         <StatusBadge tone="info" dot>
-          Synthetic Example
+          6 Verified Scenarios
         </StatusBadge>
       </div>
 
       <div className="chip-row" role="tablist" aria-label="Example pipeline scenarios">
-        {SCENARIOS.map((s) => (
-          <button
-            key={s.id}
-            type="button"
-            role="tab"
-            aria-selected={selectedId === s.id}
-            className={`chip ${selectedId === s.id ? "active" : ""}`}
-            onClick={() => setSelectedId(s.id)}
-          >
-            {s.label}
-          </button>
-        ))}
+        {SCENARIOS.map((s) => {
+          const isActive = selectedId === s.id;
+          return (
+            <button
+              key={s.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              className={`pill-tab ${isActive ? "active" : ""}`}
+              onClick={() => setSelectedId(s.id)}
+            >
+              {isActive && (
+                <motion.span
+                  layoutId="walkthrough-pill"
+                  className="pill-tab-bg"
+                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                />
+              )}
+              <span className="pill-tab-label">{s.label}</span>
+            </button>
+          );
+        })}
       </div>
 
       <AnimatePresence mode="wait">
@@ -140,27 +188,17 @@ export function ExampleWalkthrough() {
           className="stack-md"
         >
           <div className="grid-2">
-            <div style={{ padding: 14, borderRadius: 10, border: "1px solid var(--color-border)", background: "var(--color-bg)" }}>
-              <div style={{ fontSize: 11.5, fontWeight: 600, color: "var(--color-text-secondary)", marginBottom: 6 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+              <div style={{ fontSize: 11.5, fontWeight: 600, color: "var(--color-text-secondary)" }}>
                 1. EXAMPLE INPUT · <span className="mono">{current.inputFile}</span>
               </div>
-              <pre
-                className="mono"
-                style={{
-                  margin: 0,
-                  whiteSpace: "pre-wrap",
-                  wordBreak: "break-word",
-                  fontSize: 11.5,
-                  lineHeight: 1.55,
-                  color: "var(--color-text)",
-                }}
-              >
+              <pre className="code-panel code-panel-light" style={{ flex: 1 }}>
                 {current.rawInput}
               </pre>
             </div>
 
-            <div style={{ padding: 14, borderRadius: 10, border: "1px solid var(--color-primary-border)", background: "var(--color-primary-soft)" }}>
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 6 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
                 <span style={{ fontSize: 11.5, fontWeight: 600, color: "var(--color-primary-dark)" }}>
                   2. OUTPUT · {current.outputTitle}
                 </span>
@@ -175,17 +213,7 @@ export function ExampleWalkthrough() {
                   {current.outcome}
                 </StatusBadge>
               </div>
-              <pre
-                className="mono"
-                style={{
-                  margin: 0,
-                  whiteSpace: "pre-wrap",
-                  wordBreak: "break-word",
-                  fontSize: 11.5,
-                  lineHeight: 1.55,
-                  color: "#0f172a",
-                }}
-              >
+              <pre className="code-panel" style={{ flex: 1 }}>
                 {current.outputPayload}
               </pre>
             </div>

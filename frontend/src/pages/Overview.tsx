@@ -184,6 +184,33 @@ export default function Overview() {
         />
       ) : (
         <>
+          <div className="judge-banner">
+            <div>
+              <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: "0.04em", color: "var(--color-primary-dark)", textTransform: "uppercase" }}>
+                Start Here · 30-Second Review
+              </div>
+              <div style={{ fontSize: 13.5, color: "var(--color-text)", marginTop: 2 }}>
+                Jump straight to the research answer (<strong>{report.primary_query.display_count}</strong>),
+                live <strong>&lt;{report.primary_query.suppression_threshold}</strong> suppression, or bad-input tests.
+              </div>
+            </div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              <Link to="/research" className="btn btn-primary" style={{ textDecoration: "none" }}>
+                See Answer ({report.primary_query.display_count})
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+              <Link to="/analytics" className="btn btn-secondary" style={{ textDecoration: "none" }}>
+                Patient Analytics
+              </Link>
+              <Link to="/research?preset=suppression" className="btn btn-secondary" style={{ textDecoration: "none" }}>
+                Try Suppression (&lt;{report.primary_query.suppression_threshold})
+              </Link>
+              <Link to="/pipeline#bad-input-tests" className="btn btn-secondary" style={{ textDecoration: "none" }}>
+                Bad-Input Tests
+              </Link>
+            </div>
+          </div>
+
           <div className="grid-4">
             <Link to="/pipeline" className="stat-link" title="Inspect source ingestion pipeline">
               <StatCard
@@ -242,6 +269,12 @@ export default function Overview() {
               <div style={{ width: "100%", height: 260 }}>
                 <ResponsiveContainer>
                   <BarChart data={sourceChartData} margin={{ top: 8, right: 12, left: 4, bottom: 4 }}>
+                    <defs>
+                      <linearGradient id="inputBarGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#2563eb" stopOpacity={1} />
+                        <stop offset="100%" stopColor="#0ea5e9" stopOpacity={0.85} />
+                      </linearGradient>
+                    </defs>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
                     <XAxis dataKey="file" tick={{ fontSize: 12, fill: "#64748b" }} axisLine={false} tickLine={false} />
                     <YAxis
@@ -250,8 +283,13 @@ export default function Overview() {
                       axisLine={false}
                       tickLine={false}
                     />
-                    <Tooltip formatter={(v: number) => formatNumber(v)} />
-                    <Bar dataKey="input" name="Input Rows" fill="#2563eb" radius={[6, 6, 0, 0]} />
+                    <Tooltip
+                      formatter={(v: number) => formatNumber(v)}
+                      contentStyle={{ background: "#0f172a", border: "1px solid #1e293b", borderRadius: 8, color: "#f8fafc", fontSize: 12 }}
+                      itemStyle={{ color: "#e2e8f0" }}
+                      cursor={{ fill: "rgba(37, 99, 235, 0.06)" }}
+                    />
+                    <Bar dataKey="input" name="Input Rows" fill="url(#inputBarGrad)" radius={[7, 7, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

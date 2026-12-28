@@ -17,6 +17,7 @@ from clinical_platform.queries.templates import (
     QueryValidationError,
     execute_template,
     get_database_overview,
+    get_population_analytics,
     read_audit_history,
 )
 from clinical_platform.rag.assistant import DocsRagEngine
@@ -257,6 +258,24 @@ def research_query_history(limit: int = Query(default=50, ge=1, le=200)) -> dict
     return {"items": read_audit_history(settings.audit_log_path, limit=limit)}
 
 
+@app.get("/api/analytics/population")
+def population_analytics(cohort: str = Query(default="all", min_length=1, max_length=40)) -> dict[str, Any]:
+    """Return aggregate-only population analytics with server-side <10 suppression."""
+    settings = load_settings()
+    try:
+        return get_population_analytics(
+            db_path=settings.db_path,
+            cohort=cohort.strip(),
+            min_cohort_size=settings.min_cohort_size,
+        )
+    except QueryValidationError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail="Unable to compute population analytics.") from exc
+
+
 @app.get("/api/assistant/status")
 def assistant_status() -> dict[str, Any]:
     return _rag_engine.status()
@@ -271,6 +290,7 @@ def assistant_ask(req: AssistantAskRequest) -> dict[str, Any]:
             db_path=settings.db_path,
             min_cohort_size=settings.min_cohort_size,
             audit_log_path=settings.audit_log_path,
+            reports_dir=settings.reports_dir,
         )
     except Exception as exc:
         raise HTTPException(status_code=500, detail="Assistant failed to answer question.") from exc

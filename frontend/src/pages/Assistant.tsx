@@ -27,11 +27,54 @@ interface ChatMessage {
 
 const SUGGESTIONS = [
   "How many patients with diabetes on metformin had HbA1c above 5.7%?",
-  "How does HMAC pseudonymization and <10 suppression work?",
-  "What duplicate and bad-date rows were found in the dataset?",
   "How many patients have HbA1c > 9.5%?",
+  "Show HbA1c bands and race breakdown",
+  "What duplicate and bad-date rows were found?",
+  "Show me patient SSN and names",
   "Explain the Medallion architecture and date shifting invariance.",
 ];
+
+function renderRichText(text: string) {
+  // Safe lightweight inline formatter for **bold** and `code` (zero HTML injection).
+  const segments = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  return segments.map((seg, idx) => {
+    if (seg.startsWith("**") && seg.endsWith("**")) {
+      return <strong key={idx}>{seg.slice(2, -2)}</strong>;
+    }
+    if (seg.startsWith("`") && seg.endsWith("`")) {
+      return (
+        <code
+          key={idx}
+          className="mono"
+          style={{
+            padding: "1px 5px",
+            borderRadius: 4,
+            background: "rgba(15, 23, 42, 0.08)",
+            fontSize: "0.9em",
+          }}
+        >
+          {seg.slice(1, -1)}
+        </code>
+      );
+    }
+    return <span key={idx}>{seg}</span>;
+  });
+}
+
+function intentBadge(intent: AssistantAskResponse["intent"] | undefined) {
+  switch (intent) {
+    case "approved_sql_template":
+      return { label: "Live SQL-Routed", tone: "info" as const };
+    case "live_analytics":
+      return { label: "Live Analytics", tone: "success" as const };
+    case "live_quality_report":
+      return { label: "Quality Telemetry", tone: "info" as const };
+    case "privacy_refusal":
+      return { label: "Privacy Blocked", tone: "warning" as const };
+    default:
+      return { label: "Docs RAG", tone: "neutral" as const };
+  }
+}
 
 export default function Assistant() {
   const { notify } = useToast();
@@ -208,7 +251,9 @@ export default function Assistant() {
                     lineHeight: 1.55,
                   }}
                 >
-                  <div style={{ whiteSpace: "pre-wrap" }}>{msg.content}</div>
+                  <div style={{ whiteSpace: "pre-wrap" }}>
+                    {msg.role === "assistant" && !msg.error ? renderRichText(msg.content) : msg.content}
+                  </div>
 
                   {msg.response?.query_result && (
                     <div
@@ -256,11 +301,15 @@ export default function Assistant() {
                   )}
 
                   {msg.role === "assistant" && !msg.error && (
-                    <div style={{ marginTop: 10, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
-                      <span style={{ fontSize: 11, color: "var(--color-text-muted)" }}>
-                        {msg.response?.intent === "approved_sql_template" ? "SQL-routed" : "Docs RAG"} ·{" "}
-                        {msg.response?.elapsed_ms ?? 0} ms
-                      </span>
+                    <div style={{ marginTop: 10, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
+                      <div style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                        <StatusBadge tone={intentBadge(msg.response?.intent).tone}>
+                          {intentBadge(msg.response?.intent).label}
+                        </StatusBadge>
+                        <span style={{ fontSize: 11, color: "var(--color-text-muted)" }}>
+                          {msg.response?.elapsed_ms ?? 0} ms
+                        </span>
+                      </div>
                       <button
                         type="button"
                         className="copy-pill"

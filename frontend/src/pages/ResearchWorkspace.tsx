@@ -1,6 +1,8 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { Copy, FlaskConical, Play, RefreshCw, ShieldCheck, Sparkles } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import { Code2, Copy, FlaskConical, Play, RefreshCw, ShieldCheck, Sparkles } from "lucide-react";
+import { getSnapshotCatalog, isSnapshotModeActive } from "../services/api";
 import {
   executeResearchTemplate,
   fetchMetforminCohort,
@@ -24,10 +26,14 @@ import {
 
 export default function ResearchWorkspace() {
   const { notify } = useToast();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const autoPresetRan = useRef(false);
   const primaryRes = useAsyncData((s) => fetchMetforminCohort(s), []);
   const templatesRes = useAsyncData((s) => fetchTemplates(s), []);
   const historyRes = useAsyncData((s) => fetchQueryHistory(30, s), []);
   const qualityRes = useAsyncData((s) => fetchQualitySummary(s), []);
+  const catalog = getSnapshotCatalog();
+  const snapshotMode = isSnapshotModeActive();
 
   const [selectedTemplate, setSelectedTemplate] = useState("count_by_condition");
   const [codeParam, setCodeParam] = useState("44054006");
@@ -37,6 +43,7 @@ export default function ResearchWorkspace() {
   const [minValParam, setMinValParam] = useState("5.7");
   const [running, setRunning] = useState(false);
   const [selectedFunnelIdx, setSelectedFunnelIdx] = useState(4);
+  const [showSql, setShowSql] = useState(false);
   const [customResult, setCustomResult] = useState<{
     data: ResearchQueryResponse;
     elapsedMs: number;
@@ -97,6 +104,19 @@ export default function ResearchWorkspace() {
     notify("info", `Running preset: ${label}`);
     await runTemplateCall(templateId, params);
   };
+
+  useEffect(() => {
+    if (autoPresetRan.current || primaryRes.loading || !primaryRes.data) return;
+    if (searchParams.get("preset") === "suppression") {
+      autoPresetRan.current = true;
+      setSearchParams({}, { replace: true });
+      void applyPreset("HbA1c > 9.5% (<10 test)", "count_by_lab_threshold", {
+        loinc_code: "4548-4",
+        unit: "%",
+        min_value: 9.5,
+      });
+    }
+  }, [primaryRes.loading, primaryRes.data, searchParams, setSearchParams]);
 
   const auditColumns: ColumnDef<QueryAuditItem>[] = [
     { key: "qid", header: "Query ID", render: (r) => <span className="mono">{r.query_id}</span> },
@@ -271,11 +291,73 @@ export default function ResearchWorkspace() {
               {primaryRes.elapsedMs !== null ? `${primaryRes.elapsedMs} ms` : "—"}
             </div>
           </div>
-          <div>
-            <div style={{ fontSize: 11.5, color: "#94a3b8" }}>Executed At</div>
-            <div style={{ fontSize: 13, color: "#e2e8f0", marginTop: 2 }}>{formatTimestamp(cohort.executed_at)}</div>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
+            <div>
+              <div style={{ fontSize: 11.5, color: "#94a3b8" }}>Executed At</div>
+              <div style={{ fontSize: 13, color: "#e2e8f0", marginTop: 2 }}>{formatTimestamp(cohort.executed_at)}</div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowSql((v) => !v)}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
+                padding: "6px 11px",
+                borderRadius: 8,
+                background: showSql ? "rgba(56, 189, 248, 0.25)" : "rgba(255, 255, 255, 0.08)",
+                border: "1px solid rgba(148, 163, 184, 0.3)",
+                color: "#f8fafc",
+                fontSize: 12,
+                fontWeight: 500,
+                cursor: "pointer",
+              }}
+            >
+              <Code2 size={14} aria-hidden="true" />
+              {showSql ? "Hide SQL" : "Inspect DuckDB SQL"}
+            </button>
           </div>
         </div>
+
+        <AnimatePresence>
+          {showSql && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.2 }}
+              style={{ overflow: "hidden" }}
+            >
+              <pre className="code-panel" style={{ background: "rgba(2, 6, 23, 0.72)", borderColor: "rgba(148, 163, 184, 0.22)" }}>
+{`-- Parameterized DuckDB SQL executed server-side (queries/templates.py)
+WITH diabetes_patients AS (
+  SELECT DISTINCT patient_pid FROM conditions
+  WHERE code = ? AND description = ?               -- '44054006', 'Diabetes'
+),
+first_metformin AS (
+  SELECT patient_pid, MIN(start_date) AS first_metformin_date
+  FROM medications WHERE generic_name = 'metformin'
+  GROUP BY patient_pid
+),
+metformin_with_age AS (
+  SELECT fm.patient_pid, fm.first_metformin_date,
+    date_diff('year', p.birth_date, fm.first_metformin_date)
+    - CASE WHEN (month(fm.first_metformin_date), day(fm.first_metformin_date))
+              < (month(p.birth_date), day(p.birth_date)) THEN 1 ELSE 0 END AS age
+  FROM first_metformin fm INNER JOIN patients p ON p.patient_pid = fm.patient_pid
+)
+SELECT COUNT(DISTINCT qc.patient_pid)
+FROM metformin_with_age qc
+INNER JOIN diabetes_patients dp ON dp.patient_pid = qc.patient_pid
+INNER JOIN observations o ON o.patient_pid = qc.patient_pid
+WHERE qc.age >= ?                                  -- 18
+  AND o.loinc_code = ? AND o.unit = ?              -- '4548-4', '%'
+  AND o.value_num > ?                              -- 5.7
+  AND o.obs_date > qc.first_metformin_date;        -- strictly later calendar day`}
+              </pre>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {cohort.suppressed && (
           <div className="callout callout-warning" role="status">
@@ -408,23 +490,71 @@ export default function ResearchWorkspace() {
 
             {selectedTemplate === "count_by_condition" && (
               <label className="field" style={{ gridColumn: "span 2" }}>
-                <span className="field-label">SNOMED Code (digits only)</span>
-                <input className="input mono" value={codeParam} onChange={(e) => setCodeParam(e.target.value)} required />
+                <span className="field-label">SNOMED Code (digits only — pick or type)</span>
+                <input
+                  className="input mono"
+                  list="snomed-code-suggestions"
+                  value={codeParam}
+                  onChange={(e) => setCodeParam(e.target.value)}
+                  required
+                />
+                <datalist id="snomed-code-suggestions">
+                  {(catalog?.conditions ?? [
+                    { code: "44054006", label: "Diabetes", patient_count: 0 },
+                    { code: "15777000", label: "Prediabetes", patient_count: 0 },
+                  ]).map((c) => (
+                    <option key={c.code} value={c.code}>
+                      {c.label}
+                    </option>
+                  ))}
+                </datalist>
               </label>
             )}
 
             {selectedTemplate === "count_by_generic_drug" && (
               <label className="field" style={{ gridColumn: "span 2" }}>
-                <span className="field-label">Generic Drug Name</span>
-                <input className="input" value={drugParam} onChange={(e) => setDrugParam(e.target.value)} required />
+                <span className="field-label">Generic Drug Name (pick or type)</span>
+                <input
+                  className="input"
+                  list="generic-drug-suggestions"
+                  value={drugParam}
+                  onChange={(e) => setDrugParam(e.target.value)}
+                  required
+                />
+                <datalist id="generic-drug-suggestions">
+                  {(catalog?.drugs ?? [{ generic_name: "metformin", patient_count: 0 }]).map((d) => (
+                    <option key={d.generic_name} value={d.generic_name} />
+                  ))}
+                </datalist>
               </label>
             )}
 
             {selectedTemplate === "count_by_lab_threshold" && (
               <>
                 <label className="field">
-                  <span className="field-label">LOINC Code</span>
-                  <input className="input mono" value={loincParam} onChange={(e) => setLoincParam(e.target.value)} required />
+                  <span className="field-label">LOINC Code (pick or type)</span>
+                  <input
+                    className="input mono"
+                    list="loinc-code-suggestions"
+                    value={loincParam}
+                    onChange={(e) => {
+                      const next = e.target.value;
+                      setLoincParam(next);
+                      const matched = catalog?.labs.find((l) => l.loinc_code === next.trim());
+                      if (matched) setUnitParam(matched.unit);
+                    }}
+                    required
+                  />
+                  <datalist id="loinc-code-suggestions">
+                    <option value="4548-4">Hemoglobin A1c (%)</option>
+                    {(catalog?.labs ?? [])
+                      .filter((l) => l.loinc_code !== "4548-4")
+                      .map((l) => (
+                        <option key={`${l.loinc_code}-${l.unit}`} value={l.loinc_code}>
+                          {l.label} ({l.unit})
+                        </option>
+                      ))}
+                  </datalist>
                 </label>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
                   <label className="field">
@@ -465,9 +595,12 @@ export default function ResearchWorkspace() {
                 ({customResult.elapsedMs} ms · query <span className="mono">{customResult.data.query_id}</span>)
               </span>
             </div>
-            <StatusBadge tone={customResult.data.suppressed ? "warning" : "success"}>
-              {customResult.data.suppressed ? "Suppressed (<10)" : "Released"}
-            </StatusBadge>
+            <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+              {snapshotMode && <StatusBadge tone="info">Verified Snapshot</StatusBadge>}
+              <StatusBadge tone={customResult.data.suppressed ? "warning" : "success"}>
+                {customResult.data.suppressed ? "Suppressed (<10)" : "Released"}
+              </StatusBadge>
+            </div>
           </div>
         )}
       </section>

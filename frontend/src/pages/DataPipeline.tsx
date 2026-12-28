@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   CheckCircle2,
@@ -87,6 +88,15 @@ export default function DataPipeline() {
   const isRunning = statusRes.data?.active || statusRes.data?.latest.status === "running";
   const defaultDatasetName = adminRes.data?.default_dataset_name ?? null;
   const canQuickRun = Boolean(adminRes.data?.default_dataset_available) && !isRunning;
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash === "#bad-input-tests" && !statusRes.loading) {
+      window.setTimeout(() => {
+        document.getElementById("bad-input-tests")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 120);
+    }
+  }, [location.hash, statusRes.loading]);
 
   // Poll only while a real pipeline job is running on the backend.
   useEffect(() => {

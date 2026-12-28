@@ -7,6 +7,7 @@ const Overview = lazy(() => import("../pages/Overview"));
 const DataPipeline = lazy(() => import("../pages/DataPipeline"));
 const DataQuality = lazy(() => import("../pages/DataQuality"));
 const ResearchWorkspace = lazy(() => import("../pages/ResearchWorkspace"));
+const PatientAnalytics = lazy(() => import("../pages/PatientAnalytics"));
 const PrivacyGovernance = lazy(() => import("../pages/PrivacyGovernance"));
 const Assistant = lazy(() => import("../pages/Assistant"));
 const Settings = lazy(() => import("../pages/Settings"));
@@ -45,6 +46,14 @@ export function AppRoutes() {
             element={
               <Suspense fallback={<LoadingSkeleton cards={3} height={112} />}>
                 <ResearchWorkspace />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/analytics"
+            element={
+              <Suspense fallback={<LoadingSkeleton cards={4} height={98} />}>
+                <PatientAnalytics />
               </Suspense>
             }
           />

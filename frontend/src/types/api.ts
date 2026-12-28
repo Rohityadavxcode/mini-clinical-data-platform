@@ -180,7 +180,12 @@ export interface AssistantSource {
 
 export interface AssistantAskResponse {
   question: string;
-  intent: "documentation_rag" | "approved_sql_template";
+  intent:
+    | "documentation_rag"
+    | "approved_sql_template"
+    | "live_analytics"
+    | "live_quality_report"
+    | "privacy_refusal";
   answer: string;
   sources: AssistantSource[];
   query_result: ResearchQueryResponse | null;
@@ -199,4 +204,46 @@ export interface AdminOverviewResponse {
   hmac_secret_configured: boolean;
   auth_implemented: boolean;
   rag: AssistantStatusResponse;
+}
+
+export interface SnapshotCatalog {
+  conditions: Array<{ code: string; label: string; patient_count: number }>;
+  drugs: Array<{ generic_name: string; patient_count: number }>;
+  labs: Array<{ loinc_code: string; label: string; unit: string; patient_count: number }>;
+}
+
+export type AnalyticsCohortScope = "all" | "diabetes_metformin" | "qualifying_hba1c";
+
+export interface AnalyticsBucket extends SuppressionValue {
+  label: string;
+  code?: string;
+}
+
+export interface PopulationAnalyticsResponse {
+  cohort: AnalyticsCohortScope;
+  generated_at: string;
+  date_shift_enabled: boolean;
+  individual_records_exposed: boolean;
+  suppression_threshold: number;
+  summary: {
+    total_patients: SuppressionValue;
+    hba1c_tested_patients: SuppressionValue;
+    avg_distinct_drugs: number | null;
+    avg_conditions: number | null;
+    avg_hba1c_pct: number | null;
+  };
+  demographics: {
+    gender: AnalyticsBucket[];
+    vital_status: AnalyticsBucket[];
+    age_bands: AnalyticsBucket[];
+    race: AnalyticsBucket[];
+    ethnicity: AnalyticsBucket[];
+    marital: AnalyticsBucket[];
+  };
+  clinical: {
+    hba1c_bands: AnalyticsBucket[];
+    polypharmacy: AnalyticsBucket[];
+    top_conditions: AnalyticsBucket[];
+    top_medications: AnalyticsBucket[];
+  };
 }

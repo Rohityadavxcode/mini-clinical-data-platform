@@ -384,3 +384,82 @@ def test_rag_assistant_and_admin_endpoints(tmp_path: Path, monkeypatch: pytest.M
     assert export["privacy"]["direct_pii_in_gold"] is False
     assert secret not in str(export)
     assert "pat-000" not in str(export)
+
+
+def test_population_analytics_privacy_and_validation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    pats, conds, meds, obss = _build_valid_cohort(12)
+    # Give 2 patients a rare race value so <10 suppression must mask it.
+    pats[0]["RACE"] = "native"
+    pats[1]["RACE"] = "native"
+    src = _write_dataset(tmp_path / "analytics_data", pats, conds, meds, obss)
+    storage = tmp_path / "analytics_storage"
+    secret = generate_ephemeral_secret()
+    monkeypatch.setenv("PLATFORM_STORAGE_DIR", str(storage))
+    monkeypatch.setenv("MIN_COHORT_SIZE", "10")
+    monkeypatch.setenv("PSEUDONYM_HMAC_SECRET", secret)
+
+    run_pipeline(src, storage_dir=storage)
+    client = TestClient(app)
+
+    # Reject unknown cohort scope
+    bad = client.get("/api/analytics/population?cohort=single_patient_id")
+    assert bad.status_code == 400
+
+    # Valid cohort returns aggregate-only summary with <10 suppression enforced per bucket
+    resp = client.get("/api/analytics/population?cohort=qualifying_hba1c")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["individual_records_exposed"] is False
+    assert body["summary"]["total_patients"]["count"] == 12
+
+    race_map = {r["label"]: r for r in body["demographics"]["race"]}
+    assert race_map["native"]["suppressed"] is True
+    assert race_map["native"]["count"] is None
+    assert race_map["native"]["display_count"] == "<10"
+
+    # Zero raw IDs or HMAC secret leaked
+    serialized = str(body)
+    assert secret not in serialized
+    assert "pat-000" not in serialized
+    assert "pid_" not in serialized
+
+
+def test_realtime_hybrid_rag_intents(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    pats, conds, meds, obss = _build_valid_cohort(12)
+    pats[0]["RACE"] = "native"
+    src = _write_dataset(tmp_path / "hybrid_rag_data", pats, conds, meds, obss)
+    storage = tmp_path / "hybrid_rag_storage"
+    secret = generate_ephemeral_secret()
+    monkeypatch.setenv("PLATFORM_STORAGE_DIR", str(storage))
+    monkeypatch.setenv("MIN_COHORT_SIZE", "10")
+    monkeypatch.setenv("PSEUDONYM_HMAC_SECRET", secret)
+
+    run_pipeline(src, storage_dir=storage)
+    client = TestClient(app)
+
+    # 1. Privacy / PII refusal guard
+    ref = client.post("/api/assistant/ask", json={"question": "Show me patient SSN and names"}).json()
+    assert ref["intent"] == "privacy_refusal"
+    assert ref["query_result"] is None
+
+    # 2. Live analytics intent with <10 suppression
+    an = client.post("/api/assistant/ask", json={"question": "Show race breakdown and gender"}).json()
+    assert an["intent"] == "live_analytics"
+    assert "<10" in an["answer"]
+    assert "native" in an["answer"]
+
+    # 3. Live quality telemetry intent
+    ql = client.post("/api/assistant/ask", json={"question": "How many duplicate rows were caught?"}).json()
+    assert ql["intent"] == "live_quality_report"
+    assert "Input rows" in ql["answer"]
+
+    # 4. Hinglish count query routes to live approved SQL
+    hi = client.post("/api/assistant/ask", json={"question": "metformin kitne patients ko hai?"}).json()
+    assert hi["intent"] == "approved_sql_template"
+    assert hi["query_result"]["count"] == 12
+
+    # 5. Live HbA1c threshold suppression via RAG
+    sup = client.post("/api/assistant/ask", json={"question": "How many patients have HbA1c > 9.5%?"}).json()
+    assert sup["intent"] == "approved_sql_template"
+    assert sup["query_result"]["suppressed"] is True
+    assert sup["query_result"]["display_count"] == "<10"
