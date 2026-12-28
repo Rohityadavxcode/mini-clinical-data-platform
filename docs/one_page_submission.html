@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>CLINIQ DATA — One-Page Submission Summary</title>
+  <style>
+    @page { size: A4; margin: 8mm 10mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #0f172a;
+      font-size: 7.5pt;
+      line-height: 1.29;
+      background: #ffffff;
+    }
+    .header {
+      background: linear-gradient(135deg, #0b1120 0%, #172554 60%, #0f172a 100%);
+      color: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; }
+    .logo {
+      width: 28px; height: 28px; border-radius: 7px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14pt; color: #fff;
+    }
+    .title { font-size: 13.5pt; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+    .sub { font-size: 7.1pt; color: #bfdbfe; margin: 1px 0 0; }
+    .links { text-align: right; font-size: 6.9pt; color: #cbd5e1; line-height: 1.38; }
+    .links strong { color: #ffffff; }
+    .kpi-row {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 7px;
+    }
+    .kpi {
+      border: 1px solid #e2e8f0; border-radius: 6px; padding: 5px 7px; background: #f8fafc;
+    }
+    .kpi.accent { background: #eff6ff; border-color: #93c5fd; }
+    .kpi-val { font-size: 11.2pt; font-weight: 800; color: #0f172a; line-height: 1.1; }
+    .kpi.accent .kpi-val { color: #1d4ed8; }
+    .kpi-lbl { font-size: 6.3pt; color: #64748b; margin-top: 2px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 6px; }
+    .card {
+      border: 1px solid #e2e8f0; border-radius: 7px; padding: 6px 9px; background: #ffffff;
+    }
+    .card h2 {
+      font-size: 7.9pt; font-weight: 800; color: #1d4ed8; text-transform: uppercase;
+      letter-spacing: 0.04em; margin: 0 0 3px; padding-bottom: 2px; border-bottom: 1.5px solid #eff6ff;
+    }
+    p { margin: 0 0 3px; }
+    ul { margin: 1px 0 0; padding-left: 13px; }
+    li { margin-bottom: 1.8px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 6.6pt; background: #f1f5f9; padding: 0.3px 2.5px; border-radius: 2px; color: #0f172a;
+    }
+    .flow {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 4px 0 3px;
+    }
+    .step {
+      background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 4px;
+      padding: 3px 4px; text-align: center; font-size: 6.6pt; font-weight: 700; color: #0f172a;
+    }
+    .step span { display: block; font-weight: 400; font-size: 6pt; color: #475569; margin-top: 1px; }
+    table { width: 100%; border-collapse: collapse; font-size: 6.8pt; margin-top: 2px; }
+    th, td { border: 1px solid #e2e8f0; padding: 2.5px 4px; text-align: left; }
+    th { background: #f8fafc; font-weight: 700; color: #334155; }
+    .badge-ok { color: #15803d; font-weight: 700; }
+    .badge-no { color: #b91c1c; font-weight: 700; }
+    .footer {
+      border-top: 1px solid #e2e8f0; padding-top: 3px; margin-top: 4px;
+      display: flex; justify-content: space-between; font-size: 6.4pt; color: #64748b;
+    }
+    .full { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <div class="logo">C</div>
+      <div>
+        <div class="title">CLINIQ DATA — One-Page Design Summary</div>
+        <div class="sub">Dumroo Hackathon 2026 · Problem 3 (Healthcare) · Mini Clinical Data Platform · MITRE Coherent Data Set</div>
+      </div>
+    </div>
+    <div class="links">
+      <div><strong>Live App:</strong> cliniq-data-platform.vercel.app</div>
+      <div><strong>Live API:</strong> cliniq-data-api.onrender.com/api/health</div>
+      <div><strong>GitHub:</strong> Rohityadavxcode/mini-clinical-data-platform</div>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-val">1,891,032</div><div class="kpi-lbl">Source Rows Ingested</div></div>
+    <div class="kpi"><div class="kpi-val">1,319</div><div class="kpi-lbl">Rejected (Logged)</div></div>
+    <div class="kpi accent"><div class="kpi-val">66</div><div class="kpi-lbl">Exact Research Answer</div></div>
+    <div class="kpi"><div class="kpi-val">Δ = 0</div><div class="kpi-lbl">Date-Shift Invariance</div></div>
+    <div class="kpi"><div class="kpi-val">11 / 11</div><div class="kpi-lbl">Pytest Passing</div></div>
+  </div>
+
+  <div class="card full">
+    <h2>1. Design &amp; Architecture (Medallion ETL + Governed API + Hybrid UI)</h2>
+    <div class="flow">
+      <div class="step">1. Bronze Parquet<span>All-VARCHAR + lineage</span></div>
+      <div class="step">2. Silver + Ledger<span>Dedup, FK, date, unit</span></div>
+      <div class="step">3. Privacy + Gold<span>HMAC-SHA256 + shift</span></div>
+      <div class="step">4. FastAPI + DuckDB<span>Templates, &lt;10 mask</span></div>
+      <div class="step">5. React + RAG UI<span>Analytics &amp; 5-layer Q&amp;A</span></div>
+    </div>
+    <ul>
+      <li><strong>Research Answer (verified both unshifted &amp; ±180-day shifted):</strong> Distinct patients aged ≥ 18 on earliest metformin <code>START</code> date with <code>Diabetes</code> (SNOMED <code>44054006</code>, any date) and HbA1c (LOINC <code>4548-4</code>, unit <code>%</code>) strictly <code>&gt; 5.7</code> on a strictly later calendar day: <strong>3,539 → 382 Diabetes → 215 metformin → 215 adult+DM+metformin → 66 qualifying</strong>. (4 same-day boundary patients excluded by strict <code>&gt;</code>; cross-checked independently in stdlib Python CSV parsing.)</li>
+      <li><strong>Reusable One-Command CLI:</strong> <code>clinical-pipeline --input-dir &lt;folder&gt; [--enable-date-shift]</code> — zero hardcoded patient IDs or answers. Runs end-to-end in ~10–14s using DuckDB + ZSTD Parquet (<code>340 MB</code> CSV → <code>~49 MB</code> Gold). Atomic DB swap prevents partial reads.</li>
+      <li><strong>Normalization &amp; Audit (exact accounting <code>input == accepted + rejected</code>):</strong> Literal calendar dates (<code>YYYY-MM-DD</code>); <code>1,249</code> exact duplicate observations dropped (incl. 1 HbA1c); <code>70</code> inverted medication rows (<code>STOP &lt; START</code>, 0 metformin) rejected; <code>331,800</code> blank cells audited; FK check (<code>unknown_patient</code>) across child tables; <code>37</code> RxNorm codes mapped to <code>34</code> generics (<code>97.8%</code> / <code>363,087</code> rows; <code>8,053</code> left <code>NULL</code> rather than guessing); strict <code>%</code> enforcement on HbA1c (<code>mmol/mol</code> quarantined, never silently converted).</li>
+      <li><strong>Privacy &amp; Bonus Date Shifting:</strong> Keyed <code>HMAC-SHA256</code> (<code>pid_</code>, <code>enc_</code>, <code>pay_</code>) loaded strictly from <code>PSEUDONYM_HMAC_SECRET</code> in <code>.env</code> (fails loudly if missing/placeholder). 16 direct/location PII columns dropped before Gold. Domain-separated HMAC per-patient shift (±180 days) across all 4 tables preserves exact intervals (<code>run 13ae50ddfa8c OFF = 66</code> vs <code>run fd9923a18950 ON = 66</code>).</li>
+      <li><strong>Governed Query API &amp; Original Features:</strong> Parameterized DuckDB templates only (<code>metformin_hba1c</code>, <code>count_by_condition</code>, <code>count_by_generic_drug</code>, <code>count_by_lab_threshold</code>, plus <code>GET /api/analytics/population</code>). Server-side <code>&lt;10</code> suppression masks small buckets (e.g., <code>HbA1c &gt; 9.5%</code>, <code>race: native/other</code>, <code>HbA1c ≥ 8.0%</code>). <strong>Added features:</strong> (1) <strong>Patient Population Analytics Hub</strong> (3 cohort scopes, zero row-level exposure), (2) <strong>5-Layer Real-Time Hybrid RAG</strong> (Privacy Refusal → SQL Router → Live Analytics → Quality Telemetry → BM25 Docs, zero external LLM/API keys, Hinglish-ready), (3) <strong>Interactive Differencing Attack Simulator</strong>, (4) <strong>6 Bad-Input Scenarios + SQL Inspector</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>2. Known Limits &amp; Multi-Query Defense</h2>
+      <ul>
+        <li><strong>Pseudonymization ≠ full anonymization:</strong> Residual quasi-identifiers (<code>state</code>, <code>gender</code>, <code>race</code>, <code>birth_date</code>) remain in Gold internally; blocked from researcher output via aggregate-only APIs.</li>
+        <li><strong>Age jitter when date-shifted:</strong> Alive patients show ±0.5 yr age jitter against fixed <code>CURRENT_DATE</code>; deceased ages &amp; clinical intervals remain mathematically exact.</li>
+        <li><strong>Lab unit &amp; drug coverage:</strong> Unit check is strict for HbA1c (<code>%</code>); other lab codes lack universal unit rules. <code>8,053</code> medication rows (<code>2.2%</code>) stay <code>unmapped</code> rather than guessed.</li>
+        <li><strong>Multiple-query differencing attacks (documented):</strong> Single-query <code>&lt;10</code> suppression cannot stop <code>count(A)=25 − count(A∧¬B)=24 = 1</code>. Production defenses: (1) query-overlap blocking (&gt;95%), (2) complementary cell suppression, (3) differential privacy budget (<code>ε</code> Laplace noise), (4) fixed count rounding, (5) SSO/RBAC/TLS.</li>
+        <li><strong>Auth &amp; hosting:</strong> Prototype honestly reports <code>auth_implemented: false</code>. Raw 340 MB CSVs are never uploaded; Vercel serves a verified non-PII <code>snapshot.json</code>, while Render hosts the FastAPI/Docs-RAG API.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>3. What We Left Out &amp; Why</h2>
+      <table>
+        <thead><tr><th>Skipped Tool</th><th>Chosen Instead</th><th>Reason</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge-no">✗</span> Spark / Kafka</td><td><span class="badge-ok">✓</span> DuckDB + Parquet</td><td>Overkill for 340 MB; DuckDB runs in-process in ~10s</td></tr>
+          <tr><td><span class="badge-no">✗</span> Plain SHA-256</td><td><span class="badge-ok">✓</span> Keyed HMAC-SHA256</td><td>Prevents rainbow-table / dictionary guessing</td></tr>
+          <tr><td><span class="badge-no">✗</span> External LLM / Vector DB</td><td><span class="badge-ok">✓</span> Local BM25 + SQL Router</td><td>Zero API key, zero PII egress, zero SQL hallucination</td></tr>
+          <tr><td><span class="badge-no">✗</span> Single-Patient Lookup</td><td><span class="badge-ok">✓</span> Population Analytics</td><td>Row-level lookup violates privacy rules (&lt;10 floor)</td></tr>
+          <tr><td><span class="badge-no">✗</span> Arbitrary SQL Endpoint</td><td><span class="badge-ok">✓</span> Allow-Listed Templates</td><td>Blocks SQL injection &amp; row extraction (HTTP 400)</td></tr>
+          <tr><td><span class="badge-no">✗</span> Silent Unit Conversion</td><td><span class="badge-ok">✓</span> Reject &amp; Log Ledger</td><td>Never guesses unknown <code>mmol/mol</code> or drug labels</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card full">
+    <h2>4. AI Usage Log (What AI Did, What It Got Wrong, What We Changed / Rejected)</h2>
+    <div class="grid-2" style="margin-bottom:0; gap:10px;">
+      <ul>
+        <li><strong>Tools used:</strong> Google Antigravity coding agent (Gemini Helium) for dataset profiling, Medallion pipeline scaffolding, FastAPI + React/TypeScript UI, pytest suite, Render/Vercel deployment, and docs/video generation.</li>
+        <li><strong>What AI initially got wrong / flagged during audit:</strong>
+          (1) Early <code>PrivacyGovernance.tsx</code> placed <code>useState</code> hooks after an early loading return — caught via headless Chrome screenshot check (<code>React error #310</code>) and fixed (commit <code>f3b2032</code>).
+          (2) Docker <code>app.py</code> resolved docs via <code>parents[3]</code> inside <code>site-packages</code> (0 docs indexed on Render) — fixed via <code>_resolve_repo_root()</code> (<code>26b34ad</code>).
+          (3) Initial Vercel <code>snapshot.json</code> lacked preset query answers (causing 503 on preset clicks) and repeated <code>/api/*</code> 404s — replaced with shared-promise latch + precomputed verified presets &amp; stale-URL auto-recovery (<code>532e840</code>).</li>
+      </ul>
+      <ul>
+        <li><strong>What we explicitly rejected from AI defaults:</strong>
+          (1) Refused to invent CSV headers, drug mappings, or cohort counts before profiling real files.
+          (2) Rejected hardcoded HMAC fallback secrets — pipeline fails explicitly if <code>PSEUDONYM_HMAC_SECRET</code> is missing or placeholder.
+          (3) Rejected guessing unmapped drug generics or HbA1c unit conversions.
+          (4) Rejected individual patient lookup screens in favor of aggregate-only <code>&lt;10</code>-suppressed cohort analytics.
+          (5) Rejected external LLM SQL generation &amp; vector DBs to prevent PII egress and hallucinations.</li>
+        <li><strong>Independent verification:</strong> Primary count (<code>66</code>) cross-checked via stdlib Python CSV parser vs DuckDB SQL; <code>11/11 pytest</code> bad-input, boundary, HMAC, date-shift, analytics, and hybrid-RAG tests passing; all 9 live Vercel routes return HTTP 200; live Render API indexes <code>14 docs / 74 chunks</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Setup: <code>uv venv --python 3.11 .venv &amp;&amp; uv pip install -e ".[dev]" &amp;&amp; clinical-pipeline --input-dir &lt;path&gt;</code> · Live stack: <code>./scripts/start.sh</code></span>
+    <span>No real patient data · Zero secrets/datasets committed · Page 1 of 1</span>
+  </div>
+</body>
+</html>

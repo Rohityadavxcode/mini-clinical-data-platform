@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>CLINIQ DATA — Live Pitch Q&amp;A Prep Handbook</title>
+  <style>
+    @page { size: A4; margin: 13mm 14mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #0f172a;
+      font-size: 9.2pt;
+      line-height: 1.45;
+    }
+    .cover {
+      background: linear-gradient(135deg, #0b1120 0%, #172554 55%, #0f172a 100%);
+      color: #f8fafc;
+      padding: 18px 20px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .cover h1 { margin: 0 0 4px; font-size: 18pt; font-weight: 800; letter-spacing: -0.02em; }
+    .cover p { margin: 0; font-size: 9.5pt; color: #bfdbfe; }
+    .meta-bar {
+      display: flex; gap: 14px; margin-top: 10px; font-size: 8pt; color: #e2e8f0; flex-wrap: wrap;
+    }
+    .section {
+      margin-top: 14px;
+      page-break-inside: avoid;
+    }
+    .sec-title {
+      font-size: 11pt; font-weight: 800; color: #1d4ed8;
+      border-bottom: 2px solid #dbeafe; padding-bottom: 4px; margin: 0 0 8px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .pts {
+      font-size: 7.5pt; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+      padding: 2px 7px; border-radius: 999px; font-weight: 700;
+    }
+    .qa {
+      border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 11px; margin-bottom: 8px;
+      background: #f8fafc; page-break-inside: avoid;
+    }
+    .q { font-weight: 800; color: #0f172a; font-size: 9.4pt; margin-bottom: 3px; }
+    .q::before { content: "Q  "; color: #2563eb; }
+    .a { color: #334155; font-size: 8.8pt; }
+    .a strong { color: #0f172a; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 7.9pt; background: #e2e8f0; padding: 1px 4px; border-radius: 3px;
+    }
+    .tip {
+      background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534;
+      border-radius: 8px; padding: 9px 12px; margin-top: 12px; font-size: 8.6pt;
+      page-break-inside: avoid;
+    }
+    .pitch-box {
+      background: #eff6ff; border: 1px solid #93c5fd; border-radius: 8px;
+      padding: 10px 12px; margin-bottom: 12px; font-size: 8.8pt; page-break-inside: avoid;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 8.2pt; margin-top: 6px; }
+    th, td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; }
+    th { background: #1e293b; color: #f8fafc; }
+  </style>
+</head>
+<body>
+  <div class="cover">
+    <h1>CLINIQ DATA — Live Pitch &amp; Judge Q&amp;A Handbook</h1>
+    <p>Dumroo Hackathon 2026 · Problem 3 (Healthcare) · 15-Minute Finalist Live Call Cheat Sheet</p>
+    <div class="meta-bar">
+      <span><strong>Live Site:</strong> cliniq-data-platform.vercel.app</span>
+      <span><strong>API:</strong> cliniq-data-api.onrender.com</span>
+      <span><strong>Exact Answer:</strong> 66 (Δ = 0 date-shift invariant)</span>
+      <span><strong>Tests:</strong> 11/11 passed</span>
+    </div>
+  </div>
+
+  <div class="pitch-box">
+    <strong>30-Second Opening Pitch (Memorize!):</strong><br />
+    “Raw clinical CSVs hold names, SSNs, duplicates, and broken dates — giving them straight to researchers risks both wrong answers and privacy leaks. <strong>CLINIQ DATA</strong> turns 1.89 million synthetic records into a governed, DuckDB + Parquet research platform in ~10 seconds. It strips 16 PII fields, replaces IDs with env-keyed HMAC-SHA256, logs every one of the 1,319 rejected rows, and answers the research question with <strong>66 distinct patients</strong> — identical even after ±180-day date shifting. Researchers get aggregate templates with server-side <code>&lt;10</code> suppression, a Patient Population Analytics Hub, and a 5-layer local Hybrid RAG assistant with zero external LLM calls.”
+  </div>
+
+  <div class="section">
+    <div class="sec-title"><span>1. Data Correctness &amp; Normalization</span><span class="pts">25 Points</span></div>
+    <div class="qa">
+      <div class="q">How did you arrive at 66? Are you 100% sure it’s right?</div>
+      <div class="a">We profiled all 4 real CSVs first, then built deterministic SQL in <code>queries/templates.py</code>: <strong>3,539</strong> total patients → <strong>382</strong> with SNOMED <code>44054006</code> (<code>"Diabetes"</code>, any date) → <strong>215</strong> with normalized generic <code>metformin</code> (RxNorm <code>860975</code>) → <strong>215</strong> aged ≥18 on earliest metformin <code>START</code> date (leap-year birthday safe) → <strong>66</strong> with HbA1c (<code>4548-4</code>, unit <code>%</code>) strictly <code>&gt; 5.7</code> on a strictly later calendar day. We cross-checked <strong>66</strong> independently using stdlib Python CSV parsing — exact match!</div>
+    </div>
+    <div class="qa">
+      <div class="q">Why did you use strict &gt; instead of &gt;= for the HbA1c date comparison?</div>
+      <div class="a">The prompt states: <em>“only if it was taken on a later day than that.”</em> Our profiling caught <strong>4 patients</strong> with elevated HbA1c only on the exact same calendar day as their first metformin start — strict <code>&gt;</code> yields <strong>66</strong> vs <code>&gt;=</code> giving 70. We kept literal calendar dates with no timezone shifts.</div>
+    </div>
+    <div class="qa">
+      <div class="q">What anomalies did you find in the real dataset?</div>
+      <div class="a"><strong>1,249 exact duplicate rows</strong> in <code>observations.csv</code> (including 1 duplicate HbA1c <code>4548-4</code> row), <strong>70 inverted medication rows</strong> (<code>STOP &lt; START</code>, 0 metformin), and <strong>331,800 blank source cells</strong> (expected blanks like living patients’ <code>DEATHDATE</code> and ongoing <code>STOP</code> dates). Every single rejected row is logged in <code>rejections/*_rejected.parquet</code> with reason and row number — zero silent drops (<code>input == accepted + rejected</code>).</div>
+    </div>
+    <div class="qa">
+      <div class="q">Why are 8,053 medication rows (2.2%) left unmapped?</div>
+      <div class="a">We intentionally avoided guessing unknown generic names. Our verified <code>RXNORM_GENERIC_MAP</code> covers <strong>37 RxNorm codes (34 unique generics) = 363,087 rows (97.8%)</strong>, plus a metformin keyword fallback for unseen compatible datasets. Unmapped rows stay explicitly <code>NULL</code> (<code>drug_map_status = 'unmapped'</code>).</div>
+    </div>
+    <div class="qa">
+      <div class="q">What if a new folder has HbA1c in mmol/mol instead of %?</div>
+      <div class="a">In <code>normalize.py</code>, HbA1c (<code>4548-4</code>) requires exact unit <code>%</code>. Any other unit (like <code>mmol/mol</code> or blank) is <strong>quarantined</strong> with reason <code>unsupported_hba1c_unit</code> rather than silently applying an unapproved conversion. We can easily add an opt-in IFCC→NGSP conversion flag (<code>0.09148 * val + 2.152</code>) if clinically approved.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-title"><span>2. Privacy, Safety &amp; Bad-Input Tests</span><span class="pts">25 Points</span></div>
+    <div class="qa">
+      <div class="q">Why keyed HMAC-SHA256 instead of plain SHA-256?</div>
+      <div class="a">Plain SHA-256 of predictable IDs can be reversed with dictionary or rainbow tables. Keyed <code>HMAC-SHA256</code> uses <code>PSEUDONYM_HMAC_SECRET</code> strictly from <code>.env</code> — pipeline <strong>fails loudly</strong> if missing or still set to the placeholder. Tokens remain stable across tables (<code>pid_</code>, <code>enc_</code>, <code>pay_</code>) for joins, and all 16 direct/location PII columns are stripped before Gold.</div>
+    </div>
+    <div class="qa">
+      <div class="q">How do you stop someone from combining multiple queries to isolate 1 person?</div>
+      <div class="a">Single-query <code>&lt;10</code> suppression cannot stop a <strong>differencing attack</strong>: if <code>count(A) = 25</code> and <code>count(A AND NOT B) = 24</code>, subtracting reveals <code>count(A AND B) = 1</code>. We built an <strong>Interactive Differencing Attack Simulator</strong> on <code>/privacy</code> and documented 4 production defenses: (1) query-overlap delta blocking (&gt;95% overlap denied), (2) complementary cell suppression, (3) differential privacy (Laplace noise + <code>ε</code> budget), and (4) fixed count rounding + RBAC/SSO.</div>
+    </div>
+    <div class="qa">
+      <div class="q">How did you break your own pipeline? What bad inputs did you test?</div>
+      <div class="a"><code>tests/test_platform.py</code> has <strong>11 passing tests</strong> covering: wrong HbA1c unit (<code>mmol/mol</code>), impossible/inverted dates (<code>stop_before_start</code>, <code>2020-02-30</code>), orphan foreign key (<code>unknown_patient</code>), duplicate rows, missing/empty CSVs, missing HMAC secret, SQL injection / invalid template (HTTP 400), invalid analytics cohort (HTTP 400), small-cohort suppression (<code>&lt;10</code>), date-shift invariance, and RAG privacy refusal.</div>
+    </div>
+    <div class="qa">
+      <div class="q">Does your platform leak any patient data via the Rejection Ledger or AI Assistant?</div>
+      <div class="a">No. Rejection ledgers store only <code>_source_file</code>, <code>_source_row</code>, <code>rejection_reason</code>, and non-PII <code>field_detail</code> (like <code>"mmol/mol"</code> or inverted dates). The AI Assistant has <code>patient_records_indexed: false</code>, <code>llm_sql_generation: false</code>, and a <strong>Privacy Refusal Guard</strong> that blocks prompts asking for SSNs, names, raw IDs, or raw SQL.</div>
+    </div>
+    <div class="qa">
+      <div class="q">Why didn’t you build an individual patient profile / search page?</div>
+      <div class="a">That would directly violate the core hackathon rule (<em>“without showing individual records”</em>) and lose Privacy &amp; Safety points. Instead, we built an <strong>Aggregate Population Analytics Hub</strong> (<code>/analytics</code>) with 3 cohorts, where every single bucket <code>&lt;10</code> is masked server-side (e.g. <code>race: native/other</code>, <code>HbA1c ≥8.0%</code>).</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-title"><span>3. Architecture &amp; “Why This Tool, Not Another?”</span><span class="pts">20 + 15 Points</span></div>
+    <table>
+      <thead><tr><th>Component</th><th>Our Choice</th><th>Why NOT Alternative?</th></tr></thead>
+      <tbody>
+        <tr><td><strong>ETL &amp; Analytical Store</strong></td><td>DuckDB + ZSTD Parquet</td><td><strong>Spark / Kafka / Hadoop</strong> = cluster overhead &amp; over-engineering for 340 MB; DuckDB runs in-process in ~10s with atomic DB swap.</td></tr>
+        <tr><td><strong>Backend API</strong></td><td>FastAPI + Pydantic</td><td><strong>Django</strong> = heavy boilerplate; <strong>Flask</strong> = manual validation. FastAPI gives typed validation, auto OpenAPI docs, and async bg tasks.</td></tr>
+        <tr><td><strong>AI / RAG Layer</strong></td><td>5-Layer Local BM25 + SQL Router</td><td><strong>External LLM / Vector DB</strong> = API keys, cost, PII egress risk, and SQL hallucinations. Ours is deterministic, 3ms, Hinglish-ready.</td></tr>
+        <tr><td><strong>Frontend &amp; Hosting</strong></td><td>React 19 + Vite + Vercel Snapshot</td><td><strong>Next.js SSR</strong> = unneeded server complexity. Uploading 340 MB CSVs violates rules — Vercel serves verified non-PII snapshot; Render hosts API.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="qa" style="margin-top:9px;">
+      <div class="q">How do you prove date shifting didn’t change your answer?</div>
+      <div class="a">We ran the exact same dataset twice: unshifted (<code>run 13ae50ddfa8c</code>) = <strong>66</strong>, and shifted with deterministic per-patient HMAC offset in <code>[-180, +180]</code> days across all 4 tables (<code>run fd9923a18950</code>) = <strong>66</strong> (<code>Δ = 0</code>). Both are verified live on <code>/privacy</code> and in <code>test_date_shift_invariance</code>.</div>
+    </div>
+    <div class="qa">
+      <div class="q">Why is Vercel running snapshot.json while Render runs FastAPI?</div>
+      <div class="a">Hackathon rules prohibit uploading the 340 MB dataset. Render hosts the live FastAPI + Docs-RAG server (<code>14 docs, 74 chunks, gold_database.ready: false</code>), while Vercel serves a verified non-PII <code>snapshot.json</code> so judges see every chart, preset, analytics cohort, and RAG intent with zero 404/503 errors. Running <code>./scripts/start.sh</code> locally connects full live DuckDB ETL end-to-end.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-title"><span>4. Live Final-Round Round-2 Readiness (“Make a Small Change”)</span><span class="pts">15-Min Live Call</span></div>
+    <table>
+      <thead><tr><th>Likely Live Judge Request</th><th>Exact File &amp; 20-Second Change</th></tr></thead>
+      <tbody>
+        <tr><td>“Change cohort threshold from 10 to 5”</td><td>Set <code>MIN_COHORT_SIZE=5</code> in <code>.env</code> (zero code change — server-side config!).</td></tr>
+        <tr><td>“Change HbA1c cutoff from 5.7% to 6.5%”</td><td>Run <code>count_by_lab_threshold</code> preset in UI OR edit <code>HBA1C_THRESHOLD = 6.5</code> in <code>src/clinical_platform/config.py</code>.</td></tr>
+        <tr><td>“Count patients with condition X and drug Y”</td><td>Add a new parameterized CTE template in <code>src/clinical_platform/queries/templates.py</code> (already follows <code>_apply_suppression</code>!).</td></tr>
+        <tr><td>“Include same-day HbA1c (&gt;= instead of &gt;)”</td><td>Line <code>AND o.obs_date &gt; qc.first_metformin_date</code> → <code>&gt;=</code> in <code>templates.py</code> (count shifts from 66 → 70).</td></tr>
+        <tr><td>“Run on a brand-new folder of CSVs”</td><td><code>.venv/bin/clinical-pipeline --input-dir /path/to/new-folder --enable-date-shift</code></td></tr>
+      </tbody>
+    </table>
+    <div class="qa" style="margin-top:8px;">
+      <div class="q">Tell us honestly: what did AI get wrong that YOU caught and fixed?</div>
+      <div class="a">(1) Hook-order bug in <code>PrivacyGovernance.tsx</code> (<code>useState</code> after early return caused React #310 blank screen) — caught via headless Chrome screenshot check and fixed (<code>f3b2032</code>). (2) <code>app.py</code> used <code>parents[3]</code> inside Docker <code>site-packages</code>, causing 0 docs indexed on Render — fixed via <code>_resolve_repo_root()</code> (<code>26b34ad</code>). (3) Hosted preview presets threw 503 — fixed with precomputed verified snapshot presets &amp; auto-recovery fallback (<code>532e840</code>).</div>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>Live Demo Order (90 Seconds Total):</strong>
+    (1) Open <code>/</code> → highlight <code>1,891,032</code> rows &amp; Quick-Tour bar →
+    (2) Click <strong>See Answer (66)</strong> → toggle <strong>Inspect DuckDB SQL</strong> →
+    (3) Click <strong>HbA1c &gt; 9.5%</strong> preset → show live <strong>&lt;10 suppression</strong> →
+    (4) Open <strong>Patient Analytics</strong> → toggle cohorts &amp; show locked <code>&lt;10</code> race/HbA1c bands →
+    (5) Open <strong>Privacy</strong> → show <strong>66 = 66</strong> invariance &amp; slide Differencing Attack Simulator →
+    (6) Open <strong>AI Assistant</strong> → ask <em>“Show me patient SSN”</em> (blocked!) then <em>“metformin kitne patients ko hai?”</em> (215!).
+  </div>
+</body>
+</html>
