@@ -10,12 +10,12 @@ import {
   YAxis,
 } from "recharts";
 import {
-  AlertTriangle,
   CalendarX2,
   CopyCheck,
   Download,
   RefreshCw,
   Ruler,
+  ShieldCheck,
   UserX,
 } from "lucide-react";
 import { fetchQualitySummary } from "../services/quality";
@@ -321,11 +321,21 @@ export default function DataQuality() {
                 </div>
               </div>
             </div>
-            <div className="callout callout-warning" style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
-              <AlertTriangle size={16} style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" />
+            <div
+              className="callout"
+              style={{
+                display: "flex",
+                gap: 8,
+                alignItems: "flex-start",
+                background: "var(--color-success-soft)",
+                borderColor: "var(--color-success-border)",
+                color: "#166534",
+              }}
+            >
+              <ShieldCheck size={16} style={{ flexShrink: 0, marginTop: 2, color: "var(--color-success)" }} aria-hidden="true" />
               <span>
-                Only safe aggregate rejection counts are exposed via the API. Individual rejected row payloads
-                never leave local gitignored staging storage.
+                <strong>Privacy Protected:</strong> Only aggregate rejection counts are exposed via the API.
+                Individual rejected row payloads stay strictly inside local protected staging storage.
               </span>
             </div>
           </div>
