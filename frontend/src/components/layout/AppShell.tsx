@@ -219,6 +219,15 @@ export function AppShell() {
             <StatusBadge tone={statusTone} dot>
               <span className={latest?.status === "running" ? "pulse-text" : undefined}>{statusLabel}</span>
             </StatusBadge>
+            {snapshotInfo.active && (
+              <span
+                className="badge badge-info"
+                title={`Verified non-PII aggregate outputs from DuckDB run ${snapshotInfo.runId} (zero patient records uploaded). Connect a live FastAPI backend in Settings to run new ETL jobs.`}
+                style={{ fontSize: 11.5, cursor: "help" }}
+              >
+                Verified Snapshot · <span className="mono">{snapshotInfo.runId?.slice(0, 8)}</span>
+              </span>
+            )}
             <span className="topbar-timestamp" style={{ fontSize: 12, color: "var(--color-text-secondary)" }}>
               Updated: {formatTimestamp(latest?.completed_at ?? statusQuery.lastUpdated)}
             </span>
@@ -226,14 +235,6 @@ export function AppShell() {
         </header>
 
         <main className="content-container">
-          {snapshotInfo.active && (
-            <div className="callout" style={{ marginBottom: 18, fontSize: 12.5 }}>
-              <strong>Hosted Read-Only Preview:</strong> Showing verified non-PII aggregate outputs
-              from DuckDB run <span className="mono">{snapshotInfo.runId}</span> (zero patient records
-              uploaded). Connect a live FastAPI backend in <strong>Settings</strong> to run new ETL
-              jobs or ad-hoc template queries.
-            </div>
-          )}
           <AnimatePresence mode="wait">
             <motion.div
               key={location.pathname}
